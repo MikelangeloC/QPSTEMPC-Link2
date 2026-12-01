@@ -1,0 +1,25 @@
+node_modules/
+build/
+dist/
+dev-dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# SQLite runtime WAL/SHM/journal sidecars and temporary database files
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite.tmp
+*.sqlite.bak
+
+# Runtime cooperative database, generated backup archives, and runtime uploads
+data/*.sqlite
+data/backups/
+data/uploads/
+tmp/

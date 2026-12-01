@@ -1,0 +1,332 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Official QPSTEMPC LINK Design System Tokens */
+  --color-link-green: #6DBE45;
+  --color-link-deep: #2E7D32;
+  --color-link-deep-hover: #246628;
+  --color-link-tint: #F1F7EE;
+  --color-link-canvas: #F5F5F5;
+  --color-link-surface: #FFFFFF;
+  --color-link-border: #E2E5E2;
+  --color-link-border-strong: #CBD2CB;
+  --color-link-text-strong: #1E241E;
+  --color-link-text: #424242;
+  --color-link-text-muted: #5B635B;
+  --color-link-danger: #B91C1C;
+  --color-link-warning: #A16207;
+
+  /* Backwards-compatible aliases for existing modules */
+  --color-qp-green: #6DBE45;
+  --color-qp-deep: #2E7D32;
+  --color-qp-deep-hover: #246628;
+  --color-qp-tint: #F1F7EE;
+  --color-qp-canvas: #F5F5F5;
+  --color-qp-surface: #FFFFFF;
+  --color-qp-border: #E2E5E2;
+  --color-qp-divider: #ECEEEC;
+  --color-qp-gray: #CBD2CB;
+  --color-qp-ink: #1E241E;
+  --color-qp-body: #424242;
+  --color-qp-muted: #5B635B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-link-text);
+    background-color: var(--color-link-canvas);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #2E7D32;
+    outline-offset: 2px;
+  }
+
+  /* Subtle, refined scrollbars for enterprise panels & sidebars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #CBD2CB transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #CBD2CB;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #A6B0A6;
+  }
+}
+
+/* Institutional QPSTEMPC LINK Typography Scale */
+.link-page-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-link-text-strong);
+}
+
+.link-section-title {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-link-text-strong);
+}
+
+.link-metric-figure {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.link-body {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--color-link-text);
+}
+
+.link-meta {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--color-link-text-muted);
+}
+
+.link-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Purposeful, compositor-only enterprise microinteractions (<= 200ms) */
+@keyframes qp-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes qp-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes qp-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes qp-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes qp-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes qp-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.qp-page-enter {
+  animation: qp-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.qp-modal-enter {
+  animation: qp-modal-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.qp-dropdown-enter {
+  animation: qp-dropdown-in 140ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.qp-toast-enter {
+  animation: qp-toast-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.qp-drawer-enter {
+  animation: qp-drawer-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.qp-skeleton {
+  background: linear-gradient(90deg, #F0F2F0 25%, #E6EAE6 50%, #F0F2F0 75%);
+  background-size: 200% 100%;
+  animation: qp-shimmer 1.4s ease-in-out infinite;
+}
+
+/* Compact operational table density (wired to user_preferences.compact_tables) */
+html[data-density="compact"] table th {
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
+  font-size: 0.7rem;
+}
+
+html[data-density="compact"] table td {
+  padding-top: 0.35rem !important;
+  padding-bottom: 0.35rem !important;
+  line-height: 1.25;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Cooperative print stylesheet for reports, minutes, approvals, and audit trails */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  aside,
+  header,
+  footer,
+  nav[aria-label="Mobile navigation"],
+  nav[aria-label="Pagination"],
+  [role="dialog"],
+  [aria-live="polite"],
+  .no-print {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr,
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  table {
+    font-size: 11px !important;
+  }
+
+  /* Isolated Printable Dormitel Reservation Slip Mode */
+  body[data-print-mode="dormitel-slip"] * {
+    visibility: hidden !important;
+  }
+
+  body[data-print-mode="dormitel-slip"] [data-dormitel-slip-root="true"],
+  body[data-print-mode="dormitel-slip"] [data-dormitel-slip-root="true"] * {
+    visibility: visible !important;
+  }
+
+  body[data-print-mode="dormitel-slip"] [data-dormitel-slip-overlay="true"] {
+    display: block !important;
+    visibility: visible !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    z-index: 9999 !important;
+  }
+
+  body[data-print-mode="dormitel-slip"] [data-dormitel-slip-root="true"] {
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body[data-print-mode="dormitel-slip"] [data-dormitel-slip-root="true"] .no-print {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}

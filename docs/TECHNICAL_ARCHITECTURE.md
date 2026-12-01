@@ -1,0 +1,32 @@
+# QPSTEMPC LINK — Technical Architecture & Security Design
+
+## 1. System Overview & Architectural Boundaries
+**QPSTEMPC LINK** (*"The Digital Backbone of QPSTEMPC"*) is a full-stack cooperative operational platform built with:
+- **Frontend**: React 19 + TypeScript + Tailwind CSS v4 (Vite bundler, SPA `pushState` routing, installable PWA via `vite-plugin-pwa` with manifest, runtime caching for public portal resources, and offline status notice).
+- **Backend**: Node.js 22 + Express 4 + TypeScript (`tsx` runtime), serving JSON APIs under `/api/*`, WebSocket real-time channel `/ws/messaging` (`ws`), and bundled static assets in production.
+- **Database**: Embedded relational SQLite via Node.js built-in `node:sqlite` (`DatabaseSync` in `WAL` mode with `PRAGMA foreign_keys = ON` and transactional locking via `BEGIN IMMEDIATE`), accompanied by a T-SQL schema parity reference (`src/server/db/sqlserver-ddl.ts`) for cooperative SQL Server deployment.
+- **Document & Backup Storage**: Path-confined local storage directories (`STORAGE_ROOT`, `STORAGE_ROOT/portal`, `BACKUP_DIR`) using UUID filenames and SHA-256 checksums.
+
+### Product & System Boundaries
+- **Unified LINK Internal + Member Portal**: Both **LINK Internal** (`/internal`, `/member-comms`, `/portal-admin`) and **QPSTEMPC LINK Member Portal** (`/`, `/portal*`) operate on one shared relational database, authentication/authorization layer, attachment storage vault, notification engine, and audit log. Member conversations opened in the portal appear directly in the corresponding departmental inbox inside LINK Internal.
+- **No Duplication of Core Ledger / Credit Authority**: LINK coordinates internal requests, member communications, and documentation across Loans, Collection, Accounting, Membership, Dormitel, and MIS without replacing teller operations, accounting general ledgers, or credit approval committees.
+- **Honest External Connectors**: External bridges (`qpstempc_connect`, `mssql_core`, `core_cooperative_financials`, `facebook_messenger`, `smtp_mail`, `sms_gateway`, `core_membership_registry`, `av_scanner`) explicitly report `unconfigured` or `unavailable` when credentials or network links are absent, and provide supervised manual verification, OTP sandbox disclosure (non-production only), and CSV/XLSX workflow fallbacks.
+
+## 2. Database Schema Summary (55+ Relational Tables)
+1. **Organization & Security**: `departments`, `positions`, `roles`, `permissions`, `role_permissions`, `users`, `user_department_assignments`, `user_sessions`, `mfa_challenges`, `password_reset_tokens`, `login_history`, `user_preferences`, `user_favorites`, `user_recent_pages`.
+2. **Operations & Requests**: `tasks`, `task_checklists`, `task_dependencies`, `task_comments`, `task_history`, `requests`, `request_comments`, `request_history`.
+3. **12 Department Workspaces & Inventories**: `department_records`, `department_announcements`, `supplies_items`, `supplies_movements`, `mis_assets`, `maintenance_equipment`.
+4. **Research & Projects**: `research_projects`, `research_team_members`, `research_surveys`, `research_survey_questions`, `research_survey_responses`, `research_datasets`, `projects`, `project_members`, `project_milestones`, `project_risks_issues`.
+5. **Documents, Governance & Collaboration**: `document_folders`, `documents`, `document_versions`, `document_access_grants`, `meetings`, `meeting_participants`, `meeting_action_items`, `approval_routes`, `approval_route_steps`, `approval_requests`, `approval_actions`, `knowledge_articles`, `channels`, `channel_members`, `messages`, `notifications`, `member_inquiries`, `member_inquiry_logs`.
+6. **QPSTEMPC LINK Member Portal & Two-Way Messaging**: `member_accounts`, `member_sessions`, `member_otp_challenges`, `member_login_history`, `member_account_history`, `member_notification_preferences`, `member_notifications`, `portal_inquiry_categories`, `member_conversations`, `member_conversation_messages`, `member_conversation_attachments`, `member_conversation_history`, `portal_help_articles`, `portal_announcements`, `portal_settings`.
+7. **Governance & Telemetry**: `audit_logs`, `integrations`, `integration_logs`, `backup_records`, `system_config`, `schema_migrations`.
+
+## 3. Security Architecture (OWASP Baseline)
+- **Password Security**: `scrypt` (`N=16384, r=8, p=1`) with per-user 16-byte random salt and `crypto.timingSafeEqual` verification for both staff and member accounts.
+- **Session Isolation**: Staff (`user_sessions`) and Member (`member_sessions`) 32-byte opaque Bearer tokens are SHA-256 hashed at rest and held strictly in isolated in-memory variables (`memoryToken` vs `memberMemoryToken`) in the React client (never `localStorage` or `sessionStorage`). Password resets revoke all previous active sessions.
+- **Brute-Force Protection**: IP-based auth rate limiting and automatic 15-minute account lockout after 5 consecutive failed logins.
+- **TOTP MFA**: RFC 6238 SHA-1 6-digit TOTP with AES-256-GCM encrypted secrets at rest and single-use hashed backup codes (supported for both staff and members).
+- **Controlled Membership Verification & Privacy (RA 10173)**: Self-registered accounts progress through `registered` → `contact_verified` → `verification_pending` → `verified_member` (via authorized Membership personnel review). ATM PINs, CVVs, banking passwords, and OTPs are explicitly rejected and prohibited. Verified identity names cannot be altered directly without a Membership inquiry.
+- **Internal Note Confidentiality & Attachment Vault**: Staff `internal_note` entries are excluded at the SQL level (`visibility = 'public'`) and filtered from WebSocket broadcasts (`wsHub.ts`) so they never reach member clients. Portal attachments enforce extension allowlists, executable blocklists, magic-byte file signature checks (`JPG`/`PNG`/`PDF`), per-member storage quotas, and authenticated `Blob` streaming (`X-Content-Type-Options: nosniff`).
+- **Server-Side RBAC & Separation of Duties**: Every internal route enforces `requireAuth` and granular `requirePermission(...)` (45 permissions including `portal.inbox.*`, `portal.members.verify`, `portal.admin`, `portal.content.manage`). Standard department employees are scoped strictly to their assigned department or directly assigned conversations.
+- **Immutable Audit Logging**: Append-only `audit_logs` capturing logins, lockouts, permission changes, approvals, member verifications, attachment rejections, backups, exports, and access denials.
