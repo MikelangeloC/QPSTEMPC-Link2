@@ -17,11 +17,11 @@ This document records repository implementation status against the approved prod
 ## Verified
 
 - TypeScript validation.
-- 162 automated tests across 26 suites.
+- 168 automated tests across 27 suites.
 - Production frontend build.
 - Live landing page.
 - Live liveness and readiness endpoints.
-- Database migration 25, integrity `ok`, and zero foreign-key violations.
+- Database migration 26, integrity `ok`, and zero foreign-key violations.
 
 ## Blocking External Decisions
 

@@ -148,8 +148,8 @@ describe('Security, Integrity & Privacy Audit Remediations', () => {
 
   it('reports a fully applied migration target and no unknown migration versions', () => {
     const preflight = getMigrationPreflight(db);
-    expect(preflight.targetVersion).toBe(25);
-    expect(preflight.currentVersion).toBeGreaterThanOrEqual(25);
+    expect(preflight.targetVersion).toBeGreaterThanOrEqual(25);
+    expect(preflight.currentVersion).toBe(preflight.targetVersion);
     expect(preflight.pendingVersions).toEqual([]);
     expect(preflight.missingVersions).toEqual([]);
   });
