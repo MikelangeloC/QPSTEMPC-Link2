@@ -87,15 +87,15 @@ function todayLocalIso(): string {
 
 function cellTone(cell: CalendarCell, totalUnits: number): string {
   if (totalUnits <= 0 || cell.bookedUnits === 0) {
-    return 'bg-white text-[#616961] hover:bg-[#F4F8F2]';
+    return 'bg-link-surface text-link-text-muted hover:bg-link-tint';
   }
   if (cell.availableUnits === 0) {
-    return 'bg-[#FEE2E2] text-[#991B1B] font-semibold hover:bg-[#FECACA]';
+    return 'bg-link-danger-bg text-link-danger font-semibold hover:bg-link-danger-bg';
   }
   if (cell.occupancyPct >= 65) {
-    return 'bg-[#FEF3C7] text-[#92400E] font-semibold hover:bg-[#FDE68A]';
+    return 'bg-link-warning-bg text-link-warning font-semibold hover:bg-link-warning-bg';
   }
-  return 'bg-[#EEF7EA] text-[#2E7D32] font-semibold hover:bg-[#DCEFD4]';
+  return 'bg-link-tint text-link-deep font-semibold hover:bg-[#DCEFD4]';
 }
 
 export function DormitelOccupancyCalendar({
@@ -164,12 +164,12 @@ export function DormitelOccupancyCalendar({
         noPadding
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F5F7F5] border border-[#E2E5E2]">
+            <div className="inline-flex items-center p-0.5 rounded-lg bg-link-surface-alt border border-link-border">
               <button
                 type="button"
                 onClick={() => setDaysSpan(14)}
                 className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
-                  daysSpan === 14 ? 'bg-[#2E7D32] text-white' : 'text-[#424242] hover:bg-white'
+                  daysSpan === 14 ? 'bg-link-accent-bg text-white' : 'text-link-text hover:bg-link-surface'
                 }`}
               >
                 14 Days
@@ -178,7 +178,7 @@ export function DormitelOccupancyCalendar({
                 type="button"
                 onClick={() => setDaysSpan(30)}
                 className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
-                  daysSpan === 30 ? 'bg-[#2E7D32] text-white' : 'text-[#424242] hover:bg-white'
+                  daysSpan === 30 ? 'bg-link-accent-bg text-white' : 'text-link-text hover:bg-link-surface'
                 }`}
               >
                 30 Days
@@ -190,14 +190,14 @@ export function DormitelOccupancyCalendar({
                 type="button"
                 onClick={() => setStartDate((prev) => shiftIsoDate(prev, -7))}
                 aria-label="Previous week"
-                className="p-1.5 rounded-lg border border-[#DCDCDC] bg-white text-[#424242] hover:bg-[#F5F7F5]"
+                className="p-1.5 rounded-lg border border-link-border-strong bg-link-surface text-link-text hover:bg-link-surface-hover"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 type="button"
                 onClick={() => setStartDate(todayLocalIso())}
-                className="px-2.5 py-1.5 rounded-lg border border-[#DCDCDC] bg-white text-xs font-medium text-[#424242] hover:bg-[#F5F7F5] whitespace-nowrap"
+                className="px-2.5 py-1.5 rounded-lg border border-link-border-strong bg-link-surface text-xs font-medium text-link-text hover:bg-link-surface-hover whitespace-nowrap"
               >
                 Today
               </button>
@@ -205,7 +205,7 @@ export function DormitelOccupancyCalendar({
                 type="button"
                 onClick={() => setStartDate((prev) => shiftIsoDate(prev, 7))}
                 aria-label="Next week"
-                className="p-1.5 rounded-lg border border-[#DCDCDC] bg-white text-[#424242] hover:bg-[#F5F7F5]"
+                className="p-1.5 rounded-lg border border-link-border-strong bg-link-surface text-link-text hover:bg-link-surface-hover"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -225,7 +225,7 @@ export function DormitelOccupancyCalendar({
               type="button"
               onClick={() => void loadCalendar()}
               aria-label="Refresh occupancy calendar"
-              className="p-1.5 rounded-lg border border-[#DCDCDC] bg-white text-[#424242] hover:bg-[#F5F7F5]"
+              className="p-1.5 rounded-lg border border-link-border-strong bg-link-surface text-link-text hover:bg-link-surface-hover"
             >
               <RefreshCw className="w-4 h-4" />
             </button>
@@ -234,46 +234,46 @@ export function DormitelOccupancyCalendar({
       >
         {/* Summary Metrics & Legend Bar */}
         {calendar && (
-          <div className="px-4 py-3 border-b border-[#ECEEEC] bg-[#FCFCFC] flex flex-wrap items-center justify-between gap-4 text-xs">
-            <div className="flex flex-wrap items-center gap-4 text-[#424242]">
+          <div className="px-4 py-3 border-b border-link-border-subtle bg-link-surface-alt flex flex-wrap items-center justify-between gap-4 text-xs">
+            <div className="flex flex-wrap items-center gap-4 text-link-text">
               <span>
                 Window:{' '}
-                <strong className="font-mono text-[#1E241E] tabular-nums">
+                <strong className="font-mono text-link-text-strong tabular-nums">
                   {formatDate(calendar.startDate)} – {formatDate(calendar.endDate)}
                 </strong>
               </span>
-              <span className="text-[#C8CEC8]">·</span>
+              <span className="text-link-border-strong">·</span>
               <span>
                 Avg Occupancy:{' '}
-                <strong className="font-mono text-[#2E7D32] tabular-nums">
+                <strong className="font-mono text-link-deep tabular-nums">
                   {calendar.summary.averageOccupancyPct}%
                 </strong>{' '}
-                <span className="font-mono text-[11px] text-[#616961] tabular-nums">
+                <span className="font-mono text-[11px] text-link-text-muted tabular-nums">
                   ({calendar.summary.totalBookedRoomNights}/{calendar.summary.totalRoomNightsCapacity} room-nights)
                 </span>
               </span>
-              <span className="text-[#C8CEC8]">·</span>
+              <span className="text-link-border-strong">·</span>
               <span className="font-mono tabular-nums">
-                Arrivals: <strong className="text-[#1E241E]">{calendar.summary.arrivalsCount}</strong> · Departures:{' '}
-                <strong className="text-[#1E241E]">{calendar.summary.departuresCount}</strong>
+                Arrivals: <strong className="text-link-text-strong">{calendar.summary.arrivalsCount}</strong> · Departures:{' '}
+                <strong className="text-link-text-strong">{calendar.summary.departuresCount}</strong>
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#616961]">
+            <div className="flex flex-wrap items-center gap-3 text-[11px] text-link-text-muted">
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded border border-[#E2E5E2] bg-white inline-block" />
+                <span className="w-3 h-3 rounded border border-link-border bg-link-surface inline-block" />
                 Open
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded bg-[#EEF7EA] border border-[#C5E1B8] inline-block" />
+                <span className="w-3 h-3 rounded bg-link-tint border border-link-tint-border inline-block" />
                 Booked (&lt;65%)
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded bg-[#FEF3C7] border border-[#FDE68A] inline-block" />
+                <span className="w-3 h-3 rounded bg-link-warning-bg border border-link-warning-border inline-block" />
                 High (65%+)
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded bg-[#FEE2E2] border border-[#FECACA] inline-block" />
+                <span className="w-3 h-3 rounded bg-link-danger-bg border border-link-danger-border inline-block" />
                 Full
               </span>
             </div>
@@ -294,18 +294,18 @@ export function DormitelOccupancyCalendar({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#ECEEEC] bg-[#FAFAFA] text-[11px] text-[#616961]">
-                  <th className="py-2.5 px-4 sticky left-0 z-10 bg-[#FAFAFA] border-r border-[#ECEEEC] min-w-[210px] font-semibold">
+                <tr className="border-b border-link-border-subtle bg-link-surface-alt text-[11px] text-link-text-muted">
+                  <th className="py-2.5 px-4 sticky left-0 z-10 bg-link-surface-alt border-r border-link-border-subtle min-w-[210px] font-semibold">
                     Room Type (Booked / Units)
                   </th>
                   {calendar.days.map((day) => (
                     <th
                       key={day.date}
-                      className={`py-2 px-1.5 text-center min-w-[54px] border-r border-[#F0F2F0] last:border-r-0 ${
+                      className={`py-2 px-1.5 text-center min-w-[54px] border-r border-link-border-subtle last:border-r-0 ${
                         day.isToday
-                          ? 'bg-[#EEF7EA] text-[#2E7D32]'
+                          ? 'bg-link-tint text-link-deep'
                           : day.isWeekend
-                            ? 'bg-[#F5F7F5]'
+                            ? 'bg-link-surface-alt'
                             : ''
                       }`}
                     >
@@ -320,14 +320,14 @@ export function DormitelOccupancyCalendar({
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEEC] text-xs">
+              <tbody className="divide-y divide-link-border-subtle text-xs">
                 {calendar.matrix.map((row) => (
                   <tr key={row.room.id}>
-                    <td className="py-2.5 px-4 sticky left-0 z-10 bg-white border-r border-[#ECEEEC]">
-                      <p className="font-semibold text-[#1E241E] leading-tight">
+                    <td className="py-2.5 px-4 sticky left-0 z-10 bg-link-surface border-r border-link-border-subtle">
+                      <p className="font-semibold text-link-text-strong leading-tight">
                         {row.room.name}
                       </p>
-                      <p className="text-[11px] text-[#616961] font-mono tabular-nums mt-0.5">
+                      <p className="text-[11px] text-link-text-muted font-mono tabular-nums mt-0.5">
                         {row.room.totalUnits} unit{row.room.totalUnits > 1 ? 's' : ''} ·{' '}
                         {row.room.isActive ? 'Active' : 'Offline'}
                       </p>
@@ -338,7 +338,7 @@ export function DormitelOccupancyCalendar({
                       return (
                         <td
                           key={cell.date}
-                          className="p-1 border-r border-[#F0F2F0] last:border-r-0 align-middle"
+                          className="p-1 border-r border-link-border-subtle last:border-r-0 align-middle"
                         >
                           <button
                             type="button"
@@ -349,7 +349,7 @@ export function DormitelOccupancyCalendar({
                             className={`w-full min-h-[42px] rounded-lg px-1 py-1 text-center transition-colors flex flex-col items-center justify-center ${cellTone(
                               cell,
                               row.room.totalUnits
-                            )} ${isSelected ? 'ring-2 ring-[#2E7D32] ring-offset-1' : ''}`}
+                            )} ${isSelected ? 'ring-2 ring-link-deep ring-offset-1' : ''}`}
                           >
                             <span className="font-mono text-[11px] tabular-nums leading-none">
                               {cell.bookedUnits}/{row.room.totalUnits}
@@ -386,7 +386,7 @@ export function DormitelOccupancyCalendar({
                   onClick={() =>
                     onStartWalkIn(selectedContext.room.id, selectedContext.cell.date)
                   }
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#2E7D32] text-white text-xs font-semibold hover:bg-[#246628] whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-link-accent-bg text-white text-xs font-semibold hover:bg-link-accent-hover whitespace-nowrap"
                 >
                   <CalendarPlus className="w-3.5 h-3.5" />
                   <span>Book Walk-In for This Date</span>
@@ -395,7 +395,7 @@ export function DormitelOccupancyCalendar({
               <button
                 type="button"
                 onClick={() => setSelectedCell(null)}
-                className="px-3 py-1.5 rounded-lg border border-[#DCDCDC] bg-white text-xs font-medium text-[#424242] hover:bg-[#F5F7F5]"
+                className="px-3 py-1.5 rounded-lg border border-link-border-strong bg-link-surface text-xs font-medium text-link-text hover:bg-link-surface-hover"
               >
                 Close
               </button>
@@ -403,12 +403,12 @@ export function DormitelOccupancyCalendar({
           }
         >
           {selectedContext.bookings.length === 0 ? (
-            <p className="text-xs text-[#616961]">
+            <p className="text-xs text-link-text-muted">
               No active bookings occupy {selectedContext.room.name} on{' '}
               {formatDate(selectedContext.cell.date)}. All {selectedContext.room.totalUnits} units are open for walk-in or portal reservations.
             </p>
           ) : (
-            <div className="divide-y divide-[#ECEEEC]">
+            <div className="divide-y divide-link-border-subtle">
               {selectedContext.bookings.map((b) => (
                 <div
                   key={b.id}
@@ -416,20 +416,20 @@ export function DormitelOccupancyCalendar({
                 >
                   <div className="space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono font-bold text-[#2E7D32]">{b.bookingCode}</span>
-                      <span className="text-[#C8CEC8]">·</span>
-                      <span className="font-semibold text-[#1E241E]">{b.guestName}</span>
+                      <span className="font-mono font-bold text-link-deep">{b.bookingCode}</span>
+                      <span className="text-link-border-strong">·</span>
+                      <span className="font-semibold text-link-text-strong">{b.guestName}</span>
                       <StatusIndicator status={b.status} />
                       {b.assignedRoomNumber && (
                         <>
-                          <span className="text-[#C8CEC8]">·</span>
-                          <span className="font-mono font-semibold text-[#1E241E]">
+                          <span className="text-link-border-strong">·</span>
+                          <span className="font-mono font-semibold text-link-text-strong">
                             {b.assignedRoomNumber}
                           </span>
                         </>
                       )}
                     </div>
-                    <p className="text-[#616961] font-mono tabular-nums">
+                    <p className="text-link-text-muted font-mono tabular-nums">
                       {formatDate(b.checkInDate)} → {formatDate(b.checkOutDate)} · {b.roomsRequested} room{b.roomsRequested > 1 ? 's' : ''} · {b.guestsCount} guest{b.guestsCount > 1 ? 's' : ''} · {b.mobileNumber}
                     </p>
                   </div>
@@ -437,7 +437,7 @@ export function DormitelOccupancyCalendar({
                     <button
                       type="button"
                       onClick={() => onPrintSlip(b)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-[#DCDCDC] bg-white text-xs font-medium text-[#424242] hover:border-[#2E7D32] hover:text-[#2E7D32] whitespace-nowrap"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-link-border-strong bg-link-surface text-xs font-medium text-link-text hover:border-link-deep hover:text-link-deep whitespace-nowrap"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       <span>Slip</span>
@@ -445,7 +445,7 @@ export function DormitelOccupancyCalendar({
                     <button
                       type="button"
                       onClick={() => onManageBooking(b)}
-                      className="px-3 py-1.5 rounded-lg bg-[#EEF7EA] text-[#2E7D32] border border-[#C5E1B8] text-xs font-semibold hover:bg-[#E1F1DA] whitespace-nowrap"
+                      className="px-3 py-1.5 rounded-lg bg-link-tint text-link-deep border border-link-tint-border text-xs font-semibold hover:bg-link-tint whitespace-nowrap"
                     >
                       Manage
                     </button>

@@ -62,7 +62,7 @@ export function InlineAttachmentCard({
         type="button"
         onClick={() => onOpenPreview(attachment.id)}
         className={`mt-2 block text-left rounded-xl overflow-hidden border transition-opacity hover:opacity-95 ${
-          isMine ? 'border-white/25 bg-black/10' : 'border-[#DCDCDC] bg-[#FAFAFA]'
+          isMine ? 'border-white/25 bg-black/10' : 'border-link-border-strong bg-link-surface-alt'
         }`}
       >
         {thumbUrl ? (
@@ -79,7 +79,7 @@ export function InlineAttachmentCard({
         )}
         <div
           className={`px-2.5 py-1.5 text-[11px] flex items-center justify-between gap-2 ${
-            isMine ? 'bg-black/20 text-white' : 'bg-white text-[#424242]'
+            isMine ? 'bg-black/20 text-white' : 'bg-link-surface text-link-text'
           }`}
         >
           <span className="truncate max-w-[180px]">{attachment.original_filename}</span>
@@ -96,15 +96,15 @@ export function InlineAttachmentCard({
       className={`mt-2 w-full max-w-[280px] flex items-center gap-2.5 px-3 py-2 rounded-xl border text-left transition-colors ${
         isMine
           ? 'bg-white/15 border-white/25 text-white hover:bg-white/20'
-          : 'bg-[#FAFAFA] border-[#DCDCDC] text-[#1E241E] hover:border-[#2E7D32]'
+          : 'bg-link-surface-alt border-link-border-strong text-link-text-strong hover:border-link-deep'
       }`}
     >
-      <FileText className={`w-4 h-4 shrink-0 ${isMine ? 'text-[#D7F0D4]' : 'text-[#2E7D32]'}`} />
+      <FileText className={`w-4 h-4 shrink-0 ${isMine ? 'text-[#D7F0D4]' : 'text-link-deep'}`} />
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium truncate">{attachment.original_filename}</p>
-        <p className={`text-[10px] ${isMine ? 'text-white/80' : 'text-[#6B726B]'}`}>{sizeLabel} · Tap to preview</p>
+        <p className={`text-[10px] ${isMine ? 'text-white/80' : 'text-link-text-muted'}`}>{sizeLabel} · Tap to preview</p>
       </div>
-      <Eye className={`w-3.5 h-3.5 shrink-0 ${isMine ? 'text-white/80' : 'text-[#6B726B]'}`} />
+      <Eye className={`w-3.5 h-3.5 shrink-0 ${isMine ? 'text-white/80' : 'text-link-text-muted'}`} />
     </button>
   );
 }
@@ -143,28 +143,28 @@ export function StagedFilesBar({
       {files.map((item) => (
         <div
           key={item.id}
-          className="relative flex items-center gap-2 pr-2 pl-1.5 py-1 rounded-xl border border-[#C5E1B8] bg-[#F5F9F4] text-xs text-[#1E241E] max-w-[220px]"
+          className="relative flex items-center gap-2 pr-2 pl-1.5 py-1 rounded-xl border border-link-tint-border bg-link-tint text-xs text-link-text-strong max-w-[220px]"
         >
           {item.previewUrl ? (
             <img
               src={item.previewUrl}
               alt={item.file.name}
-              className="w-9 h-9 rounded-lg object-cover border border-[#DCDCDC] shrink-0"
+              className="w-9 h-9 rounded-lg object-cover border border-link-border-strong shrink-0"
             />
           ) : (
-            <div className="w-9 h-9 rounded-lg bg-white border border-[#DCDCDC] flex items-center justify-center shrink-0">
-              <FileText className="w-4 h-4 text-[#2E7D32]" />
+            <div className="w-9 h-9 rounded-lg bg-link-surface border border-link-border-strong flex items-center justify-center shrink-0">
+              <FileText className="w-4 h-4 text-link-deep" />
             </div>
           )}
           <div className="min-w-0 flex-1">
             <p className="text-[11px] font-medium truncate">{item.file.name}</p>
-            <p className="text-[10px] text-[#6B726B]">{Math.max(1, Math.ceil(item.file.size / 1024))} KB</p>
+            <p className="text-[10px] text-link-text-muted">{Math.max(1, Math.ceil(item.file.size / 1024))} KB</p>
           </div>
           <button
             type="button"
             onClick={() => onRemove(item.id)}
             aria-label={`Remove ${item.file.name}`}
-            className="p-1 rounded-full hover:bg-[#E1F1D9] text-[#424242]"
+            className="p-1 rounded-full hover:bg-link-tint text-link-text"
           >
             <X className="w-3.5 h-3.5" />
           </button>

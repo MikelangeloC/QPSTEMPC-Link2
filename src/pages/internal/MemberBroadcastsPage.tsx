@@ -1068,7 +1068,7 @@ export function MemberBroadcastsPage() {
     return (
       <div
         key={index}
-        className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-md bg-[#FAFAFA] border border-[#E5E8E5]"
+        className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-md bg-link-surface-alt border border-link-border"
       >
         <div className="sm:col-span-4">
           <select
@@ -1159,7 +1159,7 @@ export function MemberBroadcastsPage() {
             onClick={removeRule}
             disabled={rulesList.length <= 1}
             title="Remove rule"
-            className="p-2 rounded text-[#6B726B] hover:text-[#B91C1C] hover:bg-[#FEF2F2] disabled:opacity-30"
+            className="p-2 rounded text-link-text-muted hover:text-link-danger hover:bg-link-danger-bg disabled:opacity-30"
           >
             <Trash2 className="w-4 h-4" />
           </button>
@@ -1219,36 +1219,36 @@ export function MemberBroadcastsPage() {
 
       {error && <ErrorBanner message={error} onRetry={() => void loadCoreData()} />}
       {banner && (
-        <div className="px-4 py-3 rounded-lg bg-[#EEF7EA] border border-[#C5E1B8] text-sm text-[#1E4620] flex items-center justify-between gap-3">
+        <div className="px-4 py-3 rounded-lg bg-link-tint border border-link-tint-border text-sm text-link-deep flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0 text-[#2E7D32]" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-link-deep" />
             <span>{banner}</span>
           </div>
           <button
             type="button"
             onClick={() => setBanner(null)}
-            className="text-xs font-medium text-[#2E7D32] hover:underline"
+            className="text-xs font-medium text-link-deep hover:underline"
           >
             Dismiss
           </button>
         </div>
       )}
       {activeJob && (
-        <div className="px-4 py-3 rounded-lg bg-white border border-[#C5E1B8] space-y-2">
+        <div className="px-4 py-3 rounded-lg bg-link-surface border border-link-tint-border space-y-2">
           <div className="flex items-center justify-between gap-3 text-xs">
-            <span className="font-medium text-[#1E241E]">
+            <span className="font-medium text-link-text-strong">
               {activeJob.label} —{' '}
-              <span className="text-[#2E7D32]">
+              <span className="text-link-deep">
                 {activeJob.status === 'completed' ? 'Completed' : 'Processing in background'}
               </span>
             </span>
-            <span className="font-mono tabular-nums text-[#6B726B]">
+            <span className="font-mono tabular-nums text-link-text-muted">
               {activeJob.processed.toLocaleString()} / {activeJob.total.toLocaleString()} ({activeJob.percent}%)
             </span>
           </div>
-          <div className="h-2 rounded-full bg-[#ECEEEC] overflow-hidden">
+          <div className="h-2 rounded-full bg-link-border-subtle overflow-hidden">
             <div
-              className="h-full rounded-full bg-[#2E7D32] transition-all duration-200"
+              className="h-full rounded-full bg-link-accent-bg transition-all duration-200"
               style={{ width: `${activeJob.percent}%` }}
             />
           </div>
@@ -1259,77 +1259,77 @@ export function MemberBroadcastsPage() {
       {overview && (
         <>
           <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
-            <div className="bg-white border border-[#E2E5E2] rounded-lg p-3.5">
-              <p className="text-xs text-[#6B726B]">Member Roster</p>
-              <p className="text-2xl font-semibold text-[#1E241E] tabular-nums mt-1">
+            <div className="bg-link-surface border border-link-border rounded-lg p-3.5">
+              <p className="text-xs text-link-text-muted">Member Roster</p>
+              <p className="text-2xl font-semibold text-link-text-strong tabular-nums mt-1">
                 {overview.stats.totalContacts}
               </p>
-              <p className="text-[11px] text-[#6B726B] mt-0.5">
+              <p className="text-[11px] text-link-text-muted mt-0.5">
                 {overview.stats.activeContacts} active · {overview.stats.portalLinkedContacts} Portal
               </p>
             </div>
-            <div className="bg-white border border-[#E2E5E2] rounded-lg p-3.5">
-              <p className="text-xs text-[#6B726B]">Pending Approval</p>
-              <p className="text-2xl font-semibold text-[#B45309] tabular-nums mt-1">
+            <div className="bg-link-surface border border-link-border rounded-lg p-3.5">
+              <p className="text-xs text-link-text-muted">Pending Approval</p>
+              <p className="text-2xl font-semibold text-link-warning tabular-nums mt-1">
                 {overview.stats.pendingApprovalCampaigns}
               </p>
-              <p className="text-[11px] text-[#6B726B] mt-0.5">Maker-checker queue</p>
+              <p className="text-[11px] text-link-text-muted mt-0.5">Maker-checker queue</p>
             </div>
-            <div className="bg-white border border-[#E2E5E2] rounded-lg p-3.5">
-              <p className="text-xs text-[#6B726B]">Dispatched Campaigns</p>
-              <p className="text-2xl font-semibold text-[#2E7D32] tabular-nums mt-1">
+            <div className="bg-link-surface border border-link-border rounded-lg p-3.5">
+              <p className="text-xs text-link-text-muted">Dispatched Campaigns</p>
+              <p className="text-2xl font-semibold text-link-deep tabular-nums mt-1">
                 {overview.stats.sentCampaigns}
               </p>
-              <p className="text-[11px] text-[#6B726B] mt-0.5">
+              <p className="text-[11px] text-link-text-muted mt-0.5">
                 {overview.stats.totalCampaigns} total created
               </p>
             </div>
-            <div className="bg-white border border-[#E2E5E2] rounded-lg p-3.5">
-              <p className="text-xs text-[#6B726B]">Portal Delivered</p>
-              <p className="text-2xl font-semibold text-[#1E241E] tabular-nums mt-1">
+            <div className="bg-link-surface border border-link-border rounded-lg p-3.5">
+              <p className="text-xs text-link-text-muted">Portal Delivered</p>
+              <p className="text-2xl font-semibold text-link-text-strong tabular-nums mt-1">
                 {overview.stats.portalDelivered}
               </p>
-              <p className="text-[11px] text-[#6B726B] mt-0.5">Zero SMS fee · Instant</p>
+              <p className="text-[11px] text-link-text-muted mt-0.5">Zero SMS fee · Instant</p>
             </div>
-            <div className="bg-white border border-[#E2E5E2] rounded-lg p-3.5">
-              <p className="text-xs text-[#6B726B]">SMS Spend Tracked</p>
-              <p className="text-2xl font-semibold text-[#1E241E] tabular-nums mt-1">
+            <div className="bg-link-surface border border-link-border rounded-lg p-3.5">
+              <p className="text-xs text-link-text-muted">SMS Spend Tracked</p>
+              <p className="text-2xl font-semibold text-link-text-strong tabular-nums mt-1">
                 ₱{Number(overview.stats.smsSpendPhp || 0).toFixed(2)}
               </p>
-              <p className="text-[11px] text-[#6B726B] mt-0.5">
+              <p className="text-[11px] text-link-text-muted mt-0.5">
                 {overview.stats.smsSegmentsSent} seg · ₱{overview.smsUnitCostPhp.toFixed(2)}/seg
               </p>
             </div>
-            <div className="bg-white border border-[#E2E5E2] rounded-lg p-3.5">
-              <p className="text-xs text-[#6B726B]">Permanent Opt-Outs</p>
-              <p className="text-2xl font-semibold text-[#B91C1C] tabular-nums mt-1">
+            <div className="bg-link-surface border border-link-border rounded-lg p-3.5">
+              <p className="text-xs text-link-text-muted">Permanent Opt-Outs</p>
+              <p className="text-2xl font-semibold text-link-danger tabular-nums mt-1">
                 {overview.stats.permanentOptOuts}
               </p>
-              <p className="text-[11px] text-[#6B726B] mt-0.5">RA 10173 protected</p>
+              <p className="text-[11px] text-link-text-muted mt-0.5">RA 10173 protected</p>
             </div>
           </div>
 
           {/* Honest Channel Readiness Strip */}
-          <div className="bg-white border border-[#E2E5E2] rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div className="bg-link-surface border border-link-border rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex flex-wrap items-center gap-4">
-              <span className="inline-flex items-center gap-1.5 text-[#1E241E]">
-                <Bell className="w-3.5 h-3.5 text-[#2E7D32]" />
+              <span className="inline-flex items-center gap-1.5 text-link-text-strong">
+                <Bell className="w-3.5 h-3.5 text-link-deep" />
                 <strong>Portal:</strong>
-                <span className="text-[#2E7D32] font-medium">{overview.providers.portal.label}</span>
+                <span className="text-link-deep font-medium">{overview.providers.portal.label}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[#424242]">
-                <Smartphone className="w-3.5 h-3.5 text-[#6B726B]" />
+              <span className="inline-flex items-center gap-1.5 text-link-text">
+                <Smartphone className="w-3.5 h-3.5 text-link-text-muted" />
                 <strong>SMS:</strong>
                 <span>{overview.providers.sms.label}</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[#424242]">
-                <Mail className="w-3.5 h-3.5 text-[#6B726B]" />
+              <span className="inline-flex items-center gap-1.5 text-link-text">
+                <Mail className="w-3.5 h-3.5 text-link-text-muted" />
                 <strong>Email:</strong>
                 <span>{overview.providers.email.label}</span>
               </span>
             </div>
             {!canWrite && (
-              <span className="text-[11px] font-medium text-[#6B726B]">
+              <span className="text-[11px] font-medium text-link-text-muted">
                 Read-Only Auditor View
               </span>
             )}
@@ -1338,7 +1338,7 @@ export function MemberBroadcastsPage() {
       )}
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-1.5 border-b border-[#E2E5E2] pb-2">
+      <div className="flex flex-wrap gap-1.5 border-b border-link-border pb-2">
         {(
           [
             { key: 'campaigns', label: 'Campaigns', icon: Megaphone, count: campaigns.length },
@@ -1378,8 +1378,8 @@ export function MemberBroadcastsPage() {
               onClick={() => setActiveTab(tab.key)}
               className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-md transition-colors ${
                 active
-                  ? 'bg-[#2E7D32] text-white'
-                  : 'bg-white text-[#424242] border border-[#E2E5E2] hover:bg-[#F5F5F5]'
+                  ? 'bg-link-accent-bg text-white'
+                  : 'bg-link-surface text-link-text border border-link-border hover:bg-link-surface-hover'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -1387,7 +1387,7 @@ export function MemberBroadcastsPage() {
               {tab.count !== undefined && (
                 <span
                   className={`font-mono text-[11px] px-1.5 py-0.5 rounded ${
-                    active ? 'bg-white/20 text-white' : 'bg-[#F0F2F0] text-[#424242]'
+                    active ? 'bg-white/20 text-white' : 'bg-link-canvas text-link-text'
                   }`}
                 >
                   {tab.count}
@@ -1407,7 +1407,7 @@ export function MemberBroadcastsPage() {
             <select
               value={campaignStatusFilter}
               onChange={(e) => setCampaignStatusFilter(e.target.value)}
-              className="px-2.5 py-1.5 text-xs bg-white border border-[#BDBDBD] rounded-md text-[#1E241E]"
+              className="px-2.5 py-1.5 text-xs bg-link-surface border border-link-border-strong rounded-md text-link-text-strong"
             >
               <option value="">All Statuses</option>
               <option value="draft">Draft</option>
@@ -1440,7 +1440,7 @@ export function MemberBroadcastsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#E2E5E2] text-[#6B726B] font-semibold">
+                  <tr className="border-b border-link-border text-link-text-muted font-semibold">
                     <th className="py-2.5 pr-3">Campaign</th>
                     <th className="py-2.5 px-3">Channels</th>
                     <th className="py-2.5 px-3">Audience & Est. Cost</th>
@@ -1449,21 +1449,21 @@ export function MemberBroadcastsPage() {
                     <th className="py-2.5 pl-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEEEC]">
+                <tbody className="divide-y divide-link-border-subtle">
                   {campaigns.map((c) => {
                     const chs = parseChannels(c.channels_json);
                     const isSelfCreator = user?.id === c.creator_id;
                     return (
-                      <tr key={c.id} className="hover:bg-[#FAFAFA] align-top">
+                      <tr key={c.id} className="hover:bg-link-surface-hover align-top">
                         <td className="py-3 pr-3">
-                          <div className="font-mono text-[11px] text-[#6B726B]">{c.campaign_code}</div>
-                          <div className="font-semibold text-[#1E241E] mt-0.5">{c.title}</div>
-                          <div className="text-[11px] text-[#6B726B] mt-0.5">
+                          <div className="font-mono text-[11px] text-link-text-muted">{c.campaign_code}</div>
+                          <div className="font-semibold text-link-text-strong mt-0.5">{c.title}</div>
+                          <div className="text-[11px] text-link-text-muted mt-0.5">
                             {CATEGORY_LABELS[c.category] || c.category}
                             {c.scheduled_at ? ` · Scheduled ${formatDateTime(c.scheduled_at)}` : ''}
                           </div>
                           {c.rejection_reason && (
-                            <p className="text-[11px] text-[#B91C1C] mt-1">
+                            <p className="text-[11px] text-link-danger mt-1">
                               Returned: {c.rejection_reason}
                             </p>
                           )}
@@ -1473,7 +1473,7 @@ export function MemberBroadcastsPage() {
                             {chs.map((ch) => (
                               <span
                                 key={ch}
-                                className="px-2 py-0.5 rounded bg-[#F0F2F0] border border-[#DCDCDC] text-[11px] font-medium uppercase text-[#424242]"
+                                className="px-2 py-0.5 rounded bg-link-canvas border border-link-border-strong text-[11px] font-medium uppercase text-link-text"
                               >
                                 {ch}
                               </span>
@@ -1481,22 +1481,22 @@ export function MemberBroadcastsPage() {
                           </div>
                         </td>
                         <td className="py-3 px-3">
-                          <div className="font-medium text-[#1E241E]">
+                          <div className="font-medium text-link-text-strong">
                             {c.audience_name || `Custom (${c.audience_logic})`}
                           </div>
-                          <div className="text-[11px] text-[#6B726B] tabular-nums mt-0.5">
+                          <div className="text-[11px] text-link-text-muted tabular-nums mt-0.5">
                             Est. {c.estimated_recipients} recipients · SMS est. ₱
                             {Number(c.estimated_sms_cost_php || 0).toFixed(2)}
                           </div>
                           {c.status === 'sent' && (
-                            <div className="text-[11px] text-[#2E7D32] tabular-nums mt-0.5">
+                            <div className="text-[11px] text-link-deep tabular-nums mt-0.5">
                               {c.delivered_count || 0} delivered · {c.suppressed_count || 0} opt-out suppressed
                             </div>
                           )}
                         </td>
                         <td className="py-3 px-3">
-                          <div className="text-[#1E241E]">Maker: {c.creator_name}</div>
-                          <div className="text-[11px] text-[#6B726B] mt-0.5">
+                          <div className="text-link-text-strong">Maker: {c.creator_name}</div>
+                          <div className="text-[11px] text-link-text-muted mt-0.5">
                             Checker: {c.approver_name || 'Pending'}
                           </div>
                         </td>
@@ -1508,7 +1508,7 @@ export function MemberBroadcastsPage() {
                             <button
                               type="button"
                               onClick={() => void handleInspectCampaign(c.id)}
-                              className="px-2.5 py-1 rounded border border-[#DCDCDC] bg-white hover:bg-[#F5F5F5] text-[#424242] inline-flex items-center gap-1"
+                              className="px-2.5 py-1 rounded border border-link-border-strong bg-link-surface hover:bg-link-surface-hover text-link-text inline-flex items-center gap-1"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               Inspect
@@ -1520,7 +1520,7 @@ export function MemberBroadcastsPage() {
                                   setTestSendTarget(c);
                                   setTestSendResults([]);
                                 }}
-                                className="px-2.5 py-1 rounded border border-[#DCDCDC] bg-white hover:bg-[#F5F5F5] text-[#424242]"
+                                className="px-2.5 py-1 rounded border border-link-border-strong bg-link-surface hover:bg-link-surface-hover text-link-text"
                               >
                                 Test Send
                               </button>
@@ -1529,7 +1529,7 @@ export function MemberBroadcastsPage() {
                               <button
                                 type="button"
                                 onClick={() => void handleCampaignAction(c, 'submit')}
-                                className="px-2.5 py-1 rounded bg-[#2E7D32] text-white hover:bg-[#246628]"
+                                className="px-2.5 py-1 rounded bg-link-accent-bg text-white hover:bg-link-accent-hover"
                               >
                                 Submit
                               </button>
@@ -1545,7 +1545,7 @@ export function MemberBroadcastsPage() {
                                       : 'Approve campaign'
                                   }
                                   onClick={() => void handleCampaignAction(c, 'approve')}
-                                  className="px-2.5 py-1 rounded bg-[#2E7D32] text-white hover:bg-[#246628] disabled:opacity-40"
+                                  className="px-2.5 py-1 rounded bg-link-accent-bg text-white hover:bg-link-accent-hover disabled:opacity-40"
                                 >
                                   Approve
                                 </button>
@@ -1555,7 +1555,7 @@ export function MemberBroadcastsPage() {
                                     setRejectTarget(c);
                                     setRejectReason('');
                                   }}
-                                  className="px-2.5 py-1 rounded border border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C] hover:bg-[#FEE2E2]"
+                                  className="px-2.5 py-1 rounded border border-link-danger-border bg-link-danger-bg text-link-danger hover:bg-link-danger-bg"
                                 >
                                   Reject
                                 </button>
@@ -1592,7 +1592,7 @@ export function MemberBroadcastsPage() {
               subtitle="Privacy-safe member alerts with zero sensitive loan balances or financial figures exposed."
             >
               {!canWrite ? (
-                <p className="text-xs text-[#6B726B]">
+                <p className="text-xs text-link-text-muted">
                   Your role has read-only access to status notice audit logs.
                 </p>
               ) : (
@@ -1637,7 +1637,7 @@ export function MemberBroadcastsPage() {
                       {(['portal', 'sms', 'email'] as ChannelKey[]).map((ch) => (
                         <label
                           key={ch}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-[#DCDCDC] bg-[#FAFAFA] cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-link-border-strong bg-link-surface-alt cursor-pointer"
                         >
                           <input
                             type="checkbox"
@@ -1651,11 +1651,11 @@ export function MemberBroadcastsPage() {
                   </div>
 
                   {selectedNoticeTemplate && (
-                    <div className="p-3 rounded-md bg-[#EEF7EA] border border-[#C5E1B8] space-y-1.5">
-                      <p className="text-[11px] font-semibold text-[#2E7D32]">
+                    <div className="p-3 rounded-md bg-link-tint border border-link-tint-border space-y-1.5">
+                      <p className="text-[11px] font-semibold text-link-deep">
                         Rendered Privacy-Safe Message Preview
                       </p>
-                      <p className="text-xs text-[#1E241E] leading-relaxed">
+                      <p className="text-xs text-link-text-strong leading-relaxed">
                         {(selectedNoticeTemplate.portal_body || selectedNoticeTemplate.sms_body).replace(
                           /\{\{member_name\}\}/g,
                           selectedNoticeContact?.full_name || 'Member'
@@ -1691,44 +1691,44 @@ export function MemberBroadcastsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-[#E2E5E2] text-[#6B726B] font-semibold">
+                      <tr className="border-b border-link-border text-link-text-muted font-semibold">
                         <th className="py-2 pr-3">Code & Date</th>
                         <th className="py-2 px-3">Member</th>
                         <th className="py-2 px-3">Notice & Channels</th>
                         <th className="py-2 pl-3">Sent By</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#ECEEEC]">
+                    <tbody className="divide-y divide-link-border-subtle">
                       {statusNotices.map((sn) => (
                         <tr key={sn.id} className="align-top">
                           <td className="py-2.5 pr-3">
-                            <div className="font-mono text-[11px] font-medium text-[#1E241E]">
+                            <div className="font-mono text-[11px] font-medium text-link-text-strong">
                               {sn.notice_code}
                             </div>
-                            <div className="text-[11px] text-[#6B726B]">
+                            <div className="text-[11px] text-link-text-muted">
                               {formatDateTime(sn.created_at)}
                             </div>
                           </td>
                           <td className="py-2.5 px-3">
-                            <div className="font-medium text-[#1E241E]">{sn.member_name}</div>
-                            <div className="font-mono text-[11px] text-[#6B726B]">
+                            <div className="font-medium text-link-text-strong">{sn.member_name}</div>
+                            <div className="font-mono text-[11px] text-link-text-muted">
                               {sn.membership_number || '—'}
                             </div>
                           </td>
                           <td className="py-2.5 px-3">
-                            <div className="font-medium text-[#1E241E]">{sn.notice_label}</div>
+                            <div className="font-medium text-link-text-strong">{sn.notice_label}</div>
                             <div className="flex flex-wrap gap-1 mt-1">
                               {parseChannels(sn.channels_json).map((ch) => (
                                 <span
                                   key={ch}
-                                  className="px-1.5 py-0.5 rounded bg-[#F0F2F0] text-[10px] uppercase font-medium"
+                                  className="px-1.5 py-0.5 rounded bg-link-canvas text-[10px] uppercase font-medium"
                                 >
                                   {ch}
                                 </span>
                               ))}
                             </div>
                           </td>
-                          <td className="py-2.5 pl-3 text-[#424242]">{sn.sent_by_name}</td>
+                          <td className="py-2.5 pl-3 text-link-text">{sn.sent_by_name}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -1749,12 +1749,12 @@ export function MemberBroadcastsPage() {
                 title="Flexible AND / OR Audience Segment Builder"
                 subtitle="Filter members by status, municipality, district, branch, tenure, and contact readiness with automatic deduplication."
                 action={
-                  <div className="inline-flex rounded-md border border-[#BDBDBD] overflow-hidden text-xs">
+                  <div className="inline-flex rounded-md border border-link-border-strong overflow-hidden text-xs">
                     <button
                       type="button"
                       onClick={() => setBuilderLogic('AND')}
                       className={`px-3 py-1 font-medium ${
-                        builderLogic === 'AND' ? 'bg-[#2E7D32] text-white' : 'bg-white text-[#424242]'
+                        builderLogic === 'AND' ? 'bg-link-accent-bg text-white' : 'bg-link-surface text-link-text'
                       }`}
                     >
                       Match ALL (AND)
@@ -1763,7 +1763,7 @@ export function MemberBroadcastsPage() {
                       type="button"
                       onClick={() => setBuilderLogic('OR')}
                       className={`px-3 py-1 font-medium ${
-                        builderLogic === 'OR' ? 'bg-[#2E7D32] text-white' : 'bg-white text-[#424242]'
+                        builderLogic === 'OR' ? 'bg-link-accent-bg text-white' : 'bg-link-surface text-link-text'
                       }`}
                     >
                       Match ANY (OR)
@@ -1793,7 +1793,7 @@ export function MemberBroadcastsPage() {
                 {canWrite && (
                   <form
                     onSubmit={(e) => void handleSaveAudience(e)}
-                    className="mt-5 pt-4 border-t border-[#ECEEEC] grid grid-cols-1 sm:grid-cols-12 gap-3 items-end"
+                    className="mt-5 pt-4 border-t border-link-border-subtle grid grid-cols-1 sm:grid-cols-12 gap-3 items-end"
                   >
                     <div className="sm:col-span-5">
                       <label className={labelClass}>Save Segment Name</label>
@@ -1832,53 +1832,53 @@ export function MemberBroadcastsPage() {
                 {builderPreview ? (
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 gap-2.5">
-                      <div className="p-3 rounded-md bg-[#EEF7EA] border border-[#C5E1B8]">
-                        <p className="text-[11px] text-[#2E7D32] font-medium">Deduplicated Members</p>
-                        <p className="text-2xl font-semibold text-[#1E241E] tabular-nums">
+                      <div className="p-3 rounded-md bg-link-tint border border-link-tint-border">
+                        <p className="text-[11px] text-link-deep font-medium">Deduplicated Members</p>
+                        <p className="text-2xl font-semibold text-link-text-strong tabular-nums">
                           {builderPreview.deduplicatedCount}
                         </p>
                       </div>
-                      <div className="p-3 rounded-md bg-[#FAFAFA] border border-[#E5E8E5]">
-                        <p className="text-[11px] text-[#6B726B] font-medium">Opt-Outs Suppressed</p>
-                        <p className="text-2xl font-semibold text-[#B91C1C] tabular-nums">
+                      <div className="p-3 rounded-md bg-link-surface-alt border border-link-border">
+                        <p className="text-[11px] text-link-text-muted font-medium">Opt-Outs Suppressed</p>
+                        <p className="text-2xl font-semibold text-link-danger tabular-nums">
                           {builderPreview.suppressedOptOut}
                         </p>
                       </div>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                      <div className="p-2 rounded border border-[#E5E8E5]">
-                        <div className="font-semibold text-[#1E241E] tabular-nums">
+                      <div className="p-2 rounded border border-link-border">
+                        <div className="font-semibold text-link-text-strong tabular-nums">
                           {builderPreview.portalEligible}
                         </div>
-                        <div className="text-[11px] text-[#6B726B]">Portal Ready</div>
+                        <div className="text-[11px] text-link-text-muted">Portal Ready</div>
                       </div>
-                      <div className="p-2 rounded border border-[#E5E8E5]">
-                        <div className="font-semibold text-[#1E241E] tabular-nums">
+                      <div className="p-2 rounded border border-link-border">
+                        <div className="font-semibold text-link-text-strong tabular-nums">
                           {builderPreview.smsEligible}
                         </div>
-                        <div className="text-[11px] text-[#6B726B]">SMS Valid</div>
+                        <div className="text-[11px] text-link-text-muted">SMS Valid</div>
                       </div>
-                      <div className="p-2 rounded border border-[#E5E8E5]">
-                        <div className="font-semibold text-[#1E241E] tabular-nums">
+                      <div className="p-2 rounded border border-link-border">
+                        <div className="font-semibold text-link-text-strong tabular-nums">
                           {builderPreview.emailEligible}
                         </div>
-                        <div className="text-[11px] text-[#6B726B]">Email Valid</div>
+                        <div className="text-[11px] text-link-text-muted">Email Valid</div>
                       </div>
                     </div>
 
                     {builderPreview.sampleRecipients.length > 0 && (
                       <div>
-                        <p className="text-xs font-semibold text-[#1E241E] mb-2">
+                        <p className="text-xs font-semibold text-link-text-strong mb-2">
                           Sample Matched Members (up to 12)
                         </p>
-                        <div className="max-h-56 overflow-y-auto divide-y divide-[#ECEEEC] border border-[#ECEEEC] rounded-md">
+                        <div className="max-h-56 overflow-y-auto divide-y divide-link-border-subtle border border-link-border-subtle rounded-md">
                           {builderPreview.sampleRecipients.map((r) => (
                             <div key={r.id} className="px-3 py-2 text-xs flex justify-between gap-2">
                               <div className="min-w-0">
-                                <div className="font-medium text-[#1E241E] truncate">
+                                <div className="font-medium text-link-text-strong truncate">
                                   {r.full_name}
                                 </div>
-                                <div className="text-[11px] text-[#6B726B] truncate">
+                                <div className="text-[11px] text-link-text-muted truncate">
                                   {r.branch || r.area_municipality || 'No branch'} ·{' '}
                                   {r.mobile_number || 'No mobile'}
                                 </div>
@@ -1905,19 +1905,19 @@ export function MemberBroadcastsPage() {
               {audiences.map((a) => (
                 <div
                   key={a.id}
-                  className="p-4 rounded-lg border border-[#E2E5E2] bg-[#FAFAFA] flex flex-col justify-between gap-3"
+                  className="p-4 rounded-lg border border-link-border bg-link-surface-alt flex flex-col justify-between gap-3"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-semibold text-[#1E241E]">{a.name}</h3>
-                      <span className="px-1.5 py-0.5 rounded bg-white border border-[#DCDCDC] font-mono text-[10px]">
+                      <h3 className="text-sm font-semibold text-link-text-strong">{a.name}</h3>
+                      <span className="px-1.5 py-0.5 rounded bg-link-surface border border-link-border-strong font-mono text-[10px]">
                         {a.logic_operator}
                       </span>
                     </div>
                     {a.description && (
-                      <p className="text-xs text-[#6B726B] mt-1">{a.description}</p>
+                      <p className="text-xs text-link-text-muted mt-1">{a.description}</p>
                     )}
-                    <div className="mt-2.5 flex flex-wrap gap-2 text-[11px] text-[#424242] tabular-nums">
+                    <div className="mt-2.5 flex flex-wrap gap-2 text-[11px] text-link-text tabular-nums">
                       <span>
                         <strong>{a.previewCounts.deduplicatedCount}</strong> members
                       </span>
@@ -1928,11 +1928,11 @@ export function MemberBroadcastsPage() {
                     </div>
                   </div>
                   {canWrite && (
-                    <div className="flex justify-end pt-2 border-t border-[#ECEEEC]">
+                    <div className="flex justify-end pt-2 border-t border-link-border-subtle">
                       <button
                         type="button"
                         onClick={() => void handleDeleteAudience(a.id)}
-                        className="text-xs text-[#B91C1C] hover:underline inline-flex items-center gap-1"
+                        className="text-xs text-link-danger hover:underline inline-flex items-center gap-1"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         Delete
@@ -2038,7 +2038,7 @@ export function MemberBroadcastsPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#E2E5E2] text-[#6B726B] font-semibold">
+                  <tr className="border-b border-link-border text-link-text-muted font-semibold">
                     <th className="py-2 pr-3">Member</th>
                     <th className="py-2 px-3">Status</th>
                     <th className="py-2 px-3">Area / District / Branch</th>
@@ -2047,12 +2047,12 @@ export function MemberBroadcastsPage() {
                     <th className="py-2 pl-3">Portal / Opt-Out</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEEEC]">
+                <tbody className="divide-y divide-link-border-subtle">
                   {contacts.map((c) => (
-                    <tr key={c.id} className="hover:bg-[#FAFAFA]">
+                    <tr key={c.id} className="hover:bg-link-surface-hover">
                       <td className="py-2.5 pr-3">
-                        <div className="font-medium text-[#1E241E]">{c.full_name}</div>
-                        <div className="font-mono text-[11px] text-[#6B726B]">
+                        <div className="font-medium text-link-text-strong">{c.full_name}</div>
+                        <div className="font-mono text-[11px] text-link-text-muted">
                           {c.membership_number || 'No Ref #'} · {c.source.replace(/_/g, ' ')}
                         </div>
                       </td>
@@ -2060,12 +2060,12 @@ export function MemberBroadcastsPage() {
                         <StatusIndicator status={c.membership_status} />
                       </td>
                       <td className="py-2.5 px-3">
-                        <div className="text-[#1E241E]">{c.branch || '—'}</div>
-                        <div className="text-[11px] text-[#6B726B]">
+                        <div className="text-link-text-strong">{c.branch || '—'}</div>
+                        <div className="text-[11px] text-link-text-muted">
                           {[c.area_municipality, c.district].filter(Boolean).join(' · ') || '—'}
                         </div>
                       </td>
-                      <td className="py-2.5 px-3 whitespace-nowrap text-[#424242]">
+                      <td className="py-2.5 px-3 whitespace-nowrap text-link-text">
                         {c.admission_date ? formatDate(c.admission_date) : '—'}
                       </td>
                       <td className="py-2.5 px-3">
@@ -2074,33 +2074,33 @@ export function MemberBroadcastsPage() {
                           {c.mobile_number && (
                             <span
                               className={`text-[10px] font-medium ${
-                                c.is_mobile_valid ? 'text-[#2E7D32]' : 'text-[#B91C1C]'
+                                c.is_mobile_valid ? 'text-link-deep' : 'text-link-danger'
                               }`}
                             >
                               {c.is_mobile_valid ? 'Valid PH' : 'Invalid'}
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-[#6B726B]">
+                        <div className="text-[11px] text-link-text-muted">
                           {c.email || 'No email'}{' '}
                           {c.email && !c.is_email_valid ? (
-                            <span className="text-[#B91C1C] font-medium">(Invalid)</span>
+                            <span className="text-link-danger font-medium">(Invalid)</span>
                           ) : null}
                         </div>
                       </td>
                       <td className="py-2.5 pl-3">
                         <div className="flex flex-wrap gap-1.5">
                           {c.member_account_id ? (
-                            <span className="px-2 py-0.5 rounded bg-[#EEF7EA] border border-[#C5E1B8] text-[#2E7D32] text-[11px] font-medium">
+                            <span className="px-2 py-0.5 rounded bg-link-tint border border-link-tint-border text-link-deep text-[11px] font-medium">
                               Portal Linked
                             </span>
                           ) : (
-                            <span className="px-2 py-0.5 rounded bg-[#F5F5F5] border border-[#DCDCDC] text-[#6B726B] text-[11px]">
+                            <span className="px-2 py-0.5 rounded bg-link-canvas border border-link-border-strong text-link-text-muted text-[11px]">
                               Roster Only
                             </span>
                           )}
                           {c.opt_out_count > 0 && (
-                            <span className="px-2 py-0.5 rounded bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[11px] font-medium">
+                            <span className="px-2 py-0.5 rounded bg-link-danger-bg border border-link-danger-border text-link-danger text-[11px] font-medium">
                               Opted Out ({c.opt_out_count})
                             </span>
                           )}
@@ -2133,7 +2133,7 @@ export function MemberBroadcastsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-[#E2E5E2] text-[#6B726B] font-semibold">
+                    <tr className="border-b border-link-border text-link-text-muted font-semibold">
                       <th className="py-2 pr-3">Batch</th>
                       <th className="py-2 px-3">File</th>
                       <th className="py-2 px-3">Rows</th>
@@ -2143,23 +2143,23 @@ export function MemberBroadcastsPage() {
                       <th className="py-2 pl-3">Uploaded By</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECEEEC]">
+                  <tbody className="divide-y divide-link-border-subtle">
                     {imports.map((imp) => (
                       <tr key={imp.id}>
-                        <td className="py-2.5 pr-3 font-mono font-medium text-[#1E241E]">
+                        <td className="py-2.5 pr-3 font-mono font-medium text-link-text-strong">
                           {imp.import_code}
                         </td>
                         <td className="py-2.5 px-3">
-                          <div className="font-medium text-[#1E241E]">{imp.filename}</div>
-                          <div className="text-[11px] text-[#6B726B]">
+                          <div className="font-medium text-link-text-strong">{imp.filename}</div>
+                          <div className="text-[11px] text-link-text-muted">
                             {formatDateTime(imp.created_at)}
                           </div>
                         </td>
                         <td className="py-2.5 px-3 tabular-nums">{imp.total_rows}</td>
-                        <td className="py-2.5 px-3 tabular-nums text-[#2E7D32]">
+                        <td className="py-2.5 px-3 tabular-nums text-link-deep">
                           +{imp.imported_count} / {imp.updated_count} upd
                         </td>
-                        <td className="py-2.5 px-3 tabular-nums text-[#B45309]">
+                        <td className="py-2.5 px-3 tabular-nums text-link-warning">
                           {imp.duplicate_count} dup · {imp.invalid_contact_count} invalid
                         </td>
                         <td className="py-2.5 px-3 tabular-nums">{imp.skipped_opt_out_count}</td>
@@ -2183,7 +2183,7 @@ export function MemberBroadcastsPage() {
               subtitle="Suppression entries persist permanently across future CSV/Excel re-imports and portal syncs."
             >
               {!canWrite ? (
-                <p className="text-xs text-[#6B726B]">Read-only access.</p>
+                <p className="text-xs text-link-text-muted">Read-only access.</p>
               ) : (
                 <form onSubmit={(e) => void handleRecordOptOut(e)} className="space-y-3.5">
                   <div>
@@ -2285,35 +2285,35 @@ export function MemberBroadcastsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-[#E2E5E2] text-[#6B726B] font-semibold">
+                      <tr className="border-b border-link-border text-link-text-muted font-semibold">
                         <th className="py-2 pr-3">Member / Target</th>
                         <th className="py-2 px-3">Scope</th>
                         <th className="py-2 px-3">Reason & Audit</th>
                         {canApprove && <th className="py-2 pl-3 text-right">Action</th>}
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#ECEEEC]">
+                    <tbody className="divide-y divide-link-border-subtle">
                       {optOuts.map((o) => (
                         <tr key={o.id} className="align-top">
                           <td className="py-2.5 pr-3">
-                            <div className="font-medium text-[#1E241E]">
+                            <div className="font-medium text-link-text-strong">
                               {o.contact_name || 'Direct Number / Email'}
                             </div>
-                            <div className="font-mono text-[11px] text-[#6B726B]">
+                            <div className="font-mono text-[11px] text-link-text-muted">
                               {[o.mobile_number, o.email].filter(Boolean).join(' · ')}
                             </div>
                           </td>
                           <td className="py-2.5 px-3">
-                            <div className="font-medium text-[#B91C1C]">
+                            <div className="font-medium text-link-danger">
                               {CATEGORY_LABELS[o.category] || o.category}
                             </div>
-                            <div className="text-[11px] text-[#6B726B] uppercase">
+                            <div className="text-[11px] text-link-text-muted uppercase">
                               Channel: {o.channel}
                             </div>
                           </td>
                           <td className="py-2.5 px-3">
-                            <div className="text-[#424242]">{o.reason}</div>
-                            <div className="text-[11px] text-[#6B726B] mt-0.5">
+                            <div className="text-link-text">{o.reason}</div>
+                            <div className="text-[11px] text-link-text-muted mt-0.5">
                               Recorded by {o.recorded_by_name || 'Staff'} ·{' '}
                               {formatDateTime(o.created_at)}
                             </div>
@@ -2323,7 +2323,7 @@ export function MemberBroadcastsPage() {
                               <button
                                 type="button"
                                 onClick={() => void handleRemoveOptOut(o.id)}
-                                className="text-[#B91C1C] hover:underline text-xs"
+                                className="text-link-danger hover:underline text-xs"
                               >
                                 Remove
                               </button>
@@ -2420,8 +2420,8 @@ export function MemberBroadcastsPage() {
                       key={ch}
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border cursor-pointer ${
                         cmpChannels.includes(ch)
-                          ? 'bg-[#EEF7EA] border-[#2E7D32] text-[#2E7D32] font-medium'
-                          : 'bg-white border-[#DCDCDC] text-[#424242]'
+                          ? 'bg-link-tint border-link-deep text-link-deep font-medium'
+                          : 'bg-link-surface border-link-border-strong text-link-text'
                       }`}
                     >
                       <input
@@ -2445,15 +2445,15 @@ export function MemberBroadcastsPage() {
               </div>
             </div>
 
-            <div className="p-3 rounded-md bg-[#FAFAFA] border border-[#E5E8E5] space-y-2.5">
+            <div className="p-3 rounded-md bg-link-surface-alt border border-link-border space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#1E241E]">Target Audience</span>
-                <div className="inline-flex rounded border border-[#BDBDBD] overflow-hidden text-[11px]">
+                <span className="text-xs font-semibold text-link-text-strong">Target Audience</span>
+                <div className="inline-flex rounded border border-link-border-strong overflow-hidden text-[11px]">
                   <button
                     type="button"
                     onClick={() => setCmpAudienceMode('saved')}
                     className={`px-2.5 py-1 ${
-                      cmpAudienceMode === 'saved' ? 'bg-[#2E7D32] text-white' : 'bg-white'
+                      cmpAudienceMode === 'saved' ? 'bg-link-accent-bg text-white' : 'bg-link-surface'
                     }`}
                   >
                     Saved Audience
@@ -2462,7 +2462,7 @@ export function MemberBroadcastsPage() {
                     type="button"
                     onClick={() => setCmpAudienceMode('custom')}
                     className={`px-2.5 py-1 ${
-                      cmpAudienceMode === 'custom' ? 'bg-[#2E7D32] text-white' : 'bg-white'
+                      cmpAudienceMode === 'custom' ? 'bg-link-accent-bg text-white' : 'bg-link-surface'
                     }`}
                   >
                     Custom AND/OR Rules
@@ -2490,7 +2490,7 @@ export function MemberBroadcastsPage() {
                       type="button"
                       onClick={() => setCmpLogic('AND')}
                       className={`px-2 py-0.5 rounded border ${
-                        cmpLogic === 'AND' ? 'bg-[#2E7D32] text-white border-[#2E7D32]' : 'bg-white'
+                        cmpLogic === 'AND' ? 'bg-link-accent-bg text-white border-link-deep' : 'bg-link-surface'
                       }`}
                     >
                       AND
@@ -2499,7 +2499,7 @@ export function MemberBroadcastsPage() {
                       type="button"
                       onClick={() => setCmpLogic('OR')}
                       className={`px-2 py-0.5 rounded border ${
-                        cmpLogic === 'OR' ? 'bg-[#2E7D32] text-white border-[#2E7D32]' : 'bg-white'
+                        cmpLogic === 'OR' ? 'bg-link-accent-bg text-white border-link-deep' : 'bg-link-surface'
                       }`}
                     >
                       OR
@@ -2514,7 +2514,7 @@ export function MemberBroadcastsPage() {
                         defaultRuleForField('area_municipality', overview?.filterOptions),
                       ])
                     }
-                    className="text-xs font-medium text-[#2E7D32] hover:underline"
+                    className="text-xs font-medium text-link-deep hover:underline"
                   >
                     + Add Filter Rule
                   </button>
@@ -2571,7 +2571,7 @@ export function MemberBroadcastsPage() {
               </div>
             )}
 
-            <div className="flex flex-wrap justify-end gap-2 pt-3 border-t border-[#ECEEEC]">
+            <div className="flex flex-wrap justify-end gap-2 pt-3 border-t border-link-border-subtle">
               <button
                 type="button"
                 onClick={() => setComposerOpen(false)}
@@ -2600,32 +2600,32 @@ export function MemberBroadcastsPage() {
 
           {/* Right Live Preview & SMS Cost Estimator */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="p-4 rounded-lg border border-[#E2E5E2] bg-[#FAFAFA] space-y-3">
+            <div className="p-4 rounded-lg border border-link-border bg-link-surface-alt space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-semibold text-[#1E241E]">
+                <h4 className="text-xs font-semibold text-link-text-strong">
                   Live Reach & SMS Cost Estimator
                 </h4>
-                <span className="text-[11px] font-mono text-[#6B726B]">
+                <span className="text-[11px] font-mono text-link-text-muted">
                   ₱{(cmpPreview?.smsEstimate.unitCostPhp ?? overview?.smsUnitCostPhp ?? 0.56).toFixed(2)}/seg
                 </span>
               </div>
               {cmpPreview ? (
                 <>
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="p-2.5 rounded bg-white border border-[#E5E8E5]">
-                      <div className="text-[#6B726B] text-[11px]">Deduplicated Reach</div>
-                      <div className="text-lg font-semibold text-[#1E241E] tabular-nums">
+                    <div className="p-2.5 rounded bg-link-surface border border-link-border">
+                      <div className="text-link-text-muted text-[11px]">Deduplicated Reach</div>
+                      <div className="text-lg font-semibold text-link-text-strong tabular-nums">
                         {cmpPreview.reachableCount}
                       </div>
                     </div>
-                    <div className="p-2.5 rounded bg-[#EEF7EA] border border-[#C5E1B8]">
-                      <div className="text-[#2E7D32] text-[11px]">Est. SMS Spend</div>
-                      <div className="text-lg font-semibold text-[#1E241E] tabular-nums">
+                    <div className="p-2.5 rounded bg-link-tint border border-link-tint-border">
+                      <div className="text-link-deep text-[11px]">Est. SMS Spend</div>
+                      <div className="text-lg font-semibold text-link-text-strong tabular-nums">
                         ₱{cmpPreview.smsEstimate.estimatedCostPhp.toFixed(2)}
                       </div>
                     </div>
                   </div>
-                  <div className="text-[11px] text-[#424242] space-y-1">
+                  <div className="text-[11px] text-link-text space-y-1">
                     <div className="flex justify-between">
                       <span>Portal Eligible (Free Instant):</span>
                       <strong className="tabular-nums">{cmpPreview.portalEligible}</strong>
@@ -2638,11 +2638,11 @@ export function MemberBroadcastsPage() {
                       <span>Valid Email:</span>
                       <strong className="tabular-nums">{cmpPreview.emailEligible}</strong>
                     </div>
-                    <div className="flex justify-between text-[#B91C1C]">
+                    <div className="flex justify-between text-link-danger">
                       <span>Permanent Opt-Outs Suppressed:</span>
                       <strong className="tabular-nums">{cmpPreview.suppressedOptOut}</strong>
                     </div>
-                    <div className="flex justify-between pt-1 border-t border-[#E5E8E5]">
+                    <div className="flex justify-between pt-1 border-t border-link-border">
                       <span>SMS Encoding & Segments:</span>
                       <strong className="font-mono">
                         {cmpPreview.smsEstimate.encoding} · {cmpPreview.smsEstimate.charCount} chars ·{' '}
@@ -2663,7 +2663,7 @@ export function MemberBroadcastsPage() {
                 <span>Live Mobile SMS Preview</span>
               </div>
               <div className="mt-3 min-h-[92px]">
-                <div className="inline-block max-w-full rounded-xl rounded-tl-sm bg-[#2E7D32] text-white px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap break-words">
+                <div className="inline-block max-w-full rounded-xl rounded-tl-sm bg-link-accent-bg text-white px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap break-words">
                   {cmpSmsBody.trim() ||
                     'Type an SMS message on the left to preview how members will see it on their mobile phone.'}
                 </div>
@@ -2680,7 +2680,7 @@ export function MemberBroadcastsPage() {
               </div>
             </div>
 
-            <div className="p-3 rounded-md bg-[#FFFBEB] border border-[#FDE68A] text-[11px] text-[#92400E] flex items-start gap-2">
+            <div className="p-3 rounded-md bg-link-warning-bg border border-link-warning-border text-[11px] text-link-warning flex items-start gap-2">
               <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
                 RA 10173 Safeguard: Never include ATM PINs, passwords, OTPs, or private loan balances in bulk broadcasts. Maker-checker approval is strictly enforced before dispatch.
@@ -2707,7 +2707,7 @@ export function MemberBroadcastsPage() {
         title={testSendTarget ? `Test Send — ${testSendTarget.campaign_code}` : 'Test Send'}
       >
         <form onSubmit={(e) => void handleTestSend(e)} className="space-y-4">
-          <p className="text-xs text-[#6B726B]">
+          <p className="text-xs text-link-text-muted">
             Verify message rendering and channel validation on your own test contact before submitting for approval.
           </p>
           <div>
@@ -2729,7 +2729,7 @@ export function MemberBroadcastsPage() {
             />
           </div>
           {testSendResults.length > 0 && (
-            <div className="p-3 rounded-md bg-[#FAFAFA] border border-[#E5E8E5] space-y-2 text-xs">
+            <div className="p-3 rounded-md bg-link-surface-alt border border-link-border space-y-2 text-xs">
               {testSendResults.map((r, idx) => (
                 <div key={idx} className="flex items-start justify-between gap-2">
                   <div>

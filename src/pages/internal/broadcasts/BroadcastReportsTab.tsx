@@ -48,7 +48,7 @@ export function BroadcastReportsTab({
             <select
               value={reportPeriod}
               onChange={(e) => onPeriodChange(e.target.value as 'all' | 'monthly' | 'yearly')}
-              className="px-2.5 py-1.5 text-xs bg-white border border-[#BDBDBD] rounded-md"
+              className="px-2.5 py-1.5 text-xs bg-link-surface border border-link-border-strong rounded-md"
             >
               <option value="all">All Time</option>
               <option value="monthly">Last 30 Days</option>
@@ -90,33 +90,33 @@ export function BroadcastReportsTab({
         ) : (
           <div className="space-y-5">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-3.5 rounded-lg bg-[#FAFAFA] border border-[#E5E8E5]">
-                <p className="text-xs text-[#6B726B]">Campaigns in Period</p>
-                <p className="text-xl font-semibold text-[#1E241E] tabular-nums mt-1">
+              <div className="p-3.5 rounded-lg bg-link-surface-alt border border-link-border">
+                <p className="text-xs text-link-text-muted">Campaigns in Period</p>
+                <p className="text-xl font-semibold text-link-text-strong tabular-nums mt-1">
                   {reportData.totals.campaignCount}
                 </p>
               </div>
-              <div className="p-3.5 rounded-lg bg-[#EEF7EA] border border-[#C5E1B8]">
-                <p className="text-xs text-[#2E7D32]">Portal Delivered</p>
-                <p className="text-xl font-semibold text-[#1E241E] tabular-nums mt-1">
+              <div className="p-3.5 rounded-lg bg-link-tint border border-link-tint-border">
+                <p className="text-xs text-link-deep">Portal Delivered</p>
+                <p className="text-xl font-semibold text-link-text-strong tabular-nums mt-1">
                   {reportData.totals.portalDelivered}
                 </p>
               </div>
-              <div className="p-3.5 rounded-lg bg-[#FAFAFA] border border-[#E5E8E5]">
-                <p className="text-xs text-[#6B726B]">Actual SMS Cost</p>
-                <p className="text-xl font-semibold text-[#1E241E] tabular-nums mt-1">
+              <div className="p-3.5 rounded-lg bg-link-surface-alt border border-link-border">
+                <p className="text-xs text-link-text-muted">Actual SMS Cost</p>
+                <p className="text-xl font-semibold text-link-text-strong tabular-nums mt-1">
                   ₱{reportData.totals.actualSmsCostPhp.toFixed(2)}
                 </p>
-                <p className="text-[11px] text-[#6B726B]">
+                <p className="text-[11px] text-link-text-muted">
                   {reportData.totals.actualSmsSegments} segments · {reportData.totals.smsSent} sent
                 </p>
               </div>
-              <div className="p-3.5 rounded-lg bg-[#FAFAFA] border border-[#E5E8E5]">
-                <p className="text-xs text-[#6B726B]">Opt-Outs Suppressed</p>
-                <p className="text-xl font-semibold text-[#B45309] tabular-nums mt-1">
+              <div className="p-3.5 rounded-lg bg-link-surface-alt border border-link-border">
+                <p className="text-xs text-link-text-muted">Opt-Outs Suppressed</p>
+                <p className="text-xl font-semibold text-link-warning tabular-nums mt-1">
                   {reportData.totals.suppressedOptOut}
                 </p>
-                <p className="text-[11px] text-[#6B726B]">
+                <p className="text-[11px] text-link-text-muted">
                   {reportData.totals.statusNoticesCount} status notices logged
                 </p>
               </div>
@@ -125,7 +125,7 @@ export function BroadcastReportsTab({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="border-b border-[#E2E5E2] text-[#6B726B] font-semibold">
+                  <tr className="border-b border-link-border text-link-text-muted font-semibold">
                     <th className="py-2 pr-3">Campaign</th>
                     <th className="py-2 px-3">Status</th>
                     <th className="py-2 px-3">Portal</th>
@@ -136,31 +136,31 @@ export function BroadcastReportsTab({
                     <th className="py-2 pl-3">Dispatched</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEEEC]">
+                <tbody className="divide-y divide-link-border-subtle">
                   {reportData.campaigns.map((row) => (
                     <tr key={String(row.id)}>
                       <td className="py-2.5 pr-3">
-                        <div className="font-mono text-[11px] text-[#6B726B]">
+                        <div className="font-mono text-[11px] text-link-text-muted">
                           {String(row.campaign_code)}
                         </div>
-                        <div className="font-medium text-[#1E241E]">{String(row.title)}</div>
+                        <div className="font-medium text-link-text-strong">{String(row.title)}</div>
                       </td>
                       <td className="py-2.5 px-3">
                         <StatusIndicator status={String(row.status)} />
                       </td>
-                      <td className="py-2.5 px-3 tabular-nums font-medium text-[#2E7D32]">
+                      <td className="py-2.5 px-3 tabular-nums font-medium text-link-deep">
                         {Number(row.portal_delivered || 0)}
                       </td>
                       <td className="py-2.5 px-3 tabular-nums">{Number(row.sms_sent || 0)}</td>
                       <td className="py-2.5 px-3 tabular-nums">{Number(row.email_sent || 0)}</td>
-                      <td className="py-2.5 px-3 tabular-nums text-[#B45309]">
+                      <td className="py-2.5 px-3 tabular-nums text-link-warning">
                         {Number(row.suppressed_opt_out || 0)}
                       </td>
                       <td className="py-2.5 px-3 tabular-nums">
                         Est. ₱{Number(row.estimated_sms_cost_php || 0).toFixed(2)} / Act. ₱
                         {Number(row.actual_sms_cost_php || 0).toFixed(2)}
                       </td>
-                      <td className="py-2.5 pl-3 text-[#6B726B]">
+                      <td className="py-2.5 pl-3 text-link-text-muted">
                         {formatDateTime(row.sent_at ? String(row.sent_at) : null)}
                       </td>
                     </tr>

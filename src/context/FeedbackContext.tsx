@@ -93,13 +93,13 @@ export function FeedbackProvider({ children }: { children: React.ReactNode }) {
           <div className="space-y-4">
             <div className="flex items-start gap-3">
               {confirmState.tone === 'danger' ? (
-                <AlertTriangle className="w-5 h-5 text-[#B91C1C] shrink-0 mt-0.5" aria-hidden="true" />
+                <AlertTriangle className="w-5 h-5 text-link-danger shrink-0 mt-0.5" aria-hidden="true" />
               ) : (
-                <Info className="w-5 h-5 text-[#2E7D32] shrink-0 mt-0.5" aria-hidden="true" />
+                <Info className="w-5 h-5 text-link-deep shrink-0 mt-0.5" aria-hidden="true" />
               )}
-              <p className="text-sm text-[#424242] leading-relaxed">{confirmState.message}</p>
+              <p className="text-sm text-link-text leading-relaxed">{confirmState.message}</p>
             </div>
-            <div className="flex justify-end gap-2 pt-2 border-t border-[#ECEEEC]">
+            <div className="flex justify-end gap-2 pt-2 border-t border-link-border-subtle">
               <button
                 type="button"
                 onClick={() => settleConfirm(false)}
@@ -132,12 +132,12 @@ export function FeedbackProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((t) => {
           const styles =
             t.tone === 'success'
-              ? 'bg-[#EEF7EA] border-[#C5E1B8] text-[#1E4620]'
+              ? 'bg-link-success-bg border-link-success-border text-link-success'
               : t.tone === 'error'
-                ? 'bg-[#FEF2F2] border-[#FECACA] text-[#991B1B]'
+                ? 'bg-link-danger-bg border-link-danger-border text-link-danger'
                 : t.tone === 'warning'
-                  ? 'bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]'
-                  : 'bg-white border-[#DCDCDC] text-[#1E241E]';
+                  ? 'bg-link-warning-bg border-link-warning-border text-link-warning'
+                  : 'bg-link-surface border-link-border-strong text-link-text-strong';
           const Icon =
             t.tone === 'success'
               ? CheckCircle2
@@ -160,7 +160,7 @@ export function FeedbackProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => dismissToast(t.id)}
                 aria-label="Dismiss notification"
-                className="p-1 rounded-md opacity-70 hover:opacity-100 hover:bg-black/5 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6DBE45]"
+                className="p-1 rounded-md opacity-70 hover:opacity-100 hover:bg-black/10 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-deep"
               >
                 <X className="w-3.5 h-3.5" />
               </button>

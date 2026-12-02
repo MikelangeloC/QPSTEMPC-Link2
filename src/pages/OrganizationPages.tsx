@@ -81,7 +81,7 @@ export function DepartmentDirectoryPage({ onNavigate }: { onNavigate: (path: str
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <h1 className="link-page-title">Department Workspaces Directory</h1>
           <p className="link-meta mt-1">
@@ -136,10 +136,10 @@ export function DepartmentDirectoryPage({ onNavigate }: { onNavigate: (path: str
             ]}
           />
 
-          <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
-            <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-2.5">
+          <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
+            <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex flex-wrap items-center justify-between gap-2.5">
               <div className="relative flex-1 min-w-[200px] max-w-sm">
-                <Search className="w-3.5 h-3.5 text-[#5B635B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-3.5 h-3.5 text-link-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={search}
@@ -149,7 +149,7 @@ export function DepartmentDirectoryPage({ onNavigate }: { onNavigate: (path: str
                   className={`${inputClass} pl-8 py-1.5`}
                 />
               </div>
-              <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">
+              <span className="font-mono text-[12px] text-link-text-muted tabular-nums">
                 {visibleDepartments.length} of {departments.length} units
               </span>
             </div>
@@ -165,7 +165,7 @@ export function DepartmentDirectoryPage({ onNavigate }: { onNavigate: (path: str
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] font-medium text-[#5B635B]">
+                    <tr className="border-b border-link-border bg-link-canvas text-[12px] font-medium text-link-text-muted">
                       <th className="py-2 pl-4 pr-3 font-medium">Code</th>
                       <th className="py-2 px-3 font-medium">Department &amp; Mandate</th>
                       <th className="py-2 px-3 font-medium">Department Head</th>
@@ -176,34 +176,34 @@ export function DepartmentDirectoryPage({ onNavigate }: { onNavigate: (path: str
                       <th className="py-2 pl-3 pr-4 font-medium text-right">Workspace</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECEEEC] text-[13px]">
+                  <tbody className="divide-y divide-link-border-subtle text-[13px]">
                     {visibleDepartments.map((d) => (
                       <tr
                         key={d.id}
                         onClick={() => onNavigate(`/departments/${d.id}`)}
-                        className="hover:bg-[#F7F9F7] cursor-pointer transition-colors"
+                        className="hover:bg-link-surface-hover cursor-pointer transition-colors"
                       >
-                        <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] font-semibold text-[#2E7D32] whitespace-nowrap">
+                        <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] font-semibold text-link-deep whitespace-nowrap">
                           {d.code}
                         </td>
                         <td className="py-2.5 px-3 min-w-[240px]">
-                          <p className="font-medium text-[#1E241E] leading-snug">{d.name}</p>
+                          <p className="font-medium text-link-text-strong leading-snug">{d.name}</p>
                           {d.description && (
-                            <p className="text-[12px] text-[#5B635B] line-clamp-1 mt-0.5 max-w-xl">
+                            <p className="text-[12px] text-link-text-muted line-clamp-1 mt-0.5 max-w-xl">
                               {d.description}
                             </p>
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-[13px] text-[#424242] whitespace-nowrap">
-                          {d.head_name || <span className="text-[#5B635B]">Unassigned</span>}
+                        <td className="py-2.5 px-3 text-[13px] text-link-text whitespace-nowrap">
+                          {d.head_name || <span className="text-link-text-muted">Unassigned</span>}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[12px] text-[#1E241E] tabular-nums">
+                        <td className="py-2.5 px-3 text-right font-mono text-[12px] text-link-text-strong tabular-nums">
                           {d.member_count ?? 0}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[12px] text-[#1E241E] tabular-nums">
+                        <td className="py-2.5 px-3 text-right font-mono text-[12px] text-link-text-strong tabular-nums">
                           {d.open_task_count ?? 0}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono text-[12px] text-[#2E7D32] tabular-nums">
+                        <td className="py-2.5 px-3 text-right font-mono text-[12px] text-link-deep tabular-nums">
                           {d.incoming_request_count ?? 0}
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
@@ -216,7 +216,7 @@ export function DepartmentDirectoryPage({ onNavigate }: { onNavigate: (path: str
                               e.stopPropagation();
                               onNavigate(`/departments/${d.id}`);
                             }}
-                            className="inline-flex items-center gap-1 text-[12px] font-medium text-[#2E7D32] hover:underline"
+                            className="inline-flex items-center gap-1 text-[12px] font-medium text-link-deep hover:underline"
                           >
                             <span>Open</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -302,7 +302,7 @@ export function EmployeeDirectoryPage({ onNavigate }: { onNavigate: (path: strin
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <h1 className="link-page-title">Employee Directory</h1>
           <p className="link-meta mt-1">
@@ -327,10 +327,10 @@ export function EmployeeDirectoryPage({ onNavigate }: { onNavigate: (path: strin
         ]}
       />
 
-      <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
-        <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex flex-wrap items-center gap-2.5">
+      <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
+        <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex flex-wrap items-center gap-2.5">
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="w-3.5 h-3.5 text-[#5B635B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-link-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={search}
@@ -386,7 +386,7 @@ export function EmployeeDirectoryPage({ onNavigate }: { onNavigate: (path: strin
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] font-medium text-[#5B635B]">
+                <tr className="border-b border-link-border bg-link-canvas text-[12px] font-medium text-link-text-muted">
                   <th className="py-2 pl-4 pr-3 font-medium">Code</th>
                   <th className="py-2 px-3 font-medium">Employee</th>
                   <th className="py-2 px-3 font-medium">Department</th>
@@ -395,14 +395,14 @@ export function EmployeeDirectoryPage({ onNavigate }: { onNavigate: (path: strin
                   <th className="py-2 pl-3 pr-4 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEEC] text-[13px]">
+              <tbody className="divide-y divide-link-border-subtle text-[13px]">
                 {employees.map((e) => (
                   <tr
                     key={e.id}
                     onClick={() => onNavigate(`/employees/${e.id}`)}
-                    className="hover:bg-[#F7F9F7] cursor-pointer transition-colors"
+                    className="hover:bg-link-surface-hover cursor-pointer transition-colors"
                   >
-                    <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-[#5B635B] whitespace-nowrap">
+                    <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-link-text-muted whitespace-nowrap">
                       {e.employee_code}
                     </td>
                     <td className="py-2.5 px-3">
@@ -412,20 +412,20 @@ export function EmployeeDirectoryPage({ onNavigate }: { onNavigate: (path: strin
                           ev.stopPropagation();
                           onNavigate(`/employees/${e.id}`);
                         }}
-                        className="font-medium text-[#1E241E] hover:text-[#2E7D32] hover:underline text-left block leading-snug"
+                        className="font-medium text-link-text-strong hover:text-link-deep hover:underline text-left block leading-snug"
                       >
                         {e.full_name}
                       </button>
-                      <span className="text-[12px] text-[#5B635B]">{e.email}</span>
+                      <span className="text-[12px] text-link-text-muted">{e.email}</span>
                     </td>
-                    <td className="py-2.5 px-3 text-[#424242] whitespace-nowrap">
+                    <td className="py-2.5 px-3 text-link-text whitespace-nowrap">
                       {e.department_name || 'Unassigned'}
                     </td>
                     <td className="py-2.5 px-3">
-                      <div className="text-[#1E241E]">{e.position_title || '—'}</div>
-                      <div className="text-[12px] text-[#5B635B]">{e.role_name}</div>
+                      <div className="text-link-text-strong">{e.position_title || '—'}</div>
+                      <div className="text-[12px] text-link-text-muted">{e.role_name}</div>
                     </td>
-                    <td className="py-2.5 px-3 text-[#424242] whitespace-nowrap">
+                    <td className="py-2.5 px-3 text-link-text whitespace-nowrap">
                       {e.supervisor_name || '—'}
                     </td>
                     <td className="py-2.5 pl-3 pr-4 whitespace-nowrap">
@@ -526,19 +526,19 @@ export function EmployeeProfilePage({
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-[#5B635B] mb-1">
+          <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-link-text-muted mb-1">
             <button
               type="button"
               onClick={() => onNavigate('/employees')}
-              className="inline-flex items-center gap-1 hover:text-[#1E241E] transition-colors"
+              className="inline-flex items-center gap-1 hover:text-link-text-strong transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Employees</span>
             </button>
             <span aria-hidden="true">/</span>
-            <span className="font-mono font-semibold text-[#2E7D32]">{emp.employee_code}</span>
+            <span className="font-mono font-semibold text-link-deep">{emp.employee_code}</span>
           </div>
           <h1 className="link-page-title">{emp.full_name}</h1>
           <p className="link-meta mt-0.5">
@@ -560,26 +560,26 @@ export function EmployeeProfilePage({
       <SplitWorkspace
         ratio="65-35"
         primary={
-          <div className="divide-y divide-[#E2E5E2]">
+          <div className="divide-y divide-link-border">
             <section className="p-5">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="link-section-title">Assignment History</h2>
-                <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">
+                <span className="font-mono text-[12px] text-link-text-muted tabular-nums">
                   {data.assignments.length} record{data.assignments.length === 1 ? '' : 's'}
                 </span>
               </div>
               {data.assignments.length === 0 ? (
                 <EmptyState title="No recorded assignments" description="Department assignments will appear here." />
               ) : (
-                <div className="divide-y divide-[#ECEEEC]">
+                <div className="divide-y divide-link-border-subtle">
                   {data.assignments.map((a) => (
                     <div key={a.id} className="py-3 flex items-center justify-between gap-4 text-[13px]">
                       <div>
-                        <p className="font-medium text-[#1E241E]">
+                        <p className="font-medium text-link-text-strong">
                           {a.department_name}
                           {a.position_title ? ` · ${a.position_title}` : ''}
                         </p>
-                        <p className="text-[12px] text-[#5B635B] mt-0.5">
+                        <p className="text-[12px] text-link-text-muted mt-0.5">
                           <span className="capitalize">{a.assignment_type}</span> · Start{' '}
                           <span className="font-mono tabular-nums">{formatDate(a.start_date)}</span>
                           {a.end_date ? ` · End ${formatDate(a.end_date)}` : ''}
@@ -597,20 +597,20 @@ export function EmployeeProfilePage({
               <section className="p-5">
                 <div className="flex items-center justify-between mb-3">
                   <h2 className="link-section-title">Direct Reports</h2>
-                  <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">
+                  <span className="font-mono text-[12px] text-link-text-muted tabular-nums">
                     {data.directReports.length}
                   </span>
                 </div>
-                <div className="divide-y divide-[#ECEEEC] border border-[#E2E5E2] rounded-md">
+                <div className="divide-y divide-link-border-subtle border border-link-border rounded-md">
                   {data.directReports.map((dr) => (
                     <button
                       key={dr.id}
                       type="button"
                       onClick={() => onNavigate(`/employees/${dr.id}`)}
-                      className="w-full text-left px-3.5 py-2.5 hover:bg-[#F7F9F7] flex items-center justify-between gap-3 text-[13px] transition-colors"
+                      className="w-full text-left px-3.5 py-2.5 hover:bg-link-surface-hover flex items-center justify-between gap-3 text-[13px] transition-colors"
                     >
-                      <span className="font-medium text-[#1E241E]">{dr.full_name}</span>
-                      <span className="font-mono text-[12px] text-[#5B635B]">{dr.employee_code}</span>
+                      <span className="font-medium text-link-text-strong">{dr.full_name}</span>
+                      <span className="font-mono text-[12px] text-link-text-muted">{dr.employee_code}</span>
                     </button>
                   ))}
                 </div>
@@ -623,32 +623,32 @@ export function EmployeeProfilePage({
             <h2 className="link-section-title">Employee Record</h2>
             <dl className="space-y-2.5 text-[12px]">
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Status</dt>
+                <dt className="text-link-text-muted">Status</dt>
                 <dd><StatusDot status={emp.status} /></dd>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-[#5B635B]">Email</dt>
-                <dd className="text-[#1E241E] font-medium text-right break-all">{emp.email}</dd>
+                <dt className="text-link-text-muted">Email</dt>
+                <dd className="text-link-text-strong font-medium text-right break-all">{emp.email}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-[#5B635B]">Primary Unit</dt>
-                <dd className="text-[#1E241E] text-right">{emp.department_name || 'Unassigned'}</dd>
+                <dt className="text-link-text-muted">Primary Unit</dt>
+                <dd className="text-link-text-strong text-right">{emp.department_name || 'Unassigned'}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-[#5B635B]">Role</dt>
-                <dd className="text-[#1E241E] text-right">{emp.role_name}</dd>
+                <dt className="text-link-text-muted">Role</dt>
+                <dd className="text-link-text-strong text-right">{emp.role_name}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-[#5B635B]">Reporting To</dt>
-                <dd className="text-[#1E241E] text-right">{emp.supervisor_name || 'Not configured'}</dd>
+                <dt className="text-link-text-muted">Reporting To</dt>
+                <dd className="text-link-text-strong text-right">{emp.supervisor_name || 'Not configured'}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-[#5B635B]">Office</dt>
-                <dd className="text-[#1E241E] text-right">{emp.office_location}</dd>
+                <dt className="text-link-text-muted">Office</dt>
+                <dd className="text-link-text-strong text-right">{emp.office_location}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-[#5B635B]">Phone</dt>
-                <dd className="text-[#1E241E] font-mono tabular-nums text-right">{emp.phone || '—'}</dd>
+                <dt className="text-link-text-muted">Phone</dt>
+                <dd className="text-link-text-strong font-mono tabular-nums text-right">{emp.phone || '—'}</dd>
               </div>
             </dl>
           </div>
@@ -759,7 +759,7 @@ export function OrganizationChartPage({ onNavigate }: { onNavigate: (path: strin
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <h1 className="link-page-title">Organization Chart</h1>
           <p className="link-meta mt-1">
@@ -785,24 +785,24 @@ export function OrganizationChartPage({ onNavigate }: { onNavigate: (path: strin
             {departments.map((d) => {
               const deptMembers = members.filter((m) => m.primary_department_id === d.id);
               return (
-                <section key={d.id} className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden flex flex-col">
-                  <div className="px-4 py-3 border-b border-[#E2E5E2] bg-[#FAFAFA] flex items-start justify-between gap-2">
+                <section key={d.id} className="bg-link-surface border border-link-border rounded-md overflow-hidden flex flex-col">
+                  <div className="px-4 py-3 border-b border-link-border bg-link-surface-alt flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-[11px] font-semibold text-[#2E7D32]">{d.code}</span>
-                        <span className="font-mono text-[11px] text-[#5B635B] tabular-nums">
+                        <span className="font-mono text-[11px] font-semibold text-link-deep">{d.code}</span>
+                        <span className="font-mono text-[11px] text-link-text-muted tabular-nums">
                           {deptMembers.length} staff
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => onNavigate(`/departments/${d.id}`)}
-                        className="text-[14px] font-semibold text-[#1E241E] hover:text-[#2E7D32] text-left leading-snug mt-0.5 block"
+                        className="text-[14px] font-semibold text-link-text-strong hover:text-link-deep text-left leading-snug mt-0.5 block"
                       >
                         {d.name}
                       </button>
-                      <p className="text-[12px] text-[#5B635B] mt-0.5">
-                        Head: <span className="text-[#1E241E] font-medium">{d.head_name || 'Unassigned'}</span>
+                      <p className="text-[12px] text-link-text-muted mt-0.5">
+                        Head: <span className="text-link-text-strong font-medium">{d.head_name || 'Unassigned'}</span>
                       </p>
                     </div>
                     {hasPermission('org.manage') && (
@@ -817,25 +817,25 @@ export function OrganizationChartPage({ onNavigate }: { onNavigate: (path: strin
                           });
                           setSelectedHeadId(d.head_user_id ? String(d.head_user_id) : '');
                         }}
-                        className="text-[12px] font-medium text-[#2E7D32] hover:underline shrink-0"
+                        className="text-[12px] font-medium text-link-deep hover:underline shrink-0"
                       >
                         Set Head
                       </button>
                     )}
                   </div>
-                  <div className="divide-y divide-[#ECEEEC] flex-1">
+                  <div className="divide-y divide-link-border-subtle flex-1">
                     {deptMembers.length === 0 ? (
-                      <p className="px-4 py-3 text-[12px] text-[#5B635B]">No personnel assigned to this unit yet.</p>
+                      <p className="px-4 py-3 text-[12px] text-link-text-muted">No personnel assigned to this unit yet.</p>
                     ) : (
                       deptMembers.map((m) => (
                         <button
                           key={m.id}
                           type="button"
                           onClick={() => onNavigate(`/employees/${m.id}`)}
-                          className="w-full flex items-center justify-between text-left px-4 py-2 hover:bg-[#F7F9F7] text-[12px] transition-colors"
+                          className="w-full flex items-center justify-between text-left px-4 py-2 hover:bg-link-surface-hover text-[12px] transition-colors"
                         >
-                          <span className="font-medium text-[#1E241E] truncate">{m.full_name}</span>
-                          <span className="text-[#5B635B] truncate ml-2">{m.position_title || m.role_name}</span>
+                          <span className="font-medium text-link-text-strong truncate">{m.full_name}</span>
+                          <span className="text-link-text-muted truncate ml-2">{m.position_title || m.role_name}</span>
                         </button>
                       ))
                     )}

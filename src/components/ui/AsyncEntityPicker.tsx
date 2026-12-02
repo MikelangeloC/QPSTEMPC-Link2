@@ -152,9 +152,9 @@ export function AsyncEntityPicker<TMeta = unknown>({
 
       {!open && hasValue ? (
         <div
-          className={`w-full flex items-center justify-between gap-2 bg-white border border-[#BDBDBD] rounded-md text-[#1E241E] ${
+          className={`w-full flex items-center justify-between gap-2 bg-link-surface border border-link-border-strong rounded-md text-link-text-strong ${
             compact ? 'px-2 py-1 text-xs' : 'px-3 py-2 text-sm'
-          } ${disabled ? 'opacity-60 bg-[#F5F5F5]' : 'hover:border-[#2E7D32]'}`}
+          } ${disabled ? 'opacity-60 bg-link-canvas' : 'hover:border-link-deep'}`}
         >
           <button
             type="button"
@@ -165,7 +165,7 @@ export function AsyncEntityPicker<TMeta = unknown>({
             }}
             className="flex items-center gap-1.5 min-w-0 flex-1 text-left"
           >
-            <User className="w-3.5 h-3.5 text-[#2E7D32] shrink-0" />
+            <User className="w-3.5 h-3.5 text-link-deep shrink-0" />
             <span className="truncate font-medium">{displayText}</span>
           </button>
           {!disabled && (
@@ -174,7 +174,7 @@ export function AsyncEntityPicker<TMeta = unknown>({
               onClick={() => handleSelect(null)}
               aria-label="Clear selection"
               title="Clear selection"
-              className="p-0.5 rounded text-[#6B726B] hover:text-[#B91C1C] hover:bg-[#FEF2F2] shrink-0"
+              className="p-0.5 rounded text-link-text-muted hover:text-link-danger hover:bg-link-danger-bg shrink-0"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -183,7 +183,7 @@ export function AsyncEntityPicker<TMeta = unknown>({
       ) : (
         <div className="relative">
           <Search
-            className={`absolute left-2.5 top-1/2 -translate-y-1/2 text-[#6B726B] pointer-events-none ${
+            className={`absolute left-2.5 top-1/2 -translate-y-1/2 text-link-text-muted pointer-events-none ${
               compact ? 'w-3.5 h-3.5' : 'w-4 h-4'
             }`}
           />
@@ -200,36 +200,36 @@ export function AsyncEntityPicker<TMeta = unknown>({
             }}
             onKeyDown={handleKeyDown}
             placeholder={hasValue ? displayText : placeholder}
-            className={`w-full bg-white border border-[#BDBDBD] rounded-md text-[#1E241E] placeholder:text-[#8E948E] focus:outline-none focus:border-[#2E7D32] focus:ring-1 focus:ring-[#6DBE45] disabled:opacity-60 ${
+            className={`w-full bg-link-surface border border-link-border-strong rounded-md text-link-text-strong placeholder:text-link-text-muted focus:outline-none focus:border-link-deep focus:ring-1 focus:ring-link-deep disabled:opacity-60 ${
               compact ? 'pl-8 pr-7 py-1 text-xs' : 'pl-9 pr-8 py-2 text-sm'
             }`}
           />
           {loading && (
-            <Loader2 className="w-3.5 h-3.5 text-[#2E7D32] animate-spin absolute right-2.5 top-1/2 -translate-y-1/2" />
+            <Loader2 className="w-3.5 h-3.5 text-link-deep animate-spin absolute right-2.5 top-1/2 -translate-y-1/2" />
           )}
         </div>
       )}
 
       {open && !disabled && (
-        <div className="absolute left-0 right-0 mt-1 z-50 bg-white border border-[#DCDCDC] rounded-md shadow-lg overflow-hidden min-w-[240px]">
+        <div className="absolute left-0 right-0 mt-1 z-50 bg-link-surface border border-link-border-strong rounded-md shadow-lg overflow-hidden min-w-[240px]">
           {emptyOptionLabel && (
             <button
               type="button"
               onClick={() => handleSelect(null)}
-              className="w-full text-left px-3 py-2 text-xs text-[#6B726B] hover:bg-[#F5F5F5] border-b border-[#ECEEEC]"
+              className="w-full text-left px-3 py-2 text-xs text-link-text-muted hover:bg-link-surface-hover border-b border-link-border-subtle"
             >
               {emptyOptionLabel}
             </button>
           )}
 
-          <div className="max-h-60 overflow-y-auto divide-y divide-[#F0F2F0]">
+          <div className="max-h-60 overflow-y-auto divide-y divide-link-border-subtle">
             {loading && options.length === 0 ? (
-              <div className="px-3 py-3 text-xs text-[#6B726B] flex items-center gap-2">
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#2E7D32]" />
+              <div className="px-3 py-3 text-xs text-link-text-muted flex items-center gap-2">
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-link-deep" />
                 <span>Searching database...</span>
               </div>
             ) : options.length === 0 ? (
-              <div className="px-3 py-3 text-xs text-[#6B726B]">
+              <div className="px-3 py-3 text-xs text-link-text-muted">
                 No matching records found. Try another name, ID, or mobile number.
               </div>
             ) : (
@@ -240,17 +240,17 @@ export function AsyncEntityPicker<TMeta = unknown>({
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => handleSelect(opt)}
                   className={`w-full text-left px-3 py-2 flex items-center justify-between gap-2 transition-colors ${
-                    idx === activeIndex ? 'bg-[#EEF7EA]' : 'hover:bg-[#FAFAFA]'
+                    idx === activeIndex ? 'bg-link-tint' : 'hover:bg-link-surface-hover'
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="text-xs font-medium text-[#1E241E] truncate">{opt.label}</div>
+                    <div className="text-xs font-medium text-link-text-strong truncate">{opt.label}</div>
                     {opt.sublabel && (
-                      <div className="text-[11px] text-[#6B726B] truncate">{opt.sublabel}</div>
+                      <div className="text-[11px] text-link-text-muted truncate">{opt.sublabel}</div>
                     )}
                   </div>
                   {opt.badge && (
-                    <span className="px-1.5 py-0.5 rounded bg-[#F0F2F0] text-[10px] font-mono text-[#424242] shrink-0">
+                    <span className="px-1.5 py-0.5 rounded bg-link-surface-alt text-[10px] font-mono text-link-text shrink-0">
                       {opt.badge}
                     </span>
                   )}
@@ -260,7 +260,7 @@ export function AsyncEntityPicker<TMeta = unknown>({
           </div>
 
           {total > options.length && (
-            <div className="px-3 py-1.5 bg-[#FAFAFA] border-t border-[#ECEEEC] text-[11px] text-[#6B726B]">
+            <div className="px-3 py-1.5 bg-link-surface-alt border-t border-link-border-subtle text-[11px] text-link-text-muted">
               Showing top {options.length} of {total.toLocaleString()} matches — keep typing to narrow
             </div>
           )}

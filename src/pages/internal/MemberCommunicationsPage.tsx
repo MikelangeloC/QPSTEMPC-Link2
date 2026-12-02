@@ -1138,17 +1138,17 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
   );
 
   return (
-    <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-white">
+    <div className="flex-1 min-h-0 flex flex-col overflow-hidden bg-link-surface">
       {error && (
-        <div className="shrink-0 px-4 py-2 border-b border-[#E2E5E2] bg-white">
+        <div className="shrink-0 px-4 py-2 border-b border-link-border bg-link-surface">
           <ErrorBanner message={error} onRetry={loadInbox} />
         </div>
       )}
 
       {/* Bulk Inbox Action Bar (Visible when multi-selecting) */}
       {canManage && selectedBulkIds.length > 0 && (
-        <div className="shrink-0 bg-[#F1F7EE] border-b border-[#C5E1B8] px-4 py-2 flex flex-wrap items-center gap-2 text-xs">
-          <span className="font-semibold text-[#1E241E] tabular-nums">
+        <div className="shrink-0 bg-link-tint border-b border-link-tint-border px-4 py-2 flex flex-wrap items-center gap-2 text-xs">
+          <span className="font-semibold text-link-text-strong tabular-nums">
             {selectedBulkIds.length} selected
           </span>
 
@@ -1170,7 +1170,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                   employeeId: Number(bulkAssignEmpId),
                 })
               }
-              className="px-2.5 py-1.5 rounded-lg bg-[#2E7D32] text-white font-semibold disabled:opacity-45"
+              className="px-2.5 py-1.5 rounded-lg bg-link-accent-bg text-white font-semibold disabled:opacity-45"
             >
               Assign
             </button>
@@ -1183,7 +1183,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                   employeeId: null,
                 })
               }
-              className="px-2.5 py-1.5 rounded-lg border border-[#C5E1B8] bg-white text-[#424242] hover:bg-[#F5F5F5] font-medium disabled:opacity-45"
+              className="px-2.5 py-1.5 rounded-lg border border-link-tint-border bg-link-surface text-link-text hover:bg-link-surface-hover font-medium disabled:opacity-45"
             >
               Unassign
             </button>
@@ -1193,7 +1193,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
             <select
               value={bulkStatus}
               onChange={(e) => setBulkStatus(e.target.value)}
-              className="rounded-lg border border-[#C5E1B8] bg-white px-2 py-1.5 text-xs"
+              className="rounded-lg border border-link-tint-border bg-link-surface px-2 py-1.5 text-xs"
             >
               <option value="">Set status...</option>
               {[
@@ -1213,7 +1213,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
               type="button"
               disabled={bulkActionBusy || !bulkStatus}
               onClick={() => void handleBulkAction({ action: 'status', status: bulkStatus })}
-              className="px-2.5 py-1.5 rounded-lg bg-[#2E7D32] text-white font-semibold disabled:opacity-45"
+              className="px-2.5 py-1.5 rounded-lg bg-link-accent-bg text-white font-semibold disabled:opacity-45"
             >
               Apply
             </button>
@@ -1224,7 +1224,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
               <select
                 value={bulkLabelId}
                 onChange={(e) => setBulkLabelId(e.target.value)}
-                className="rounded-lg border border-[#C5E1B8] bg-white px-2 py-1.5 text-xs"
+                className="rounded-lg border border-link-tint-border bg-link-surface px-2 py-1.5 text-xs"
               >
                 <option value="">Tag label...</option>
                 {allLabels.map((l) => (
@@ -1239,7 +1239,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                 onClick={() =>
                   void handleBulkAction({ action: 'add_label', labelId: Number(bulkLabelId) })
                 }
-                className="px-2.5 py-1.5 rounded-lg bg-[#2E7D32] text-white font-semibold disabled:opacity-45"
+                className="px-2.5 py-1.5 rounded-lg bg-link-accent-bg text-white font-semibold disabled:opacity-45"
               >
                 Add Tag
               </button>
@@ -1252,7 +1252,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
               setSelectedBulkIds([]);
               setBulkMode(false);
             }}
-            className="ml-auto text-[#424242] hover:text-[#1E241E] font-medium underline"
+            className="ml-auto text-link-text hover:text-link-text-strong font-medium underline"
           >
             Done
           </button>
@@ -1261,19 +1261,19 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
 
       {/* Full-Bleed Three-Pane Cooperative Service Workspace */}
       {/* Mobile (<md): 2-screen model | Tablet (md..xl): 2-panel + CRM drawer | Desktop (xl+): ~26% / 48% / 26% */}
-      <div className="flex-1 min-h-0 flex bg-white overflow-hidden">
+      <div className="flex-1 min-h-0 flex bg-link-surface overflow-hidden">
         {/* ==================== LEFT PANEL / MOBILE SCREEN 1: TRIAGE INBOX (~26%) ==================== */}
         <section
           aria-label="Member Conversations Inbox"
           className={`${
             selectedId ? 'hidden md:flex' : 'flex'
-          } w-full md:w-[300px] xl:w-[26%] xl:min-w-[300px] xl:max-w-[360px] shrink-0 flex-col h-full min-h-0 bg-white md:border-r md:border-[#E2E5E2] overflow-hidden`}
+          } w-full md:w-[300px] xl:w-[26%] xl:min-w-[300px] xl:max-w-[360px] shrink-0 flex-col h-full min-h-0 bg-link-surface md:border-r md:border-link-border overflow-hidden`}
         >
           {/* Inbox Top Header & Triage Controls */}
-          <div className="shrink-0 px-3.5 pt-3 pb-0 space-y-2.5 border-b border-[#E2E5E2] bg-white">
+          <div className="shrink-0 px-3.5 pt-3 pb-0 space-y-2.5 border-b border-link-border bg-link-surface">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-baseline gap-2 min-w-0">
-                <h1 className="font-display text-[15px] font-semibold tracking-tight text-[#1E241E] whitespace-nowrap shrink-0">
+                <h1 className="font-display text-[15px] font-semibold tracking-tight text-link-text-strong whitespace-nowrap shrink-0">
                   Inbox
                 </h1>
                 {(counts.unread ?? 0) > 0 && (
@@ -1283,8 +1283,8 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     title={view === 'unread' ? 'Show all conversations' : 'Filter to unread conversations'}
                     className={`font-mono text-[11px] font-semibold tabular-nums whitespace-nowrap shrink-0 transition-colors ${
                       view === 'unread'
-                        ? 'text-[#1E241E] underline decoration-[#2E7D32]'
-                        : 'text-[#2E7D32] hover:underline'
+                        ? 'text-link-text-strong underline decoration-[#2E7D32]'
+                        : 'text-link-deep hover:underline'
                     }`}
                   >
                     {counts.unread} unread
@@ -1297,7 +1297,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                   <button
                     type="button"
                     onClick={() => setStartConversationOpen(true)}
-                    className="inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-md border border-[#2E7D32] bg-[#2E7D32] text-white hover:bg-[#246628] text-[12px] font-semibold transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-md border border-link-deep bg-link-accent-bg text-white hover:bg-link-accent-hover text-[12px] font-semibold transition-colors whitespace-nowrap"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span className="hidden 2xl:inline">New Member Chat</span>
@@ -1307,7 +1307,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                   <button
                     type="button"
                     onClick={() => setAppointmentsOpen(true)}
-                    className="inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-md border border-[#CBD2CB] bg-white text-[#1E241E] hover:bg-[#F5F5F5] text-[12px] font-medium transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-md border border-link-border-strong bg-link-surface text-link-text-strong hover:bg-link-surface-hover text-[12px] font-medium transition-colors whitespace-nowrap"
                   >
                     Appointments
                   </button>
@@ -1318,9 +1318,9 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     onClick={() => setBulkRemitOpen(true)}
                     title="Bulk Remittance Upload"
                     aria-label="Bulk Remittance Upload"
-                    className="inline-flex items-center justify-center gap-1.5 h-8 px-2 2xl:px-2.5 rounded-md border border-[#CBD2CB] bg-white text-[#1E241E] hover:bg-[#F5F5F5] hover:border-[#A6B0A6] text-[12px] font-medium transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 h-8 px-2 2xl:px-2.5 rounded-md border border-link-border-strong bg-link-surface text-link-text-strong hover:bg-link-surface-hover hover:border-link-border-strong text-[12px] font-medium transition-colors whitespace-nowrap"
                   >
-                    <FileSpreadsheet className="w-3.5 h-3.5 text-[#2E7D32] shrink-0" />
+                    <FileSpreadsheet className="w-3.5 h-3.5 text-link-deep shrink-0" />
                     <span className="hidden 2xl:inline">Remittance</span>
                   </button>
                 )}
@@ -1337,8 +1337,8 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     aria-label={bulkMode ? 'Exit multi-select' : 'Select multiple conversations'}
                     className={`inline-flex items-center justify-center h-8 w-8 rounded-md border transition-colors ${
                       bulkMode
-                        ? 'bg-[#F1F7EE] border-[#2E7D32] text-[#2E7D32]'
-                        : 'bg-white border-[#CBD2CB] text-[#5B635B] hover:bg-[#F5F5F5] hover:text-[#1E241E]'
+                        ? 'bg-link-tint border-link-deep text-link-deep'
+                        : 'bg-link-surface border-link-border-strong text-link-text-muted hover:bg-link-surface-hover hover:text-link-text-strong'
                     }`}
                   >
                     <CheckSquare className="w-3.5 h-3.5" />
@@ -1352,13 +1352,13 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                   aria-label="More inbox filters"
                   className={`relative inline-flex items-center justify-center h-8 w-8 rounded-md border transition-colors ${
                     filtersOpen || activeExtraFilterCount > 0
-                      ? 'bg-[#F1F7EE] border-[#2E7D32] text-[#2E7D32]'
-                      : 'bg-white border-[#CBD2CB] text-[#5B635B] hover:bg-[#F5F5F5] hover:text-[#1E241E]'
+                      ? 'bg-link-tint border-link-deep text-link-deep'
+                      : 'bg-link-surface border-link-border-strong text-link-text-muted hover:bg-link-surface-hover hover:text-link-text-strong'
                   }`}
                 >
                   <SlidersHorizontal className="w-3.5 h-3.5" />
                   {activeExtraFilterCount > 0 && (
-                    <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#2E7D32] text-white text-[10px] font-mono font-bold flex items-center justify-center tabular-nums">
+                    <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-link-accent-bg text-white text-[10px] font-mono font-bold flex items-center justify-center tabular-nums">
                       {activeExtraFilterCount}
                     </span>
                   )}
@@ -1368,21 +1368,21 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
 
             {/* Institutional Search Input */}
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#5B635B] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-link-text-muted absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Search member, subject, or CONV code..."
                 aria-label="Search conversations"
-                className="w-full h-8 pl-8 pr-7 rounded-md bg-white border border-[#CBD2CB] text-[12.5px] text-[#1E241E] placeholder:text-[#5B635B] hover:border-[#A6B0A6] focus:outline-none focus:border-[#2E7D32] focus:ring-2 focus:ring-[#2E7D32]/15 transition-colors"
+                className="w-full h-8 pl-8 pr-7 rounded-md bg-link-surface border border-link-border-strong text-[12.5px] text-link-text-strong placeholder:text-link-text-muted hover:border-link-border-strong focus:outline-none focus:border-link-deep focus:ring-2 focus:ring-link-deep/15 transition-colors"
               />
               {q && (
                 <button
                   type="button"
                   onClick={() => setQ('')}
                   aria-label="Clear search"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[#5B635B] hover:text-[#1E241E]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-link-text-muted hover:text-link-text-strong"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -1404,8 +1404,8 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     onClick={() => setView(tab.key)}
                     className={`flex-1 py-2 px-1.5 text-[12px] border-b-2 transition-colors flex items-center justify-center gap-1 whitespace-nowrap ${
                       active
-                        ? 'border-[#2E7D32] text-[#1E241E] font-semibold'
-                        : 'border-transparent text-[#5B635B] font-medium hover:text-[#1E241E] hover:border-[#CBD2CB]'
+                        ? 'border-link-deep text-link-text-strong font-semibold'
+                        : 'border-transparent text-link-text-muted font-medium hover:text-link-text-strong hover:border-link-border-strong'
                     }`}
                   >
                     <span>{tab.label}</span>
@@ -1413,10 +1413,10 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                       <span
                         className={`font-mono text-[11px] tabular-nums ${
                           isSlaRisk
-                            ? 'text-[#B91C1C] font-semibold'
+                            ? 'text-link-danger font-semibold'
                             : active
-                              ? 'text-[#2E7D32] font-semibold'
-                              : 'text-[#5B635B]'
+                              ? 'text-link-deep font-semibold'
+                              : 'text-link-text-muted'
                         }`}
                       >
                         {cnt}
@@ -1429,17 +1429,17 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
 
             {/* Expandable Advanced Filters (All Inbox Views, Department, Category, Label) */}
             {filtersOpen && (
-              <div className="qp-dropdown-enter rounded-xl bg-[#F8FAF8] border border-[#E2E5E2] p-3 space-y-2.5 text-xs">
+              <div className="qp-dropdown-enter rounded-xl bg-link-surface-alt border border-link-border p-3 space-y-2.5 text-xs">
                 <div className="flex items-center justify-between">
-                  <span className="font-semibold text-[#1E241E] inline-flex items-center gap-1.5">
-                    <Filter className="w-3.5 h-3.5 text-[#2E7D32]" />
+                  <span className="font-semibold text-link-text-strong inline-flex items-center gap-1.5">
+                    <Filter className="w-3.5 h-3.5 text-link-deep" />
                     Filter Inbox
                   </span>
                   {(view !== 'all' || departmentFilterId || categoryId || labelFilterId || q) && (
                     <button
                       type="button"
                       onClick={resetAllFilters}
-                      className="text-[11px] font-semibold text-[#2E7D32] hover:underline"
+                      className="text-[11px] font-semibold text-link-deep hover:underline"
                     >
                       Reset all
                     </button>
@@ -1447,12 +1447,12 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-medium text-[#616961] mb-1">Inbox Queue</label>
+                  <label className="block text-[11px] font-medium text-link-text-muted mb-1">Inbox Queue</label>
                   <select
                     value={view}
                     onChange={(e) => setView(e.target.value)}
                     aria-label="Filter by inbox view"
-                    className="w-full px-2.5 py-1.5 rounded-lg border border-[#DCDCDC] bg-white text-xs text-[#1E241E] focus:outline-none focus:border-[#2E7D32]"
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-link-border-strong bg-link-surface text-xs text-link-text-strong focus:outline-none focus:border-link-deep"
                   >
                     {INBOX_VIEWS.map((v) => (
                       <option key={v.key} value={v.key}>
@@ -1464,12 +1464,12 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
 
                 <div className="grid grid-cols-1 gap-2">
                   <div>
-                    <label className="block text-[11px] font-medium text-[#616961] mb-1">Department</label>
+                    <label className="block text-[11px] font-medium text-link-text-muted mb-1">Department</label>
                     <select
                       value={departmentFilterId}
                       onChange={(e) => setDepartmentFilterId(e.target.value)}
                       aria-label="Filter by department"
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-[#DCDCDC] bg-white text-xs text-[#1E241E] focus:outline-none focus:border-[#2E7D32]"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-link-border-strong bg-link-surface text-xs text-link-text-strong focus:outline-none focus:border-link-deep"
                     >
                       <option value="">All Departments</option>
                       {departments.map((d) => (
@@ -1481,12 +1481,12 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-medium text-[#616961] mb-1">Category</label>
+                    <label className="block text-[11px] font-medium text-link-text-muted mb-1">Category</label>
                     <select
                       value={categoryId}
                       onChange={(e) => setCategoryId(e.target.value)}
                       aria-label="Filter by category"
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-[#DCDCDC] bg-white text-xs text-[#1E241E] focus:outline-none focus:border-[#2E7D32]"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-link-border-strong bg-link-surface text-xs text-link-text-strong focus:outline-none focus:border-link-deep"
                     >
                       <option value="">All Categories</option>
                       {categories.map((c) => (
@@ -1498,12 +1498,12 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-medium text-[#616961] mb-1">Internal Label</label>
+                    <label className="block text-[11px] font-medium text-link-text-muted mb-1">Internal Label</label>
                     <select
                       value={labelFilterId}
                       onChange={(e) => setLabelFilterId(e.target.value)}
                       aria-label="Filter by internal label"
-                      className="w-full px-2.5 py-1.5 rounded-lg border border-[#DCDCDC] bg-white text-xs text-[#1E241E] focus:outline-none focus:border-[#2E7D32]"
+                      className="w-full px-2.5 py-1.5 rounded-lg border border-link-border-strong bg-link-surface text-xs text-link-text-strong focus:outline-none focus:border-link-deep"
                     >
                       <option value="">All Internal Labels</option>
                       {allLabels.map((l) => (
@@ -1516,12 +1516,12 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                 </div>
 
                 {!isHistoricalView && (
-                  <div className="pt-1.5 border-t border-[#ECEEEC] flex items-center justify-between">
-                    <span className="text-[11px] text-[#616961]">Thread grouping</span>
+                  <div className="pt-1.5 border-t border-link-border-subtle flex items-center justify-between">
+                    <span className="text-[11px] text-link-text-muted">Thread grouping</span>
                     <button
                       type="button"
                       onClick={() => setGroupByThread((v) => !v)}
-                      className="text-[11px] font-semibold text-[#2E7D32] hover:underline"
+                      className="text-[11px] font-semibold text-link-deep hover:underline"
                     >
                       {groupByThread ? 'Grouped by member · Show all' : 'All tickets · Group threads'}
                     </button>
@@ -1532,7 +1532,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
 
             {/* Active Non-Quick Filter Indicator */}
             {!filtersOpen && activeExtraFilterCount > 0 && (
-              <div className="flex items-center justify-between gap-2 text-[11px] text-[#2E7D32] bg-[#EEF7EA] px-2.5 py-1 rounded-lg">
+              <div className="flex items-center justify-between gap-2 text-[11px] text-link-deep bg-link-tint px-2.5 py-1 rounded-lg">
                 <span className="truncate font-medium">
                   {INBOX_VIEWS.find((v) => v.key === view)?.label}
                   {departmentFilterId
@@ -1553,7 +1553,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
 
             {bulkMode && canManage && conversations.length > 0 && (
               <div className="flex items-center justify-between text-[11px] pt-0.5">
-                <span className="text-[#616961] tabular-nums">
+                <span className="text-link-text-muted tabular-nums">
                   {selectedBulkIds.length} of {conversations.length} selected
                 </span>
                 <button
@@ -1563,7 +1563,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                       prev.length === conversations.length ? [] : conversations.map((c) => c.id)
                     )
                   }
-                  className="font-semibold text-[#2E7D32] hover:underline"
+                  className="font-semibold text-link-deep hover:underline"
                 >
                   {selectedBulkIds.length === conversations.length ? 'Clear All' : 'Select All'}
                 </button>
@@ -1572,7 +1572,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
           </div>
 
           {/* Scrollable Hairline-Divided Conversation Queue */}
-          <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-[#E2E5E2]">
+          <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-link-border">
             {loadingList ? (
               <div className="p-3">
                 <LoadingRows rows={6} />
@@ -1622,10 +1622,10 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     }}
                     className={`group relative w-full text-left px-3.5 py-2.5 transition-colors cursor-pointer flex items-start gap-2.5 ${
                       selected
-                        ? 'bg-[#F1F7EE]'
+                        ? 'bg-link-tint'
                         : unread
-                          ? 'bg-[#FAFCFA] hover:bg-[#F5F7F5]'
-                          : 'bg-white hover:bg-[#F7F9F7]'
+                          ? 'bg-[#FAFCFA] hover:bg-link-surface-hover'
+                          : 'bg-link-surface hover:bg-link-surface-hover'
                     }`}
                   >
                     {(selected || isBreached || isAtRisk) && (
@@ -1636,7 +1636,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                             ? 'bg-[#B91C1C]'
                             : isAtRisk
                               ? 'bg-[#A16207]'
-                              : 'bg-[#2E7D32]'
+                              : 'bg-link-accent-bg'
                         }`}
                       />
                     )}
@@ -1648,7 +1648,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                         onChange={() => toggleBulkSelect(c.id)}
                         onClick={(e) => e.stopPropagation()}
                         aria-label={`Select ${c.conversation_code}`}
-                        className="mt-2 rounded border-[#CBD2CB] text-[#2E7D32] focus:ring-[#2E7D32] shrink-0"
+                        className="mt-2 rounded border-link-border-strong text-link-deep focus:ring-link-deep shrink-0"
                       />
                     )}
 
@@ -1667,14 +1667,14 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                       <div className="flex items-baseline justify-between gap-2">
                         <p
                           className={`text-[13px] leading-snug truncate ${
-                            unread ? 'font-bold text-[#1E241E]' : 'font-semibold text-[#1E241E]'
+                            unread ? 'font-bold text-link-text-strong' : 'font-semibold text-link-text-strong'
                           }`}
                         >
                           {c.member_name}
                         </p>
                         <span
                           className={`text-[11px] font-mono shrink-0 tabular-nums ${
-                            unread ? 'font-semibold text-[#2E7D32]' : 'text-[#5B635B]'
+                            unread ? 'font-semibold text-link-deep' : 'text-link-text-muted'
                           }`}
                         >
                           {formatRelativeTime(c.last_activity_at)}
@@ -1686,10 +1686,10 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                         <p
                           className={`text-[12px] leading-snug truncate ${
                             isLastNote
-                              ? 'text-[#A16207] italic'
+                              ? 'text-link-warning italic'
                               : unread
-                                ? 'font-medium text-[#1E241E]'
-                                : 'text-[#5B635B]'
+                                ? 'font-medium text-link-text-strong'
+                                : 'text-link-text-muted'
                           }`}
                         >
                           {isLastNote && <Lock className="w-3 h-3 inline mr-1 -mt-0.5" />}
@@ -1697,15 +1697,15 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                           {c.last_message_preview || c.subject}
                         </p>
                         {unread && (
-                          <span className="shrink-0 min-w-[18px] h-[18px] px-1 rounded bg-[#2E7D32] text-white text-[10.5px] font-mono font-semibold inline-flex items-center justify-center tabular-nums">
+                          <span className="shrink-0 min-w-[18px] h-[18px] px-1 rounded bg-link-accent-bg text-white text-[10.5px] font-mono font-semibold inline-flex items-center justify-center tabular-nums">
                             {c.unread_by_staff_count}
                           </span>
                         )}
                       </div>
 
                       {/* Line 3: Quiet unboxed metadata with typographic separators */}
-                      <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 mt-1 text-[11.5px] text-[#5B635B]">
-                        <span className="font-mono text-[11px] font-semibold text-[#2E7D32]">
+                      <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 mt-1 text-[11.5px] text-link-text-muted">
+                        <span className="font-mono text-[11px] font-semibold text-link-deep">
                           {c.department_code}
                         </span>
                         <span aria-hidden="true">·</span>
@@ -1719,7 +1719,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                             <span aria-hidden="true">·</span>
                             <span
                               className={`font-semibold ${
-                                c.priority === 'urgent' ? 'text-[#B91C1C]' : 'text-[#A16207]'
+                                c.priority === 'urgent' ? 'text-link-danger' : 'text-link-warning'
                               }`}
                             >
                               {c.priority === 'urgent' ? 'Urgent' : 'High'}
@@ -1729,7 +1729,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                         {effectiveGroupByThread && (c.thread_count ?? 1) > 1 && (
                           <>
                             <span aria-hidden="true">·</span>
-                            <span className="font-mono text-[11px] tabular-nums text-[#5B635B]">
+                            <span className="font-mono text-[11px] tabular-nums text-link-text-muted">
                               {c.thread_count} threads
                             </span>
                           </>
@@ -1745,8 +1745,8 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                             <SlaBadge sla={c.sla} compact />
                           )}
                           {c.csat_rating ? (
-                            <span className="inline-flex items-center gap-0.5 text-[11px] font-mono font-semibold text-[#A16207] tabular-nums">
-                              <Star className="w-3 h-3 fill-[#F59E0B] text-[#A16207]" />
+                            <span className="inline-flex items-center gap-0.5 text-[11px] font-mono font-semibold text-link-warning tabular-nums">
+                              <Star className="w-3 h-3 fill-[#F59E0B] text-link-warning" />
                               {c.csat_rating}
                             </span>
                           ) : null}
@@ -1754,7 +1754,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                             c.labels.slice(0, 3).map((lbl) => (
                               <span
                                 key={lbl.id}
-                                className="inline-flex items-center gap-1 text-[11px] text-[#424242]"
+                                className="inline-flex items-center gap-1 text-[11px] text-link-text"
                               >
                                 <span
                                   className="w-1.5 h-1.5 rounded-full shrink-0"
@@ -1778,31 +1778,31 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
           aria-label="Active Conversation"
           className={`${
             selectedId ? 'flex' : 'hidden md:flex'
-          } flex-1 min-w-0 flex-col h-full min-h-0 bg-white overflow-hidden`}
+          } flex-1 min-w-0 flex-col h-full min-h-0 bg-link-surface overflow-hidden`}
         >
           {!selectedId ? (
             /* Clean Inbox-First Empty State on Desktop / Tablet before selecting a chat */
             <div className="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[#FAFBFA]">
-              <div className="w-16 h-16 rounded-2xl bg-[#EEF7EA] text-[#2E7D32] flex items-center justify-center mb-4">
+              <div className="w-16 h-16 rounded-2xl bg-link-tint text-link-deep flex items-center justify-center mb-4">
                 <MessageSquare className="w-8 h-8" />
               </div>
-              <h2 className="font-display text-lg font-bold text-[#1E241E]">
+              <h2 className="font-display text-lg font-bold text-link-text-strong">
                 QPSTEMPC Member Communications
               </h2>
-              <p className="text-sm text-[#616961] max-w-md mt-1.5 leading-relaxed">
+              <p className="text-sm text-link-text-muted max-w-md mt-1.5 leading-relaxed">
                 Select a conversation from the inbox on the left to read messages, send member replies, add private internal notes, or dispatch remittances.
               </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs text-[#616961] tabular-nums">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs text-link-text-muted tabular-nums">
                 <span>
-                  <strong className="text-[#1E241E]">{counts.total ?? conversations.length}</strong> conversations
+                  <strong className="text-link-text-strong">{counts.total ?? conversations.length}</strong> conversations
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  <strong className="text-[#2E7D32]">{counts.unread ?? 0}</strong> unread
+                  <strong className="text-link-deep">{counts.unread ?? 0}</strong> unread
                 </span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  <strong className="text-[#1E241E]">{counts.unassigned ?? 0}</strong> unassigned
+                  <strong className="text-link-text-strong">{counts.unassigned ?? 0}</strong> unassigned
                 </span>
               </div>
             </div>
@@ -1829,14 +1829,14 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
           ) : (
             <>
               {/* Pinned Institutional Thread Header */}
-              <header className="shrink-0 min-h-[54px] px-3.5 sm:px-4 py-2 border-b border-[#E2E5E2] bg-white flex items-center justify-between gap-2">
+              <header className="shrink-0 min-h-[54px] px-3.5 sm:px-4 py-2 border-b border-link-border bg-link-surface flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
                   {/* Back Button on Mobile (Screen 2 -> Screen 1) */}
                   <button
                     type="button"
                     onClick={() => handleSelectConversation(null)}
                     aria-label="Back to inbox"
-                    className="md:hidden inline-flex items-center justify-center min-h-[38px] min-w-[38px] -ml-1 rounded-md text-[#1E241E] hover:bg-[#F5F5F5] transition-colors shrink-0"
+                    className="md:hidden inline-flex items-center justify-center min-h-[38px] min-w-[38px] -ml-1 rounded-md text-link-text-strong hover:bg-link-surface-hover transition-colors shrink-0"
                   >
                     <ArrowLeft className="w-4 h-4" />
                   </button>
@@ -1859,20 +1859,20 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                       {presence.memberOnline && (
                         <span
                           aria-label="Member online"
-                          className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#6DBE45] ring-2 ring-white"
+                          className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-link-green ring-2 ring-link-surface"
                         />
                       )}
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 min-w-0">
-                        <h2 className="text-[13.5px] font-semibold text-[#1E241E] group-hover:text-[#2E7D32] transition-colors truncate">
+                        <h2 className="text-[13.5px] font-semibold text-link-text-strong group-hover:text-link-deep transition-colors truncate">
                           {conv.member_name}
                         </h2>
-                        <span className="hidden sm:inline font-mono text-[11.5px] font-semibold text-[#2E7D32] shrink-0">
+                        <span className="hidden sm:inline font-mono text-[11.5px] font-semibold text-link-deep shrink-0">
                           {conv.conversation_code}
                         </span>
                       </div>
-                      <p className="text-[12px] text-[#5B635B] truncate">
+                      <p className="text-[12px] text-link-text-muted truncate">
                         {conv.subject} · {conv.department_name}
                       </p>
                     </div>
@@ -1886,7 +1886,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                       type="button"
                       onClick={openLoanCalculatorForMember}
                       title="Open Loan Calculator for this member"
-                      className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-[#C5E1B8] bg-[#F1F7EE] text-[12px] font-medium text-[#2E7D32] hover:bg-[#E4F0DF] transition-colors whitespace-nowrap"
+                      className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-link-tint-border bg-link-tint text-[12px] font-medium text-link-deep hover:bg-[#E4F0DF] transition-colors whitespace-nowrap"
                     >
                       <Calculator className="w-3.5 h-3.5" />
                       <span className="hidden 2xl:inline">Assess Loan</span>
@@ -1897,9 +1897,9 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                       type="button"
                       onClick={() => setSingleRemitOpen(true)}
                       title="Send verified Remittance Released confirmation"
-                      className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-[#CBD2CB] bg-white text-[12px] font-medium text-[#1E241E] hover:bg-[#F5F5F5] hover:border-[#A6B0A6] transition-colors whitespace-nowrap"
+                      className="hidden sm:inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md border border-link-border-strong bg-link-surface text-[12px] font-medium text-link-text-strong hover:bg-link-surface-hover hover:border-link-border-strong transition-colors whitespace-nowrap"
                     >
-                      <Banknote className="w-3.5 h-3.5 text-[#2E7D32]" />
+                      <Banknote className="w-3.5 h-3.5 text-link-deep" />
                       <span className="hidden 2xl:inline">Remittance</span>
                     </button>
                   )}
@@ -1913,8 +1913,8 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     aria-label="Search messages in thread"
                     className={`inline-flex items-center justify-center h-8 w-8 rounded-md border transition-colors ${
                       searchOpen
-                        ? 'bg-[#F1F7EE] border-[#2E7D32] text-[#2E7D32]'
-                        : 'bg-white border-[#CBD2CB] text-[#424242] hover:bg-[#F5F5F5]'
+                        ? 'bg-link-tint border-link-deep text-link-deep'
+                        : 'bg-link-surface border-link-border-strong text-link-text hover:bg-link-surface-hover'
                     }`}
                   >
                     <Search className="w-3.5 h-3.5" />
@@ -1927,8 +1927,8 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     aria-expanded={showGovernanceBar}
                     className={`sm:hidden inline-flex items-center justify-center h-8 w-8 rounded-md border transition-colors ${
                       showGovernanceBar
-                        ? 'bg-[#F1F7EE] border-[#2E7D32] text-[#2E7D32]'
-                        : 'bg-white border-[#CBD2CB] text-[#424242] hover:bg-[#F5F5F5]'
+                        ? 'bg-link-tint border-link-deep text-link-deep'
+                        : 'bg-link-surface border-link-border-strong text-link-text hover:bg-link-surface-hover'
                     }`}
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -1941,8 +1941,8 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     aria-label={showCrmPanel ? 'Hide Member Inspector' : 'Show Member Inspector'}
                     className={`inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded-md border text-[12px] font-medium transition-colors whitespace-nowrap ${
                       showCrmPanel
-                        ? 'bg-[#F1F7EE] border-[#2E7D32] text-[#2E7D32] font-semibold'
-                        : 'bg-white border-[#CBD2CB] text-[#424242] hover:bg-[#F5F5F5]'
+                        ? 'bg-link-tint border-link-deep text-link-deep font-semibold'
+                        : 'bg-link-surface border-link-border-strong text-link-text hover:bg-link-surface-hover'
                     }`}
                   >
                     {showCrmPanel ? (
@@ -1959,7 +1959,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
               <div
                 className={`${
                   showGovernanceBar ? 'flex' : 'hidden sm:flex'
-                } shrink-0 flex-wrap items-center gap-2 px-3.5 sm:px-4 py-2 bg-[#FAFAFA] border-b border-[#E2E5E2] text-[12px]`}
+                } shrink-0 flex-wrap items-center gap-2 px-3.5 sm:px-4 py-2 bg-link-surface-alt border-b border-link-border text-[12px]`}
               >
                 <div className="w-full sm:w-44 min-w-0">
                   <StaffPicker
@@ -1984,7 +1984,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                       void handleStatusChange(e.target.value);
                     }
                   }}
-                  className="h-8 px-2.5 text-[12px] font-medium bg-white border border-[#CBD2CB] rounded-md text-[#1E241E] focus:outline-none focus:border-[#2E7D32] disabled:bg-[#F5F5F5]"
+                  className="h-8 px-2.5 text-[12px] font-medium bg-link-surface border border-link-border-strong rounded-md text-link-text-strong focus:outline-none focus:border-link-deep disabled:bg-link-canvas"
                 >
                   {[
                     'new',
@@ -2008,7 +2008,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     <button
                       type="button"
                       onClick={() => void handleExportConversation()}
-                      className="inline-flex items-center gap-1 h-8 px-2.5 rounded-md bg-white text-[#424242] border border-[#CBD2CB] hover:bg-[#F5F5F5] hover:text-[#1E241E] font-medium transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1 h-8 px-2.5 rounded-md bg-link-surface text-link-text border border-link-border-strong hover:bg-link-surface-hover hover:text-link-text-strong font-medium transition-colors whitespace-nowrap"
                     >
                       <FileText className="w-3.5 h-3.5" />
                       <span>Export PDF</span>
@@ -2016,7 +2016,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     <button
                       type="button"
                       onClick={() => setReferOpen(true)}
-                      className="inline-flex items-center gap-1 h-8 px-2.5 rounded-md bg-white text-[#424242] border border-[#CBD2CB] hover:bg-[#F5F5F5] hover:text-[#1E241E] font-medium transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1 h-8 px-2.5 rounded-md bg-link-surface text-link-text border border-link-border-strong hover:bg-link-surface-hover hover:text-link-text-strong font-medium transition-colors whitespace-nowrap"
                     >
                       <ArrowRightLeft className="w-3.5 h-3.5" />
                       <span>Refer</span>
@@ -2024,16 +2024,16 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     <button
                       type="button"
                       onClick={() => setEscalateOpen(true)}
-                      className="inline-flex items-center gap-1 h-8 px-2.5 rounded-md bg-white text-[#424242] border border-[#CBD2CB] hover:bg-[#F5F5F5] hover:text-[#1E241E] font-medium transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1 h-8 px-2.5 rounded-md bg-link-surface text-link-text border border-link-border-strong hover:bg-link-surface-hover hover:text-link-text-strong font-medium transition-colors whitespace-nowrap"
                     >
-                      <ShieldAlert className="w-3.5 h-3.5 text-[#A16207]" />
+                      <ShieldAlert className="w-3.5 h-3.5 text-link-warning" />
                       <span>Escalate</span>
                     </button>
                     {!['resolved', 'closed'].includes(conv.status) && (
                       <button
                         type="button"
                         onClick={() => setResolveOpen(true)}
-                        className="inline-flex items-center gap-1 h-8 px-2.5 rounded-md bg-[#2E7D32] text-white hover:bg-[#246628] font-medium transition-colors whitespace-nowrap"
+                        className="inline-flex items-center gap-1 h-8 px-2.5 rounded-md bg-link-accent-bg text-white hover:bg-link-accent-hover font-medium transition-colors whitespace-nowrap"
                       >
                         <UserCheck className="w-3.5 h-3.5" />
                         <span>Resolve</span>
@@ -2054,9 +2054,9 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                 presence.staffTyping.length > 0 ||
                 (detail.departmentTimeline && detail.departmentTimeline.conversationCount > 1) ||
                 searchOpen) && (
-                <div className="shrink-0 px-3 sm:px-4 pt-2 space-y-1.5 bg-[#F5F7F5]">
+                <div className="shrink-0 px-3 sm:px-4 pt-2 space-y-1.5 bg-link-surface-alt">
                   {(presence.staffViewers.length > 0 || presence.staffTyping.length > 0) && (
-                    <div className="px-3 py-1.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-xs text-[#1E40AF] flex flex-wrap items-center gap-2">
+                    <div className="px-3 py-1.5 rounded-lg bg-link-info-bg border border-link-info-border text-xs text-link-info flex flex-wrap items-center gap-2">
                       <Users className="w-3.5 h-3.5 shrink-0" />
                       <span>
                         {presence.staffTyping.length > 0
@@ -2075,9 +2075,9 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                   )}
 
                   {detail.departmentTimeline && detail.departmentTimeline.conversationCount > 1 && (
-                    <div className="px-3 py-1.5 rounded-lg bg-white border border-[#DCE5DC] flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs text-[#424242]">
-                        <strong className="text-[#2E7D32]">{detail.departmentTimeline.departmentName}</strong> ·{' '}
+                    <div className="px-3 py-1.5 rounded-lg bg-link-surface border border-link-tint-border flex flex-wrap items-center justify-between gap-2">
+                      <span className="text-xs text-link-text">
+                        <strong className="text-link-deep">{detail.departmentTimeline.departmentName}</strong> ·{' '}
                         {detail.departmentTimeline.conversationCount} linked conversations
                       </span>
                       <div className="inline-flex rounded-lg bg-[#F3F5F3] p-0.5 text-[11px]">
@@ -2085,7 +2085,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                           type="button"
                           onClick={() => setContinuousView(true)}
                           className={`px-2 py-0.5 rounded-md font-semibold transition-colors ${
-                            continuousView ? 'bg-white text-[#2E7D32] shadow-xs' : 'text-[#616961]'
+                            continuousView ? 'bg-link-surface text-link-deep shadow-xs' : 'text-link-text-muted'
                           }`}
                         >
                           Continuous
@@ -2094,7 +2094,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                           type="button"
                           onClick={() => setContinuousView(false)}
                           className={`px-2 py-0.5 rounded-md font-semibold transition-colors ${
-                            !continuousView ? 'bg-white text-[#2E7D32] shadow-xs' : 'text-[#616961]'
+                            !continuousView ? 'bg-link-surface text-link-deep shadow-xs' : 'text-link-text-muted'
                           }`}
                         >
                           Current Only
@@ -2104,7 +2104,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                   )}
 
                   {searchOpen && (
-                    <div className="rounded-lg overflow-hidden border border-[#DCE5DC]">
+                    <div className="rounded-lg overflow-hidden border border-link-tint-border">
                       <ThreadSearchBar
                         query={threadSearch}
                         onQueryChange={(val) => {
@@ -2153,13 +2153,13 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     stageIncomingFiles(e.dataTransfer.files);
                   }
                 }}
-                className="relative flex-1 min-h-0 flex flex-col bg-[#F5F7F5]"
+                className="relative flex-1 min-h-0 flex flex-col bg-link-surface-alt"
               >
                 {dragActive && (
-                  <div className="absolute inset-3 z-20 bg-[#EEF7EA]/95 border-2 border-dashed border-[#2E7D32] rounded-2xl flex flex-col items-center justify-center gap-2 pointer-events-none">
-                    <Upload className="w-7 h-7 text-[#2E7D32]" />
-                    <p className="text-sm font-semibold text-[#1E241E]">Drop photos or PDFs to attach</p>
-                    <p className="text-xs text-[#375A39]">Files will be staged as a member-visible reply</p>
+                  <div className="absolute inset-3 z-20 bg-link-tint/95 border-2 border-dashed border-link-deep rounded-2xl flex flex-col items-center justify-center gap-2 pointer-events-none">
+                    <Upload className="w-7 h-7 text-link-deep" />
+                    <p className="text-sm font-semibold text-link-text-strong">Drop photos or PDFs to attach</p>
+                    <p className="text-xs text-link-deep">Files will be staged as a member-visible reply</p>
                   </div>
                 )}
 
@@ -2186,11 +2186,11 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                               onClick={() => handleSelectConversation(thread.conversation.id)}
                               className={`inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full border text-[11px] shadow-xs transition-colors ${
                                 isActiveThread
-                                  ? 'bg-[#EEF7EA] border-[#2E7D32] text-[#1E241E]'
-                                  : 'bg-white border-[#DCDCDC] text-[#424242] hover:border-[#2E7D32]'
+                                  ? 'bg-link-tint border-link-deep text-link-text-strong'
+                                  : 'bg-link-surface border-link-border-strong text-link-text hover:border-link-deep'
                               }`}
                             >
-                              <span className="font-mono font-semibold text-[#2E7D32]">
+                              <span className="font-mono font-semibold text-link-deep">
                                 {thread.conversation.conversation_code}
                               </span>
                               <span className="font-medium truncate max-w-[180px]">
@@ -2231,11 +2231,11 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                             <React.Fragment key={m.id}>
                               {showDaySeparator && (
                                 <div className="flex items-center gap-3 py-2">
-                                  <span className="h-px flex-1 bg-[#E2E5E2]" aria-hidden="true" />
-                                  <span className="text-[11px] font-medium text-[#5B635B] tabular-nums whitespace-nowrap">
+                                  <span className="h-px flex-1 bg-link-border" aria-hidden="true" />
+                                  <span className="text-[11px] font-medium text-link-text-muted tabular-nums whitespace-nowrap">
                                     {formatDayDivider(m.created_at)}
                                   </span>
-                                  <span className="h-px flex-1 bg-[#E2E5E2]" aria-hidden="true" />
+                                  <span className="h-px flex-1 bg-link-border" aria-hidden="true" />
                                 </div>
                               )}
 
@@ -2243,17 +2243,17 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                                 /* STRICTLY SEGREGATED INTERNAL STAFF NOTE */
                                 <div
                                   ref={registerRef}
-                                  className={`mx-auto max-w-2xl rounded-md bg-[#FFFBEB] border border-[#E5B84B] overflow-hidden text-xs transition-shadow ${
-                                    isSearchActive || highlightedMsgId === m.id ? 'ring-2 ring-[#A16207]' : ''
+                                  className={`mx-auto max-w-2xl rounded-md bg-link-warning-bg border border-link-warning-border overflow-hidden text-xs transition-shadow ${
+                                    isSearchActive || highlightedMsgId === m.id ? 'ring-2 ring-link-warning' : ''
                                   }`}
                                 >
-                                  <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-[#FEF3C7]/60 border-b border-[#F3D89B]">
-                                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#92400E]">
+                                  <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-link-warning-bg/60 border-b border-[#F3D89B]">
+                                    <span className="inline-flex items-center gap-1.5 font-semibold text-link-warning">
                                       <Lock className="w-3.5 h-3.5 shrink-0" />
                                       <span>Internal Note</span>
-                                      <span className="font-normal text-[#A16207]">· Hidden from member</span>
+                                      <span className="font-normal text-link-warning">· Hidden from member</span>
                                     </span>
-                                    <span className="text-[11px] font-mono text-[#92400E] tabular-nums">
+                                    <span className="text-[11px] font-mono text-link-warning tabular-nums">
                                       {m.sender_name} · {formatTimeOnly(m.created_at)}
                                     </span>
                                   </div>
@@ -2265,7 +2265,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                                         onJumpToMessage={jumpToMessage}
                                       />
                                     )}
-                                    <p className="text-[#78350F] whitespace-pre-wrap break-words leading-relaxed text-[13px]">
+                                    <p className="text-link-warning whitespace-pre-wrap break-words leading-relaxed text-[13px]">
                                       {renderHighlightedText(m.body, threadSearch)}
                                     </p>
                                     <MessageReactionBar
@@ -2294,7 +2294,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                                     isSearchActive || highlightedMsgId === m.id ? 'bg-[#FEF9C3] rounded-md' : ''
                                   }`}
                                 >
-                                  <span className="inline-block text-[11.5px] text-[#5B635B] px-2 py-0.5">
+                                  <span className="inline-block text-[11.5px] text-link-text-muted px-2 py-0.5">
                                     {renderHighlightedText(m.body, threadSearch)}
                                   </span>
                                 </div>
@@ -2322,15 +2322,15 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                                     <div
                                       className={`rounded-lg px-3.5 py-2.5 text-[13.5px] leading-relaxed transition-shadow ${
                                         isMember
-                                          ? 'bg-white border border-[#E2E5E2] text-[#1E241E]'
-                                          : 'bg-[#2E7D32] text-white'
+                                          ? 'bg-link-surface border border-link-border text-link-text-strong'
+                                          : 'bg-link-accent-bg text-white'
                                       } ${
-                                        isSearchActive || highlightedMsgId === m.id ? 'ring-2 ring-[#A16207]' : ''
+                                        isSearchActive || highlightedMsgId === m.id ? 'ring-2 ring-link-warning' : ''
                                       }`}
                                     >
                                       <p
                                         className={`text-[11.5px] font-semibold mb-1 ${
-                                          isMember ? 'text-[#2E7D32]' : 'text-[#D7F0D4]'
+                                          isMember ? 'text-link-deep' : 'text-[#D7F0D4]'
                                         }`}
                                       >
                                         {m.sender_name}
@@ -2380,12 +2380,12 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                                     />
 
                                     <div
-                                      className="flex items-center gap-1.5 mt-0.5 px-1 text-[11px] font-mono text-[#5B635B] tabular-nums"
+                                      className="flex items-center gap-1.5 mt-0.5 px-1 text-[11px] font-mono text-link-text-muted tabular-nums"
                                       title={formatDateTime(m.created_at)}
                                     >
                                       <span>{formatTimeOnly(m.created_at)}</span>
                                       {!isMember && readByMember && (
-                                        <span className="inline-flex items-center gap-0.5 font-sans text-[#2E7D32] font-medium">
+                                        <span className="inline-flex items-center gap-0.5 font-sans text-link-deep font-medium">
                                           <CheckCheck className="w-3.5 h-3.5" aria-label="Seen by member" />
                                           Seen
                                         </span>
@@ -2404,24 +2404,24 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                             pm.visibility === 'internal_note' ? (
                               <div
                                 key={pm.tempId}
-                                className="mx-auto max-w-2xl rounded-md bg-[#FFFBEB] border border-[#E5B84B] p-3.5 text-xs opacity-75"
+                                className="mx-auto max-w-2xl rounded-md bg-link-warning-bg border border-link-warning-border p-3.5 text-xs opacity-75"
                               >
-                                <div className="flex items-center justify-between text-[#92400E] font-semibold mb-1">
+                                <div className="flex items-center justify-between text-link-warning font-semibold mb-1">
                                   <span className="inline-flex items-center gap-1.5">
                                     <Lock className="w-3.5 h-3.5" />
                                     Internal Note · {user?.fullName || 'You'}
                                   </span>
                                   <span>Saving...</span>
                                 </div>
-                                <p className="text-[#78350F] whitespace-pre-wrap">{pm.body}</p>
+                                <p className="text-link-warning whitespace-pre-wrap">{pm.body}</p>
                               </div>
                             ) : (
                               <div key={pm.tempId} className="flex justify-end opacity-75">
                                 <div className="flex flex-col items-end max-w-[75%]">
-                                  <div className="rounded-lg px-3.5 py-2.5 text-[13.5px] bg-[#2E7D32] text-white">
+                                  <div className="rounded-lg px-3.5 py-2.5 text-[13.5px] bg-link-accent-bg text-white">
                                     <p className="whitespace-pre-wrap break-words">{pm.body}</p>
                                   </div>
-                                  <span className="text-[11px] text-[#5B635B] mt-0.5 px-1">Sending...</span>
+                                  <span className="text-[11px] text-link-text-muted mt-0.5 px-1">Sending...</span>
                                 </div>
                               </div>
                             )
@@ -2437,11 +2437,11 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                             >
                               {getAvatarInitials(conv.member_name)}
                             </div>
-                            <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-[#E2E5E2] text-xs text-[#424242]">
+                            <div className="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-link-surface border border-link-border text-xs text-link-text">
                               <span className="flex items-center gap-1">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#6DBE45] animate-bounce [animation-delay:-0.2s]" />
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#6DBE45] animate-bounce [animation-delay:-0.1s]" />
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#6DBE45] animate-bounce" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-link-green animate-bounce [animation-delay:-0.2s]" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-link-green animate-bounce [animation-delay:-0.1s]" />
+                                <span className="w-1.5 h-1.5 rounded-full bg-link-green animate-bounce" />
                               </span>
                               <span>{presence.memberTyping.name || conv.member_name} is typing...</span>
                             </div>
@@ -2455,11 +2455,11 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                                 key={att.id}
                                 type="button"
                                 onClick={() => openAttachmentPreview(att.id)}
-                                className="px-2.5 py-1 rounded-lg border border-[#DCDCDC] bg-white hover:border-[#2E7D32] text-[11px] inline-flex items-center gap-1.5"
+                                className="px-2.5 py-1 rounded-lg border border-link-border-strong bg-link-surface hover:border-link-deep text-[11px] inline-flex items-center gap-1.5"
                               >
-                                <FileText className="w-3 h-3 text-[#2E7D32]" />
+                                <FileText className="w-3 h-3 text-link-deep" />
                                 <span>{att.original_filename}</span>
-                                <Eye className="w-3 h-3 text-[#616961]" />
+                                <Eye className="w-3 h-3 text-link-text-muted" />
                               </button>
                             ))}
                           </div>
@@ -2475,7 +2475,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                   <button
                     type="button"
                     onClick={() => scrollToBottom('smooth')}
-                    className="absolute bottom-3 right-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2E7D32] text-white text-xs font-semibold shadow-md hover:bg-[#246628] transition-colors"
+                    className="absolute bottom-3 right-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-link-accent-bg text-white text-xs font-semibold shadow-md hover:bg-link-accent-hover transition-colors"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
                     <span>Latest messages</span>
@@ -2485,7 +2485,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
 
               {/* Legacy Unlinked Attachments Bar */}
               {detail.attachments.filter((a) => !a.message_id).length > 0 && (
-                <div className="shrink-0 px-4 py-2 border-t border-[#ECEEEC] bg-white flex flex-wrap gap-2">
+                <div className="shrink-0 px-4 py-2 border-t border-link-border-subtle bg-link-surface flex flex-wrap gap-2">
                   {detail.attachments
                     .filter((a) => !a.message_id)
                     .map((att) => (
@@ -2493,14 +2493,14 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                         key={att.id}
                         type="button"
                         onClick={() => openAttachmentPreview(att.id)}
-                        className="px-2.5 py-1 rounded-lg border border-[#DCDCDC] bg-white hover:border-[#2E7D32] text-xs inline-flex items-center gap-1.5"
+                        className="px-2.5 py-1 rounded-lg border border-link-border-strong bg-link-surface hover:border-link-deep text-xs inline-flex items-center gap-1.5"
                       >
-                        <FileText className="w-3.5 h-3.5 text-[#2E7D32]" />
+                        <FileText className="w-3.5 h-3.5 text-link-deep" />
                         <span>{att.original_filename}</span>
-                        <span className="text-[#616961] tabular-nums">
+                        <span className="text-link-text-muted tabular-nums">
                           ({Math.ceil(att.file_size / 1024)} KB)
                         </span>
-                        <Eye className="w-3.5 h-3.5 text-[#616961]" />
+                        <Eye className="w-3.5 h-3.5 text-link-text-muted" />
                       </button>
                     ))}
                 </div>
@@ -2512,16 +2512,16 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                   onSubmit={handleSendReply}
                   className={`shrink-0 px-3 sm:px-4 py-2.5 border-t space-y-2 relative transition-colors ${
                     isInternalNoteMode
-                      ? 'bg-[#FFFBEB] border-[#F59E0B]'
-                      : 'bg-white border-[#ECEEEC]'
+                      ? 'bg-link-warning-bg border-link-warning'
+                      : 'bg-link-surface border-link-border-subtle'
                   }`}
                 >
                   {/* Floating Saved Replies / Slash-Command Popover */}
                   {showSlashPopover && (
-                    <div className="qp-dropdown-enter absolute left-3 right-3 sm:left-4 sm:right-4 bottom-full mb-1.5 z-30 rounded-xl border border-[#C5E1B8] bg-white shadow-xl overflow-hidden">
-                      <div className="px-3 py-2 bg-[#F5F9F4] border-b border-[#E2ECE0] flex items-center justify-between text-[11px] text-[#375A39]">
+                    <div className="qp-dropdown-enter absolute left-3 right-3 sm:left-4 sm:right-4 bottom-full mb-1.5 z-30 rounded-xl border border-link-tint-border bg-link-surface shadow-xl overflow-hidden">
+                      <div className="px-3 py-2 bg-link-tint border-b border-link-tint-border flex items-center justify-between text-[11px] text-link-deep">
                         <span className="font-semibold inline-flex items-center gap-1">
-                          <Zap className="w-3.5 h-3.5 text-[#2E7D32]" />
+                          <Zap className="w-3.5 h-3.5 text-link-deep" />
                           Saved Replies {slashQuery !== null ? `(/${slashQuery})` : ''}
                         </span>
                         <div className="flex items-center gap-2.5">
@@ -2531,34 +2531,34 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                               setMacroPickerOpen(false);
                               setManageMacrosOpen(true);
                             }}
-                            className="text-[#2E7D32] hover:underline font-semibold"
+                            className="text-link-deep hover:underline font-semibold"
                           >
                             Manage
                           </button>
                           <button
                             type="button"
                             onClick={() => setMacroPickerOpen(false)}
-                            className="text-[#616961] hover:text-[#1E241E]"
+                            className="text-link-text-muted hover:text-link-text-strong"
                           >
                             Close
                           </button>
                         </div>
                       </div>
-                      <div className="max-h-52 overflow-y-auto divide-y divide-[#F0F2F0]">
+                      <div className="max-h-52 overflow-y-auto divide-y divide-link-border-subtle">
                         {filteredSavedReplies.map((macro, idx) => (
                           <button
                             key={macro.id}
                             type="button"
                             onClick={() => applySavedReply(macro)}
                             className={`w-full text-left px-3 py-2 text-xs transition-colors ${
-                              idx === slashSelectedIdx ? 'bg-[#EEF7EA]' : 'hover:bg-[#FAFAFA]'
+                              idx === slashSelectedIdx ? 'bg-link-tint' : 'hover:bg-link-surface-hover'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="font-semibold text-[#1E241E]">{macro.title}</span>
-                              <span className="font-mono text-[11px] text-[#2E7D32]">/{macro.shortcut}</span>
+                              <span className="font-semibold text-link-text-strong">{macro.title}</span>
+                              <span className="font-mono text-[11px] text-link-deep">/{macro.shortcut}</span>
                             </div>
-                            <p className="text-[11px] text-[#616961] truncate mt-0.5">{macro.body}</p>
+                            <p className="text-[11px] text-link-text-muted truncate mt-0.5">{macro.body}</p>
                           </button>
                         ))}
                       </div>
@@ -2570,7 +2570,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     <div
                       role="tablist"
                       aria-label="Composer privacy mode"
-                      className="inline-flex items-center rounded-md border border-[#CBD2CB] bg-[#F5F5F5] p-0.5"
+                      className="inline-flex items-center rounded-md border border-link-border-strong bg-link-canvas p-0.5"
                     >
                       <button
                         type="button"
@@ -2585,8 +2585,8 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                         }}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[12px] font-medium transition-colors whitespace-nowrap ${
                           !isInternalNoteMode
-                            ? 'bg-[#2E7D32] text-white font-semibold'
-                            : 'text-[#5B635B] hover:text-[#1E241E]'
+                            ? 'bg-link-accent-bg text-white font-semibold'
+                            : 'text-link-text-muted hover:text-link-text-strong'
                         }`}
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
@@ -2608,7 +2608,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-[12px] font-medium transition-colors whitespace-nowrap ${
                           isInternalNoteMode
                             ? 'bg-[#A16207] text-white font-semibold'
-                            : 'text-[#5B635B] hover:text-[#92400E]'
+                            : 'text-link-text-muted hover:text-link-warning'
                         }`}
                       >
                         <Lock className="w-3.5 h-3.5" />
@@ -2623,16 +2623,16 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                           onClick={() => setMacroPickerOpen((v) => !v)}
                           className={`inline-flex items-center gap-1 h-7 px-2.5 rounded-md text-[12px] font-medium border transition-colors whitespace-nowrap ${
                             macroPickerOpen
-                              ? 'bg-[#F1F7EE] border-[#2E7D32] text-[#2E7D32]'
-                              : 'bg-white border-[#CBD2CB] text-[#424242] hover:bg-[#F5F5F5]'
+                              ? 'bg-link-tint border-link-deep text-link-deep'
+                              : 'bg-link-surface border-link-border-strong text-link-text hover:bg-link-surface-hover'
                           }`}
                         >
-                          <Zap className="w-3.5 h-3.5 text-[#2E7D32]" />
+                          <Zap className="w-3.5 h-3.5 text-link-deep" />
                           <span>Saved Replies</span>
                         </button>
                       )}
                       {isInternalNoteMode && (
-                        <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#92400E]">
+                        <span className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-link-warning">
                           <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                           <span>Staff-only · Never visible to member</span>
                         </span>
@@ -2665,7 +2665,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                           onClick={() => fileRef.current?.click()}
                           title="Attach photo or PDF"
                           aria-label="Attach photo or PDF"
-                          className="inline-flex items-center justify-center h-[40px] w-[40px] rounded-md border border-[#CBD2CB] bg-white text-[#424242] hover:bg-[#F1F7EE] hover:text-[#2E7D32] hover:border-[#2E7D32] transition-colors shrink-0"
+                          className="inline-flex items-center justify-center h-[40px] w-[40px] rounded-md border border-link-border-strong bg-link-surface text-link-text hover:bg-link-tint hover:text-link-deep hover:border-link-deep transition-colors shrink-0"
                         >
                           <Paperclip className="w-4 h-4" />
                         </button>
@@ -2727,8 +2727,8 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                       }
                       className={`flex-1 min-h-[40px] max-h-28 px-3 py-2 text-[13.5px] rounded-md border resize-none focus:outline-none transition-colors ${
                         isInternalNoteMode
-                          ? 'bg-white border-[#D97706] text-[#78350F] placeholder:text-[#A16207]/75 focus:ring-2 focus:ring-[#D97706]/25'
-                          : 'bg-white border-[#CBD2CB] text-[#1E241E] placeholder:text-[#5B635B] focus:border-[#2E7D32] focus:ring-2 focus:ring-[#2E7D32]/15'
+                          ? 'bg-link-surface border-link-warning text-link-warning placeholder:text-link-warning/75 focus:ring-2 focus:ring-[#D97706]/25'
+                          : 'bg-link-surface border-link-border-strong text-link-text-strong placeholder:text-link-text-muted focus:border-link-deep focus:ring-2 focus:ring-link-deep/15'
                       }`}
                     />
 
@@ -2741,7 +2741,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                       className={`inline-flex items-center justify-center gap-1.5 h-[40px] px-3.5 rounded-md text-[12.5px] font-medium text-white transition-colors shrink-0 disabled:opacity-45 ${
                         isInternalNoteMode
                           ? 'bg-[#A16207] hover:bg-[#854D0E]'
-                          : 'bg-[#2E7D32] hover:bg-[#246628]'
+                          : 'bg-link-accent-bg hover:bg-link-accent-hover'
                       }`}
                     >
                       {isInternalNoteMode ? (
@@ -2767,7 +2767,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
         {showCrmPanel && selectedId && (
           <aside
             aria-label="Member CRM Profile"
-            className="hidden xl:block xl:w-[26%] xl:min-w-[300px] xl:max-w-[360px] shrink-0 h-full min-h-0 border-l border-[#E2E5E2] overflow-hidden bg-[#FAFAFA]"
+            className="hidden xl:block xl:w-[26%] xl:min-w-[300px] xl:max-w-[360px] shrink-0 h-full min-h-0 border-l border-link-border overflow-hidden bg-link-surface-alt"
           >
             {crmPanelContent}
           </aside>
@@ -2787,7 +2787,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
             onClick={() => setShowCrmPanel(false)}
             aria-hidden="true"
           />
-          <div className="qp-drawer-enter w-full max-w-[360px] h-full bg-white shadow-2xl border-l border-[#E2E5E2]">
+          <div className="qp-drawer-enter w-full max-w-[360px] h-full bg-link-surface shadow-2xl border-l border-link-border">
             {crmPanelContent}
           </div>
         </div>
@@ -2801,11 +2801,11 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
         maxWidth="max-w-2xl"
       >
         <div className="space-y-4">
-          <p className="text-xs text-[#616961]">
-            Type <code className="px-1 bg-[#F2F4F2] rounded font-mono">/shortcut</code> in the reply composer to insert a template. Supports{' '}
-            <code className="px-1 bg-[#F2F4F2] rounded font-mono">{'{{member_name}}'}</code>,{' '}
-            <code className="px-1 bg-[#F2F4F2] rounded font-mono">{'{{department}}'}</code>, and{' '}
-            <code className="px-1 bg-[#F2F4F2] rounded font-mono">{'{{conversation_code}}'}</code>.
+          <p className="text-xs text-link-text-muted">
+            Type <code className="px-1 bg-link-canvas rounded font-mono">/shortcut</code> in the reply composer to insert a template. Supports{' '}
+            <code className="px-1 bg-link-canvas rounded font-mono">{'{{member_name}}'}</code>,{' '}
+            <code className="px-1 bg-link-canvas rounded font-mono">{'{{department}}'}</code>, and{' '}
+            <code className="px-1 bg-link-canvas rounded font-mono">{'{{conversation_code}}'}</code>.
           </p>
 
           {canReply && (
@@ -2827,9 +2827,9 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                   setError(err instanceof ApiError ? err.message : 'Unable to create saved reply.');
                 }
               }}
-              className="p-3.5 rounded-lg bg-[#F7FAF6] border border-[#DCE6DA] space-y-2.5"
+              className="p-3.5 rounded-lg bg-link-tint border border-link-tint-border space-y-2.5"
             >
-              <p className="text-xs font-semibold text-[#1E241E]">Create New Saved Reply</p>
+              <p className="text-xs font-semibold text-link-text-strong">Create New Saved Reply</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
                   <label className={labelClass}>Shortcut (without /)</label>
@@ -2874,16 +2874,16 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
             </form>
           )}
 
-          <div className="divide-y divide-[#ECEEEC] max-h-64 overflow-y-auto">
+          <div className="divide-y divide-link-border-subtle max-h-64 overflow-y-auto">
             {savedReplies.map((r) => (
               <div key={r.id} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-semibold text-[#2E7D32]">/{r.shortcut}</span>
-                    <span className="font-semibold text-[#1E241E]">{r.title}</span>
-                    <span className="text-[11px] text-[#616961] tabular-nums">({r.usage_count} uses)</span>
+                    <span className="font-mono font-semibold text-link-deep">/{r.shortcut}</span>
+                    <span className="font-semibold text-link-text-strong">{r.title}</span>
+                    <span className="text-[11px] text-link-text-muted tabular-nums">({r.usage_count} uses)</span>
                   </div>
-                  <p className="text-[#424242] mt-0.5 whitespace-pre-wrap">{r.body}</p>
+                  <p className="text-link-text mt-0.5 whitespace-pre-wrap">{r.body}</p>
                 </div>
                 {canManage && (
                   <button
@@ -2906,7 +2906,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                     }}
                     title="Delete saved reply"
                     aria-label={`Delete saved reply ${r.title}`}
-                    className="inline-flex items-center justify-center min-h-[32px] min-w-[32px] rounded text-[#B91C1C] hover:bg-[#FEF2F2] shrink-0"
+                    className="inline-flex items-center justify-center min-h-[32px] min-w-[32px] rounded text-link-danger hover:bg-link-danger-bg shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -3019,9 +3019,9 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
               placeholder="Name, member code, employee number, mobile, or email"
             />
             {startMemberQuery.trim().length >= 2 && (
-              <div className="mt-2 max-h-52 overflow-y-auto rounded-lg border border-[#E2E5E2] divide-y divide-[#ECEEEC] bg-white">
+              <div className="mt-2 max-h-52 overflow-y-auto rounded-lg border border-link-border divide-y divide-link-border-subtle bg-link-surface">
                 {startMemberResults.length === 0 ? (
-                  <p className="px-3 py-3 text-xs text-[#6B726B]">No matching member accounts.</p>
+                  <p className="px-3 py-3 text-xs text-link-text-muted">No matching member accounts.</p>
                 ) : (
                   startMemberResults.map((member) => (
                     <button
@@ -3033,12 +3033,12 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                       }}
                       className={`w-full text-left px-3 py-2.5 transition-colors ${
                         selectedStartMemberId === member.id
-                          ? 'bg-[#EEF7EA]'
-                          : 'hover:bg-[#F7F9F6]'
+                          ? 'bg-link-tint'
+                          : 'hover:bg-link-surface-hover'
                       }`}
                     >
-                      <p className="text-xs font-semibold text-[#1E241E]">{member.full_name}</p>
-                      <p className="text-[11px] text-[#616961] mt-0.5">
+                      <p className="text-xs font-semibold text-link-text-strong">{member.full_name}</p>
+                      <p className="text-[11px] text-link-text-muted mt-0.5">
                         {member.member_code} · {member.mobile_number}
                         {member.conversation_count > 0 ? ` · ${member.conversation_count} prior chat${member.conversation_count === 1 ? '' : 's'}` : ''}
                       </p>
@@ -3113,14 +3113,14 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
             <EmptyState title="No appointments" description="No member appointments are scheduled." />
           ) : (
             appointments.map((appointment) => (
-              <div key={appointment.id} className="rounded-xl border border-[#DDE2DD] bg-white p-4">
+              <div key={appointment.id} className="rounded-xl border border-[#DDE2DD] bg-link-surface p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <div className="font-semibold text-[#1E241E]">{appointment.subject}</div>
-                    <div className="mt-1 text-xs text-[#616961]">
+                    <div className="font-semibold text-link-text-strong">{appointment.subject}</div>
+                    <div className="mt-1 text-xs text-link-text-muted">
                       {appointment.appointment_code} · {appointment.full_name} · {appointment.department_name}
                     </div>
-                    <div className="mt-1 text-xs text-[#616961]">
+                    <div className="mt-1 text-xs text-link-text-muted">
                       {appointment.appointment_date} at {appointment.appointment_time}
                     </div>
                   </div>
@@ -3138,7 +3138,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
                         setError(err instanceof ApiError ? err.message : 'Unable to update appointment.');
                       }
                     }}
-                    className="rounded-lg border border-[#CBD2CB] bg-white px-2.5 py-2 text-sm"
+                    className="rounded-lg border border-link-border-strong bg-link-surface px-2.5 py-2 text-sm"
                   >
                     <option value="requested">Requested</option>
                     <option value="confirmed">Confirmed</option>
@@ -3190,7 +3190,7 @@ export function MemberCommunicationsPage({ onNavigate }: { onNavigate?: (path: s
             ) : previewState.mimeType === 'application/pdf' ? (
               <iframe src={previewState.url} title={previewState.filename} className="w-full h-[65vh] rounded border" />
             ) : (
-              <p className="text-xs text-[#616961]">Download to inspect this attachment.</p>
+              <p className="text-xs text-link-text-muted">Download to inspect this attachment.</p>
             )}
             <div className="flex justify-end">
               <a href={previewState.url} download={previewState.filename} className={primaryBtnClass}>Download</a>

@@ -427,17 +427,17 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-xl sm:text-2xl font-bold text-[#1E241E]">
+          <h1 className="font-display text-xl sm:text-2xl font-bold text-link-text-strong">
             Member Applications Center
           </h1>
-          <p className="text-xs sm:text-sm text-[#6B726B] mt-0.5">
+          <p className="text-xs sm:text-sm text-link-text-muted mt-0.5">
             Process online loan applications with verified co-makers, savings withdrawals, Sukli refunds, and new membership requests.
           </p>
         </div>
         <button
           type="button"
           onClick={() => void loadOverviewAndQueue()}
-          className="px-3.5 py-2 rounded-lg border border-[#DCDCDC] bg-white text-xs font-semibold text-[#424242] hover:bg-[#F5F5F5] inline-flex items-center gap-1.5 self-start"
+          className="px-3.5 py-2 rounded-lg border border-link-border-strong bg-link-surface text-xs font-semibold text-link-text hover:bg-link-surface-hover inline-flex items-center gap-1.5 self-start"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>Refresh Queue</span>
@@ -449,40 +449,40 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
           {overview.permissions.allowedServiceTypes.includes('loan') && (
             <>
-              <div className="rounded-xl bg-white border border-[#E2E5E2] p-4">
-                <p className="text-xs text-[#6B726B]">Loans Ready for Review</p>
-                <p className="font-mono text-2xl font-bold tabular-nums text-[#2E7D32] mt-1">
+              <div className="rounded-xl bg-link-surface border border-link-border p-4">
+                <p className="text-xs text-link-text-muted">Loans Ready for Review</p>
+                <p className="font-mono text-2xl font-bold tabular-nums text-link-deep mt-1">
                   {overview.counts.loansReadyForReview}
                 </p>
               </div>
-              <div className="rounded-xl bg-white border border-[#E2E5E2] p-4">
-                <p className="text-xs text-[#6B726B]">Awaiting Co-Makers</p>
-                <p className="font-mono text-2xl font-bold tabular-nums text-[#B45309] mt-1">
+              <div className="rounded-xl bg-link-surface border border-link-border p-4">
+                <p className="text-xs text-link-text-muted">Awaiting Co-Makers</p>
+                <p className="font-mono text-2xl font-bold tabular-nums text-link-warning mt-1">
                   {overview.counts.loansAwaitingComakers}
                 </p>
               </div>
             </>
           )}
           {overview.permissions.allowedServiceTypes.includes('savings_withdrawal') && (
-            <div className="rounded-xl bg-white border border-[#E2E5E2] p-4">
-              <p className="text-xs text-[#6B726B]">Withdrawals Active</p>
-              <p className="font-mono text-2xl font-bold tabular-nums text-[#1E241E] mt-1">
+            <div className="rounded-xl bg-link-surface border border-link-border p-4">
+              <p className="text-xs text-link-text-muted">Withdrawals Active</p>
+              <p className="font-mono text-2xl font-bold tabular-nums text-link-text-strong mt-1">
                 {overview.counts.withdrawalsPending}
               </p>
             </div>
           )}
           {overview.permissions.allowedServiceTypes.includes('sukli_refund') && (
-            <div className="rounded-xl bg-white border border-[#E2E5E2] p-4">
-              <p className="text-xs text-[#6B726B]">Sukli Refunds Active</p>
-              <p className="font-mono text-2xl font-bold tabular-nums text-[#1E241E] mt-1">
+            <div className="rounded-xl bg-link-surface border border-link-border p-4">
+              <p className="text-xs text-link-text-muted">Sukli Refunds Active</p>
+              <p className="font-mono text-2xl font-bold tabular-nums text-link-text-strong mt-1">
                 {overview.counts.sukliPending}
               </p>
             </div>
           )}
           {overview.permissions.canViewMembership && (
-            <div className="rounded-xl bg-white border border-[#E2E5E2] p-4">
-              <p className="text-xs text-[#6B726B]">New Membership Queue</p>
-              <p className="font-mono text-2xl font-bold tabular-nums text-[#1E241E] mt-1">
+            <div className="rounded-xl bg-link-surface border border-link-border p-4">
+              <p className="text-xs text-link-text-muted">New Membership Queue</p>
+              <p className="font-mono text-2xl font-bold tabular-nums text-link-text-strong mt-1">
                 {overview.counts.membershipPending}
               </p>
             </div>
@@ -491,13 +491,13 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
       )}
 
       {toast && (
-        <div className="rounded-xl bg-[#EEF7EA] border border-[#C5E1B8] px-4 py-3 flex items-center justify-between text-xs font-medium text-[#1E241E]">
+        <div className="rounded-xl bg-link-tint border border-link-tint-border px-4 py-3 flex items-center justify-between text-xs font-medium text-link-text-strong">
           <span className="inline-flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#2E7D32]" />
+            <CheckCircle2 className="w-4 h-4 text-link-deep" />
             {toast}
           </span>
           <button type="button" onClick={() => setToast('')}>
-            <X className="w-4 h-4 text-[#375A39]" />
+            <X className="w-4 h-4 text-link-deep" />
           </button>
         </div>
       )}
@@ -505,8 +505,8 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
       {error && <ErrorBanner message={error} onRetry={loadOverviewAndQueue} />}
 
       {/* Department Tabs + Filters */}
-      <div className="rounded-xl bg-white border border-[#E2E5E2] overflow-hidden">
-        <div className="border-b border-[#ECEEEC] px-4 pt-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-xl bg-link-surface border border-link-border overflow-hidden">
+        <div className="border-b border-link-border-subtle px-4 pt-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-1">
             {visibleTabs.map((t) => {
               const Icon = t.icon;
@@ -521,8 +521,8 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                   }}
                   className={`px-3.5 py-2.5 text-xs font-semibold border-b-2 inline-flex items-center gap-1.5 transition-colors ${
                     active
-                      ? 'border-[#2E7D32] text-[#2E7D32]'
-                      : 'border-transparent text-[#6B726B] hover:text-[#1E241E]'
+                      ? 'border-link-deep text-link-deep'
+                      : 'border-transparent text-link-text-muted hover:text-link-text-strong'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -535,19 +535,19 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
 
           <div className="flex flex-wrap items-center gap-2 pb-3">
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-[#8A948A] absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-link-text-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search ref code, member, ID..."
-                className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#DCDCDC] bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-[#2E7D32] w-52"
+                className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-link-border-strong bg-link-surface-alt focus:bg-link-surface focus:outline-none focus:border-link-deep w-52"
               />
             </div>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-2.5 py-1.5 text-xs rounded-lg border border-[#DCDCDC] bg-white text-[#424242]"
+              className="px-2.5 py-1.5 text-xs rounded-lg border border-link-border-strong bg-link-surface text-link-text"
             >
               <option value="">All Statuses</option>
               {activeTab === 'membership' ? (
@@ -599,7 +599,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#FAFAFA] border-b border-[#ECEEEC] text-[#6B726B] font-semibold">
+                  <tr className="bg-link-surface-alt border-b border-link-border-subtle text-link-text-muted font-semibold">
                     <th className="py-3 px-4">Reference</th>
                     <th className="py-3 px-4">Applicant</th>
                     <th className="py-3 px-4">Agency / Branch</th>
@@ -608,33 +608,33 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                     <th className="py-3 px-4 text-right">Submitted</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEEEC]">
+                <tbody className="divide-y divide-link-border-subtle">
                   {membershipApps.map((m) => (
                     <tr
                       key={m.id}
                       onClick={() => void openMembershipInspector(m.id)}
-                      className="hover:bg-[#F7FCF5] cursor-pointer transition-colors"
+                      className="hover:bg-link-tint cursor-pointer transition-colors"
                     >
-                      <td className="py-3 px-4 font-mono font-semibold text-[#2E7D32]">
+                      <td className="py-3 px-4 font-mono font-semibold text-link-deep">
                         {m.reference_code}
                       </td>
                       <td className="py-3 px-4">
-                        <p className="font-semibold text-[#1E241E]">{m.full_name}</p>
-                        <p className="text-[11px] text-[#6B726B]">{m.mobile_number}</p>
+                        <p className="font-semibold text-link-text-strong">{m.full_name}</p>
+                        <p className="text-[11px] text-link-text-muted">{m.mobile_number}</p>
                       </td>
                       <td className="py-3 px-4">
-                        <p className="text-[#1E241E]">{m.school_or_agency}</p>
-                        <p className="text-[11px] text-[#6B726B]">{m.preferred_branch}</p>
+                        <p className="text-link-text-strong">{m.school_or_agency}</p>
+                        <p className="text-[11px] text-link-text-muted">{m.preferred_branch}</p>
                       </td>
                       <td className="py-3 px-4">
-                        <span className={m.pmes_completed ? 'text-[#2E7D32] font-semibold' : 'text-[#6B726B]'}>
+                        <span className={m.pmes_completed ? 'text-link-deep font-semibold' : 'text-link-text-muted'}>
                           {m.pmes_completed ? 'Completed' : 'Pending'}
                         </span>
                       </td>
                       <td className="py-3 px-4">
                         <StatusIndicator status={m.status} />
                       </td>
-                      <td className="py-3 px-4 text-right font-mono text-[#6B726B]">
+                      <td className="py-3 px-4 text-right font-mono text-link-text-muted">
                         {formatDateTime(m.created_at)}
                       </td>
                     </tr>
@@ -654,7 +654,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#FAFAFA] border-b border-[#ECEEEC] text-[#6B726B] font-semibold">
+                <tr className="bg-link-surface-alt border-b border-link-border-subtle text-link-text-muted font-semibold">
                   <th className="py-3 px-4">Reference</th>
                   <th className="py-3 px-4">Member</th>
                   <th className="py-3 px-4">Product / Details</th>
@@ -664,39 +664,39 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                   <th className="py-3 px-4 text-right">Submitted</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEEC]">
+              <tbody className="divide-y divide-link-border-subtle">
                 {serviceApps.map((app) => (
                   <tr
                     key={app.id}
                     onClick={() => void openServiceInspector(app.id)}
-                    className="hover:bg-[#F7FCF5] cursor-pointer transition-colors"
+                    className="hover:bg-link-tint cursor-pointer transition-colors"
                   >
-                    <td className="py-3 px-4 font-mono font-semibold text-[#2E7D32]">
+                    <td className="py-3 px-4 font-mono font-semibold text-link-deep">
                       {app.reference_code}
                     </td>
                     <td className="py-3 px-4">
-                      <p className="font-semibold text-[#1E241E]">{app.member_name}</p>
-                      <p className="text-[11px] text-[#6B726B] font-mono">
+                      <p className="font-semibold text-link-text-strong">{app.member_name}</p>
+                      <p className="text-[11px] text-link-text-muted font-mono">
                         {app.membership_number || app.member_code}
                       </p>
                     </td>
                     <td className="py-3 px-4">
-                      <p className="font-medium text-[#1E241E]">{app.product_name}</p>
-                      <p className="text-[11px] text-[#6B726B]">{app.payout_method}</p>
+                      <p className="font-medium text-link-text-strong">{app.product_name}</p>
+                      <p className="text-[11px] text-link-text-muted">{app.payout_method}</p>
                     </td>
-                    <td className="py-3 px-4 text-right font-mono font-semibold tabular-nums text-[#1E241E]">
+                    <td className="py-3 px-4 text-right font-mono font-semibold tabular-nums text-link-text-strong">
                       {app.requested_amount > 0 ? formatPhp(app.requested_amount) : '—'}
                     </td>
                     {activeTab === 'loan' && (
                       <td className="py-3 px-4">
                         {app.required_comaker_count === 0 ? (
-                          <span className="text-[#6B726B]">Not required</span>
+                          <span className="text-link-text-muted">Not required</span>
                         ) : (
                           <span
                             className={`font-mono font-semibold tabular-nums ${
                               app.approved_comaker_count >= app.required_comaker_count
-                                ? 'text-[#2E7D32]'
-                                : 'text-[#B45309]'
+                                ? 'text-link-deep'
+                                : 'text-link-warning'
                             }`}
                           >
                             {app.approved_comaker_count}/{app.required_comaker_count} Approved
@@ -707,7 +707,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                     <td className="py-3 px-4">
                       <StatusIndicator status={app.status} />
                     </td>
-                    <td className="py-3 px-4 text-right font-mono text-[#6B726B]">
+                    <td className="py-3 px-4 text-right font-mono text-link-text-muted">
                       {formatDateTime(app.created_at)}
                     </td>
                   </tr>
@@ -731,13 +731,13 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
           }}
           className="fixed inset-0 z-50 bg-black/40 flex justify-end"
         >
-          <div className="w-full max-w-2xl bg-white h-full overflow-y-auto shadow-2xl border-l border-[#E2E5E2] flex flex-col">
-            <div className="sticky top-0 z-10 bg-white border-b border-[#ECEEEC] px-6 py-4 flex items-center justify-between">
+          <div className="w-full max-w-2xl bg-link-surface h-full overflow-y-auto shadow-2xl border-l border-link-border flex flex-col">
+            <div className="sticky top-0 z-10 bg-link-surface border-b border-link-border-subtle px-6 py-4 flex items-center justify-between">
               <div>
-                <p className="font-mono text-xs font-bold text-[#2E7D32]">
+                <p className="font-mono text-xs font-bold text-link-deep">
                   {serviceDetail?.application.reference_code || 'Loading...'}
                 </p>
-                <h2 className="font-display text-lg font-bold text-[#1E241E]">
+                <h2 className="font-display text-lg font-bold text-link-text-strong">
                   {serviceDetail?.application.product_name || 'Application Inspector'}
                 </h2>
               </div>
@@ -745,7 +745,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                 type="button"
                 aria-label="Close application inspector"
                 onClick={() => setSelectedServiceId(null)}
-                className="p-2 rounded-lg hover:bg-[#F5F5F5]"
+                className="p-2 rounded-lg hover:bg-link-surface-hover"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -767,7 +767,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                           `/member-comms?conv=${serviceDetail.application.linked_conversation_id}`
                         )
                       }
-                      className="px-3.5 py-2 rounded-lg bg-[#EEF7EA] text-[#2E7D32] text-xs font-semibold hover:bg-[#E1F1DA] inline-flex items-center gap-1.5"
+                      className="px-3.5 py-2 rounded-lg bg-link-tint text-link-deep text-xs font-semibold hover:bg-link-tint inline-flex items-center gap-1.5"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
                       <span>Open Linked Chat ({serviceDetail.application.linked_conversation_code})</span>
@@ -785,7 +785,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                           }`
                         )
                       }
-                      className="px-3.5 py-2 rounded-lg border border-[#C5E1B8] bg-white text-[#2E7D32] text-xs font-semibold hover:bg-[#F7FCF5] inline-flex items-center gap-1.5"
+                      className="px-3.5 py-2 rounded-lg border border-link-tint-border bg-link-surface text-link-deep text-xs font-semibold hover:bg-link-tint inline-flex items-center gap-1.5"
                     >
                       <Calculator className="w-3.5 h-3.5" />
                       <span>Open in Loan Calculator</span>
@@ -796,7 +796,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                     <button
                       type="button"
                       onClick={() => setRemitOpen(true)}
-                      className="px-3.5 py-2 rounded-lg bg-[#2E7D32] text-white text-xs font-semibold hover:bg-[#246628] inline-flex items-center gap-1.5"
+                      className="px-3.5 py-2 rounded-lg bg-link-accent-bg text-white text-xs font-semibold hover:bg-link-accent-hover inline-flex items-center gap-1.5"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>Release &amp; Dispatch Remittance</span>
@@ -805,44 +805,44 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                 </div>
 
                 {/* Member & Request Summary */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 rounded-xl bg-[#FAFAFA] border border-[#E2E5E2] p-4 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 rounded-xl bg-link-surface-alt border border-link-border p-4 text-xs">
                   <div>
-                    <p className="text-[#6B726B]">Member</p>
-                    <p className="font-semibold text-[#1E241E] mt-0.5">{serviceDetail.application.member_name}</p>
-                    <p className="text-[11px] font-mono text-[#6B726B]">
+                    <p className="text-link-text-muted">Member</p>
+                    <p className="font-semibold text-link-text-strong mt-0.5">{serviceDetail.application.member_name}</p>
+                    <p className="text-[11px] font-mono text-link-text-muted">
                       {serviceDetail.application.membership_number || serviceDetail.application.member_code}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[#6B726B]">Employee / Mobile</p>
-                    <p className="font-mono text-[#1E241E] mt-0.5">
+                    <p className="text-link-text-muted">Employee / Mobile</p>
+                    <p className="font-mono text-link-text-strong mt-0.5">
                       {serviceDetail.application.member_employee_number || '—'}
                     </p>
-                    <p className="text-[11px] text-[#6B726B]">{serviceDetail.application.member_mobile}</p>
+                    <p className="text-[11px] text-link-text-muted">{serviceDetail.application.member_mobile}</p>
                   </div>
                   <div>
-                    <p className="text-[#6B726B]">Requested Amount</p>
-                    <p className="font-mono text-base font-bold tabular-nums text-[#1E241E] mt-0.5">
+                    <p className="text-link-text-muted">Requested Amount</p>
+                    <p className="font-mono text-base font-bold tabular-nums text-link-text-strong mt-0.5">
                       {serviceDetail.application.requested_amount > 0
                         ? formatPhp(serviceDetail.application.requested_amount)
                         : 'Pending'}
                     </p>
                     {serviceDetail.application.term_months > 0 && (
-                      <p className="text-[11px] text-[#6B726B]">
+                      <p className="text-[11px] text-link-text-muted">
                         {serviceDetail.application.term_months} months
                       </p>
                     )}
                   </div>
-                  <div className="col-span-2 sm:col-span-3 pt-2 border-t border-[#ECEEEC]">
-                    <p className="text-[#6B726B]">Payout / Remittance Preference</p>
-                    <p className="font-medium text-[#1E241E] mt-0.5">
+                  <div className="col-span-2 sm:col-span-3 pt-2 border-t border-link-border-subtle">
+                    <p className="text-link-text-muted">Payout / Remittance Preference</p>
+                    <p className="font-medium text-link-text-strong mt-0.5">
                       {serviceDetail.application.payout_method}
                       {serviceDetail.application.payout_details
                         ? ` · ${serviceDetail.application.payout_details}`
                         : ''}
                     </p>
                     {serviceDetail.application.member_notes && (
-                      <p className="text-[#424242] mt-1">Notes: {serviceDetail.application.member_notes}</p>
+                      <p className="text-link-text mt-1">Notes: {serviceDetail.application.member_notes}</p>
                     )}
                   </div>
                 </div>
@@ -853,13 +853,13 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                     <div
                       className={`rounded-xl border p-4 space-y-3 ${
                         loanGateLocked
-                          ? 'bg-[#FFFBEB] border-[#F59E0B]/40'
-                          : 'bg-[#EEF7EA] border-[#C5E1B8]'
+                          ? 'bg-link-warning-bg border-link-warning/40'
+                          : 'bg-link-tint border-link-tint-border'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <p className="text-xs font-bold text-[#1E241E] inline-flex items-center gap-1.5">
-                          <Handshake className="w-4 h-4 text-[#2E7D32]" />
+                        <p className="text-xs font-bold text-link-text-strong inline-flex items-center gap-1.5">
+                          <Handshake className="w-4 h-4 text-link-deep" />
                           <span>Co-Maker Digital Verification Gate</span>
                         </p>
                         <span className="font-mono text-xs font-bold tabular-nums">
@@ -868,7 +868,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                         </span>
                       </div>
                       {loanGateLocked && (
-                        <p className="text-xs text-[#92400E] inline-flex items-center gap-1.5">
+                        <p className="text-xs text-link-warning inline-flex items-center gap-1.5">
                           <Lock className="w-3.5 h-3.5 shrink-0" />
                           <span>
                             Final Loan Approval and Release are locked until all required co-makers digitally approve inside their Member Portal accounts.
@@ -879,13 +879,13 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                         {serviceDetail.application.comakers.map((cm) => (
                           <div
                             key={cm.id}
-                            className="rounded-lg bg-white border border-[#E2E5E2] px-3 py-2 flex items-center justify-between text-xs"
+                            className="rounded-lg bg-link-surface border border-link-border px-3 py-2 flex items-center justify-between text-xs"
                           >
                             <div>
-                              <p className="font-semibold text-[#1E241E]">
+                              <p className="font-semibold text-link-text-strong">
                                 Slot #{cm.slotNumber}: {cm.comakerName}
                               </p>
-                              <p className="text-[11px] text-[#6B726B]">
+                              <p className="text-[11px] text-link-text-muted">
                                 {cm.comakerBranch} · {cm.maskedMembershipNumber}
                                 {cm.decidedAt ? ` · Decided ${formatDateTime(cm.decidedAt)}` : ''}
                               </p>
@@ -900,11 +900,11 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                 {/* Attachments */}
                 {serviceDetail.attachments.length > 0 && (
                   <div className="space-y-1.5">
-                    <p className="text-xs font-semibold text-[#1E241E]">Uploaded Supporting Files</p>
+                    <p className="text-xs font-semibold text-link-text-strong">Uploaded Supporting Files</p>
                     {serviceDetail.attachments.map((att) => (
                       <div
                         key={att.id}
-                        className="flex items-center justify-between rounded-lg border border-[#E2E5E2] px-3 py-2 text-xs"
+                        className="flex items-center justify-between rounded-lg border border-link-border px-3 py-2 text-xs"
                       >
                         <span className="truncate">
                           {att.document_label} — {att.original_filename}
@@ -912,7 +912,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                         <button
                           type="button"
                           onClick={() => void handleDownloadAttachment(att.id)}
-                          className="text-[#2E7D32] font-semibold inline-flex items-center gap-1 ml-2 shrink-0"
+                          className="text-link-deep font-semibold inline-flex items-center gap-1 ml-2 shrink-0"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>Open</span>
@@ -925,9 +925,9 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                 {/* Status & Remarks Form */}
                 <form
                   onSubmit={handleSaveServiceStatus}
-                  className="rounded-xl border border-[#E2E5E2] p-4 space-y-3.5"
+                  className="rounded-xl border border-link-border p-4 space-y-3.5"
                 >
-                  <p className="text-xs font-bold text-[#1E241E]">Update Workflow Status</p>
+                  <p className="text-xs font-bold text-link-text-strong">Update Workflow Status</p>
                   <div>
                     <label className={labelClass}>Application Status</label>
                     <select
@@ -965,8 +965,8 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                     />
                   </div>
 
-                  <div className="rounded-xl bg-[#FFFBEB] border border-[#F59E0B]/40 p-3 space-y-1.5">
-                    <label className="text-xs font-semibold text-[#92400E] block">
+                  <div className="rounded-xl bg-link-warning-bg border border-link-warning/40 p-3 space-y-1.5">
+                    <label className="text-xs font-semibold text-link-warning block">
                       Staff-Only Internal Notes (Never Visible to Member)
                     </label>
                     <textarea
@@ -974,7 +974,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                       value={svcInternal}
                       onChange={(e) => setSvcInternal(e.target.value)}
                       placeholder="Internal credit / verification notes restricted to authorized cooperative staff..."
-                      className="w-full rounded-lg border border-[#FDE68A] bg-white px-3 py-2 text-xs text-[#1E241E] focus:outline-none focus:border-[#B45309]"
+                      className="w-full rounded-lg border border-link-warning-border bg-link-surface px-3 py-2 text-xs text-link-text-strong focus:outline-none focus:border-[#B45309]"
                     />
                   </div>
 
@@ -982,7 +982,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                     <button
                       type="submit"
                       disabled={savingService}
-                      className="px-4 py-2 rounded-lg bg-[#2E7D32] text-white text-xs font-semibold hover:bg-[#246628] disabled:opacity-60"
+                      className="px-4 py-2 rounded-lg bg-link-accent-bg text-white text-xs font-semibold hover:bg-link-accent-hover disabled:opacity-60"
                     >
                       {savingService ? 'Saving...' : 'Save Status Update'}
                     </button>
@@ -991,19 +991,19 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
 
                 {/* Audit History */}
                 <div className="space-y-1.5">
-                  <p className="text-xs font-semibold text-[#1E241E]">Audit Timeline</p>
-                  <div className="divide-y divide-[#ECEEEC] rounded-xl border border-[#E2E5E2] px-3.5">
+                  <p className="text-xs font-semibold text-link-text-strong">Audit Timeline</p>
+                  <div className="divide-y divide-link-border-subtle rounded-xl border border-link-border px-3.5">
                     {serviceDetail.history.map((h) => (
                       <div key={h.id} className="py-2.5 text-xs">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-medium text-[#1E241E]">
+                          <span className="font-medium text-link-text-strong">
                             {h.visibility === 'internal' && (
-                              <span className="text-[#92400E] font-bold mr-1.5">[INTERNAL]</span>
+                              <span className="text-link-warning font-bold mr-1.5">[INTERNAL]</span>
                             )}
                             {h.notes}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#6B726B] mt-0.5">
+                        <p className="text-[11px] text-link-text-muted mt-0.5">
                           {h.actor_name} · {formatDateTime(h.created_at)}
                         </p>
                       </div>
@@ -1029,13 +1029,13 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
           }}
           className="fixed inset-0 z-[60] bg-black/50 flex items-center justify-center p-4"
         >
-          <div className="w-full max-w-lg bg-white rounded-2xl border border-[#E2E5E2] p-6 space-y-4 shadow-2xl">
+          <div className="w-full max-w-lg bg-link-surface rounded-2xl border border-link-border p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-mono text-xs text-[#2E7D32] font-semibold">
+                <p className="font-mono text-xs text-link-deep font-semibold">
                   {serviceDetail.application.reference_code}
                 </p>
-                <h3 className="font-display text-base font-bold text-[#1E241E]">
+                <h3 className="font-display text-base font-bold text-link-text-strong">
                   Release &amp; Dispatch Remittance Confirmation
                 </h3>
               </div>
@@ -1047,7 +1047,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <p className="text-xs text-[#6B726B]">
+            <p className="text-xs text-link-text-muted">
               This posts an official Remittance Confirmation Card directly into the member&apos;s Messenger thread and marks the application as <strong>Released</strong>.
             </p>
             <form onSubmit={handleDispatchRemittance} className="space-y-3">
@@ -1136,18 +1136,18 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                   className={inputClass}
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-2 border-t border-[#ECEEEC]">
+              <div className="flex justify-end gap-2 pt-2 border-t border-link-border-subtle">
                 <button
                   type="button"
                   onClick={() => setRemitOpen(false)}
-                  className="px-4 py-2 rounded-lg border border-[#DCDCDC] text-xs font-semibold text-[#424242]"
+                  className="px-4 py-2 rounded-lg border border-link-border-strong text-xs font-semibold text-link-text"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={remitBusy}
-                  className="px-4 py-2 rounded-lg bg-[#2E7D32] text-white text-xs font-semibold hover:bg-[#246628] disabled:opacity-60"
+                  className="px-4 py-2 rounded-lg bg-link-accent-bg text-white text-xs font-semibold hover:bg-link-accent-hover disabled:opacity-60"
                 >
                   {remitBusy ? 'Dispatching...' : 'Dispatch & Mark Released'}
                 </button>
@@ -1170,13 +1170,13 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
           }}
           className="fixed inset-0 z-50 bg-black/40 flex justify-end"
         >
-          <div className="w-full max-w-2xl bg-white h-full overflow-y-auto shadow-2xl border-l border-[#E2E5E2] flex flex-col">
-            <div className="sticky top-0 z-10 bg-white border-b border-[#ECEEEC] px-6 py-4 flex items-center justify-between">
+          <div className="w-full max-w-2xl bg-link-surface h-full overflow-y-auto shadow-2xl border-l border-link-border flex flex-col">
+            <div className="sticky top-0 z-10 bg-link-surface border-b border-link-border-subtle px-6 py-4 flex items-center justify-between">
               <div>
-                <p className="font-mono text-xs font-bold text-[#2E7D32]">
+                <p className="font-mono text-xs font-bold text-link-deep">
                   {memDetail?.application.reference_code || 'Loading...'}
                 </p>
-                <h2 className="font-display text-lg font-bold text-[#1E241E]">
+                <h2 className="font-display text-lg font-bold text-link-text-strong">
                   {memDetail?.application.full_name || 'Membership Application'}
                 </h2>
               </div>
@@ -1184,7 +1184,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                 type="button"
                 aria-label="Close membership application inspector"
                 onClick={() => setSelectedMemId(null)}
-                className="p-2 rounded-lg hover:bg-[#F5F5F5]"
+                className="p-2 rounded-lg hover:bg-link-surface-hover"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1196,44 +1196,44 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
               </div>
             ) : (
               <div className="p-6 space-y-5 flex-1">
-                <div className="grid grid-cols-2 gap-3 rounded-xl bg-[#FAFAFA] border border-[#E2E5E2] p-4 text-xs">
+                <div className="grid grid-cols-2 gap-3 rounded-xl bg-link-surface-alt border border-link-border p-4 text-xs">
                   <div>
-                    <p className="text-[#6B726B]">Mobile / Email</p>
-                    <p className="font-semibold text-[#1E241E] mt-0.5">{memDetail.application.mobile_number}</p>
-                    <p className="text-[11px] text-[#6B726B]">{memDetail.application.email || '—'}</p>
+                    <p className="text-link-text-muted">Mobile / Email</p>
+                    <p className="font-semibold text-link-text-strong mt-0.5">{memDetail.application.mobile_number}</p>
+                    <p className="text-[11px] text-link-text-muted">{memDetail.application.email || '—'}</p>
                   </div>
                   <div>
-                    <p className="text-[#6B726B]">DOB / Civil Status</p>
-                    <p className="font-semibold text-[#1E241E] mt-0.5">
+                    <p className="text-link-text-muted">DOB / Civil Status</p>
+                    <p className="font-semibold text-link-text-strong mt-0.5">
                       {memDetail.application.date_of_birth} · {memDetail.application.civil_status}
                     </p>
                   </div>
                   <div className="col-span-2">
-                    <p className="text-[#6B726B]">Home Address</p>
-                    <p className="text-[#1E241E] mt-0.5">{memDetail.application.home_address}</p>
+                    <p className="text-link-text-muted">Home Address</p>
+                    <p className="text-link-text-strong mt-0.5">{memDetail.application.home_address}</p>
                   </div>
                   <div>
-                    <p className="text-[#6B726B]">Employment / School</p>
-                    <p className="font-semibold text-[#1E241E] mt-0.5">{memDetail.application.school_or_agency}</p>
-                    <p className="text-[11px] text-[#6B726B]">
+                    <p className="text-link-text-muted">Employment / School</p>
+                    <p className="font-semibold text-link-text-strong mt-0.5">{memDetail.application.school_or_agency}</p>
+                    <p className="text-[11px] text-link-text-muted">
                       {memDetail.application.employment_type}
                       {memDetail.application.employee_number ? ` · Emp #${memDetail.application.employee_number}` : ''}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[#6B726B]">Preferred Branch / PMES</p>
-                    <p className="font-semibold text-[#1E241E] mt-0.5">{memDetail.application.preferred_branch}</p>
-                    <p className="text-[11px] text-[#6B726B]">{memDetail.application.pmes_schedule_pref || '—'}</p>
+                    <p className="text-link-text-muted">Preferred Branch / PMES</p>
+                    <p className="font-semibold text-link-text-strong mt-0.5">{memDetail.application.preferred_branch}</p>
+                    <p className="text-[11px] text-link-text-muted">{memDetail.application.pmes_schedule_pref || '—'}</p>
                   </div>
                 </div>
 
                 {memDetail.attachments.length > 0 && (
                   <div className="space-y-1.5">
-                    <p className="text-xs font-semibold text-[#1E241E]">Uploaded IDs &amp; Documents</p>
+                    <p className="text-xs font-semibold text-link-text-strong">Uploaded IDs &amp; Documents</p>
                     {memDetail.attachments.map((att) => (
                       <div
                         key={att.id}
-                        className="flex items-center justify-between rounded-lg border border-[#E2E5E2] px-3 py-2 text-xs"
+                        className="flex items-center justify-between rounded-lg border border-link-border px-3 py-2 text-xs"
                       >
                         <span className="truncate">
                           {att.document_label}: {att.original_filename}
@@ -1241,7 +1241,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                         <button
                           type="button"
                           onClick={() => void handleDownloadAttachment(att.id)}
-                          className="text-[#2E7D32] font-semibold inline-flex items-center gap-1 ml-2 shrink-0"
+                          className="text-link-deep font-semibold inline-flex items-center gap-1 ml-2 shrink-0"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>Open</span>
@@ -1253,9 +1253,9 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
 
                 <form
                   onSubmit={handleSaveMembership}
-                  className="rounded-xl border border-[#E2E5E2] p-4 space-y-3.5"
+                  className="rounded-xl border border-link-border p-4 space-y-3.5"
                 >
-                  <p className="text-xs font-bold text-[#1E241E]">Membership Committee Evaluation</p>
+                  <p className="text-xs font-bold text-link-text-strong">Membership Committee Evaluation</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className={labelClass}>Status</label>
@@ -1283,7 +1283,7 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                       />
                     </div>
                   </div>
-                  <label className="flex items-center gap-2 text-xs font-medium text-[#1E241E] cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs font-medium text-link-text-strong cursor-pointer">
                     <input
                       type="checkbox"
                       checked={memPmesDone}
@@ -1302,22 +1302,22 @@ export function MemberApplicationsStaffPage({ onNavigate }: { onNavigate: (path:
                       className={inputClass}
                     />
                   </div>
-                  <div className="rounded-xl bg-[#FFFBEB] border border-[#F59E0B]/40 p-3 space-y-1.5">
-                    <label className="text-xs font-semibold text-[#92400E] block">
+                  <div className="rounded-xl bg-link-warning-bg border border-link-warning/40 p-3 space-y-1.5">
+                    <label className="text-xs font-semibold text-link-warning block">
                       Staff-Only Internal Notes (Never Shown in Public Tracker)
                     </label>
                     <textarea
                       rows={2}
                       value={memInternal}
                       onChange={(e) => setMemInternal(e.target.value)}
-                      className="w-full rounded-lg border border-[#FDE68A] bg-white px-3 py-2 text-xs text-[#1E241E]"
+                      className="w-full rounded-lg border border-link-warning-border bg-link-surface px-3 py-2 text-xs text-link-text-strong"
                     />
                   </div>
                   <div className="flex justify-end">
                     <button
                       type="submit"
                       disabled={savingMem}
-                      className="px-4 py-2 rounded-lg bg-[#2E7D32] text-white text-xs font-semibold hover:bg-[#246628] disabled:opacity-60"
+                      className="px-4 py-2 rounded-lg bg-link-accent-bg text-white text-xs font-semibold hover:bg-link-accent-hover disabled:opacity-60"
                     >
                       {savingMem ? 'Saving...' : 'Save Evaluation'}
                     </button>

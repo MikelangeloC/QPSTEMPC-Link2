@@ -257,7 +257,7 @@ export function ReportsAnalyticsPage() {
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <h1 className="link-page-title">Reports &amp; Operational Analytics</h1>
           <p className="link-meta mt-1">
@@ -285,8 +285,8 @@ export function ReportsAnalyticsPage() {
       </header>
 
       {/* Unified Domain Tabs + Filter Sheet */}
-      <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden print:hidden">
-        <div className="px-4 pt-1 bg-white">
+      <section className="bg-link-surface border border-link-border rounded-md overflow-hidden print:hidden">
+        <div className="px-4 pt-1 bg-link-surface">
           <UnderlineTabs
             ariaLabel="Report domains"
             activeTab={reportDomain}
@@ -298,9 +298,9 @@ export function ReportsAnalyticsPage() {
             ]}
           />
         </div>
-        <div className="px-4 py-3 bg-[#FAFAFA] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="px-4 py-3 bg-link-surface-alt grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
-            <label className="block text-[12px] font-medium text-[#5B635B] mb-1">Reporting Period</label>
+            <label className="block text-[12px] font-medium text-link-text-muted mb-1">Reporting Period</label>
             <select value={period} onChange={(e) => setPeriod(e.target.value)} className={`${inputClass} py-1.5`}>
               <option value="daily">Daily (Last 24 Hours)</option>
               <option value="weekly">Weekly (Last 7 Days)</option>
@@ -310,7 +310,7 @@ export function ReportsAnalyticsPage() {
             </select>
           </div>
           <div>
-            <label className="block text-[12px] font-medium text-[#5B635B] mb-1">Department Scope</label>
+            <label className="block text-[12px] font-medium text-link-text-muted mb-1">Department Scope</label>
             <select value={departmentId} onChange={(e) => setDepartmentId(e.target.value)} className={`${inputClass} py-1.5`}>
               <option value="">All 12 Cooperative Departments</option>
               {departments.map((d) => (
@@ -321,7 +321,7 @@ export function ReportsAnalyticsPage() {
             </select>
           </div>
           <div>
-            <label className="block text-[12px] font-medium text-[#5B635B] mb-1">Drill-Down Module</label>
+            <label className="block text-[12px] font-medium text-link-text-muted mb-1">Drill-Down Module</label>
             <select value={reportType} onChange={(e) => setReportType(e.target.value)} className={`${inputClass} py-1.5`}>
               <option value="tasks">Tasks &amp; Workflows</option>
               <option value="requests">Interdepartmental Requests</option>
@@ -330,7 +330,7 @@ export function ReportsAnalyticsPage() {
             </select>
           </div>
           <div>
-            <label className="block text-[12px] font-medium text-[#5B635B] mb-1">Status Filter (Drill-Down)</label>
+            <label className="block text-[12px] font-medium text-link-text-muted mb-1">Status Filter (Drill-Down)</label>
             <input
               type="text"
               value={statusFilter}
@@ -387,17 +387,17 @@ export function ReportsAnalyticsPage() {
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div>
                     <h2 className="link-section-title">Daily Member Conversation Volume</h2>
-                    <p className="text-[12px] text-[#5B635B]">
+                    <p className="text-[12px] text-link-text-muted">
                       Opened vs. resolved threads · {memberReport.metadata.periodLabel}
                     </p>
                   </div>
-                  <span className="font-mono text-[11px] text-[#5B635B] tabular-nums">
+                  <span className="font-mono text-[11px] text-link-text-muted tabular-nums">
                     Generated {formatDateTime(memberReport.metadata.generatedAt)}
                   </span>
                 </div>
                 <DailyTrendChart data={memberReport.dailyTrends} />
-                <p className="text-[12px] text-[#5B635B] pt-2 border-t border-[#ECEEEC] flex items-start gap-1.5">
-                  <Info className="w-3.5 h-3.5 text-[#2E7D32] shrink-0 mt-0.5" />
+                <p className="text-[12px] text-link-text-muted pt-2 border-t border-link-border-subtle flex items-start gap-1.5">
+                  <Info className="w-3.5 h-3.5 text-link-deep shrink-0 mt-0.5" />
                   <span>{memberReport.metadata.firstResponseRule}</span>
                 </p>
               </div>
@@ -406,7 +406,7 @@ export function ReportsAnalyticsPage() {
               <div className="p-5 space-y-4">
                 <div>
                   <h2 className="link-section-title">Member Satisfaction (CSAT)</h2>
-                  <p className="text-[12px] text-[#5B635B] mt-0.5">
+                  <p className="text-[12px] text-link-text-muted mt-0.5">
                     {memberReport.csat && memberReport.csat.totalRatings > 0
                       ? `${memberReport.csat.totalRatings} rated conversation${memberReport.csat.totalRatings === 1 ? '' : 's'} in period`
                       : 'Post-resolution 1–5 star ratings'}
@@ -414,12 +414,12 @@ export function ReportsAnalyticsPage() {
                 </div>
                 {memberReport.csat && memberReport.csat.totalRatings > 0 ? (
                   <div className="space-y-4">
-                    <div className="flex items-baseline justify-between pb-3 border-b border-[#E2E5E2]">
+                    <div className="flex items-baseline justify-between pb-3 border-b border-link-border">
                       <div className="flex items-baseline gap-1.5">
-                        <span className="text-[28px] font-semibold text-[#1E241E] font-mono tabular-nums">
+                        <span className="text-[28px] font-semibold text-link-text-strong font-mono tabular-nums">
                           {memberReport.csat.averageRating?.toFixed(2)}
                         </span>
-                        <span className="text-[12px] text-[#5B635B]">/ 5.0</span>
+                        <span className="text-[12px] text-link-text-muted">/ 5.0</span>
                       </div>
                       <div className="flex items-center gap-0.5">
                         {[1, 2, 3, 4, 5].map((s) => (
@@ -427,7 +427,7 @@ export function ReportsAnalyticsPage() {
                             key={s}
                             className={`w-3.5 h-3.5 ${
                               s <= Math.round(memberReport.csat?.averageRating || 0)
-                                ? 'fill-[#A16207] text-[#A16207]'
+                                ? 'fill-[#A16207] text-link-warning'
                                 : 'text-[#CBD2CB]'
                             }`}
                           />
@@ -442,18 +442,18 @@ export function ReportsAnalyticsPage() {
                           : 0;
                         return (
                           <div key={stars} className="flex items-center gap-2 text-[12px]">
-                            <span className="w-7 font-mono text-[#424242] shrink-0">{stars}★</span>
-                            <div className="flex-1 h-1.5 rounded bg-[#E2E5E2] overflow-hidden">
-                              <div className="h-full bg-[#2E7D32]" style={{ width: `${pct}%` }} />
+                            <span className="w-7 font-mono text-link-text shrink-0">{stars}★</span>
+                            <div className="flex-1 h-1.5 rounded bg-link-border overflow-hidden">
+                              <div className="h-full bg-link-accent-bg" style={{ width: `${pct}%` }} />
                             </div>
-                            <span className="w-7 text-right font-mono text-[#5B635B] tabular-nums shrink-0">{count}</span>
+                            <span className="w-7 text-right font-mono text-link-text-muted tabular-nums shrink-0">{count}</span>
                           </div>
                         );
                       })}
                     </div>
                   </div>
                 ) : (
-                  <p className="text-[12px] text-[#5B635B]">
+                  <p className="text-[12px] text-link-text-muted">
                     No post-resolution member ratings submitted for this period yet.
                   </p>
                 )}
@@ -461,30 +461,30 @@ export function ReportsAnalyticsPage() {
             }
           />
 
-          <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E5E2]">
+          <section className="bg-link-surface border border-link-border rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-link-border">
             <div>
-              <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA]">
+              <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt">
                 <h2 className="link-section-title">Inquiry Volume by Department</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-[13px] text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] text-[#5B635B]">
+                    <tr className="border-b border-link-border bg-link-canvas text-[12px] text-link-text-muted">
                       <th className="py-2 pl-4 pr-3 font-medium">Department</th>
                       <th className="py-2 px-3 font-medium text-right">Total</th>
                       <th className="py-2 px-3 font-medium text-right">Open</th>
                       <th className="py-2 pl-3 pr-4 font-medium text-right">Resolved</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECEEEC]">
+                  <tbody className="divide-y divide-link-border-subtle">
                     {memberReport.volumeByDepartment.map((d) => (
-                      <tr key={d.id} className="hover:bg-[#F7F9F7]">
-                        <td className="py-2 pl-4 pr-3 font-medium text-[#1E241E]">
-                          {d.name} <span className="font-mono text-[12px] text-[#5B635B]">({d.code})</span>
+                      <tr key={d.id} className="hover:bg-link-surface-hover">
+                        <td className="py-2 pl-4 pr-3 font-medium text-link-text-strong">
+                          {d.name} <span className="font-mono text-[12px] text-link-text-muted">({d.code})</span>
                         </td>
                         <td className="py-2 px-3 text-right font-mono text-[12px] tabular-nums">{d.total_conversations}</td>
-                        <td className="py-2 px-3 text-right font-mono text-[12px] tabular-nums text-[#A16207]">{d.open_conversations}</td>
-                        <td className="py-2 pl-3 pr-4 text-right font-mono text-[12px] tabular-nums text-[#2E7D32]">{d.resolved_conversations}</td>
+                        <td className="py-2 px-3 text-right font-mono text-[12px] tabular-nums text-link-warning">{d.open_conversations}</td>
+                        <td className="py-2 pl-3 pr-4 text-right font-mono text-[12px] tabular-nums text-link-deep">{d.resolved_conversations}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -493,28 +493,28 @@ export function ReportsAnalyticsPage() {
             </div>
 
             <div>
-              <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA]">
+              <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt">
                 <h2 className="link-section-title">Category Distribution &amp; SLA Targets</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-[13px] text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] text-[#5B635B]">
+                    <tr className="border-b border-link-border bg-link-canvas text-[12px] text-link-text-muted">
                       <th className="py-2 pl-4 pr-3 font-medium">Category</th>
                       <th className="py-2 px-3 font-medium text-right">1st Resp / Res SLA</th>
                       <th className="py-2 px-3 font-medium text-right">Total</th>
                       <th className="py-2 pl-3 pr-4 font-medium text-right">Active</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECEEEC]">
+                  <tbody className="divide-y divide-link-border-subtle">
                     {memberReport.categoryDistribution.map((c) => (
-                      <tr key={c.id} className="hover:bg-[#F7F9F7]">
-                        <td className="py-2 pl-4 pr-3 font-medium text-[#1E241E]">{c.name}</td>
-                        <td className="py-2 px-3 text-right font-mono text-[12px] text-[#5B635B] tabular-nums">
+                      <tr key={c.id} className="hover:bg-link-surface-hover">
+                        <td className="py-2 pl-4 pr-3 font-medium text-link-text-strong">{c.name}</td>
+                        <td className="py-2 px-3 text-right font-mono text-[12px] text-link-text-muted tabular-nums">
                           {c.sla_first_response_hours}h / {c.sla_resolution_hours}h
                         </td>
                         <td className="py-2 px-3 text-right font-mono text-[12px] tabular-nums">{c.conversation_count}</td>
-                        <td className="py-2 pl-3 pr-4 text-right font-mono text-[12px] tabular-nums text-[#2E7D32]">{c.active_count}</td>
+                        <td className="py-2 pl-3 pr-4 text-right font-mono text-[12px] tabular-nums text-link-deep">{c.active_count}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -557,12 +557,12 @@ export function ReportsAnalyticsPage() {
           />
 
           {canExport && (
-            <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden print:hidden">
-              <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-2">
+            <section className="bg-link-surface border border-link-border rounded-md overflow-hidden print:hidden">
+              <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex flex-wrap items-center justify-between gap-2">
                 <h2 className="link-section-title">Dedicated Transactional Registers</h2>
-                <span className="text-[12px] text-[#5B635B]">{memberReport.metadata.periodLabel}</span>
+                <span className="text-[12px] text-link-text-muted">{memberReport.metadata.periodLabel}</span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E2E5E2]">
+              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-link-border">
                 {[
                   {
                     type: 'dormitel_bookings',
@@ -582,8 +582,8 @@ export function ReportsAnalyticsPage() {
                 ].map((exp) => (
                   <div key={exp.type} className="p-4 flex flex-col justify-between gap-3">
                     <div>
-                      <p className="text-[13px] font-semibold text-[#1E241E]">{exp.title}</p>
-                      <p className="text-[12px] text-[#5B635B] mt-0.5 leading-relaxed">{exp.desc}</p>
+                      <p className="text-[13px] font-semibold text-link-text-strong">{exp.title}</p>
+                      <p className="text-[12px] text-link-text-muted mt-0.5 leading-relaxed">{exp.desc}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <button type="button" onClick={() => handleExport('csv', exp.type)} className={secondaryBtnClass}>
@@ -601,15 +601,15 @@ export function ReportsAnalyticsPage() {
             </section>
           )}
 
-          <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E5E2]">
+          <section className="bg-link-surface border border-link-border rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-link-border">
             <div>
-              <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA]">
+              <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt">
                 <h2 className="link-section-title">Dormitel Performance by Room Type</h2>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-[13px] text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] text-[#5B635B]">
+                    <tr className="border-b border-link-border bg-link-canvas text-[12px] text-link-text-muted">
                       <th className="py-2 pl-4 pr-3 font-medium">Room Category</th>
                       <th className="py-2 px-3 font-medium text-right">Units</th>
                       <th className="py-2 px-3 font-medium text-right">Bookings</th>
@@ -617,14 +617,14 @@ export function ReportsAnalyticsPage() {
                       <th className="py-2 pl-3 pr-4 font-medium text-right">Projected</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECEEEC]">
+                  <tbody className="divide-y divide-link-border-subtle">
                     {(memberReport.dormitel?.byRoom || []).map((room) => (
-                      <tr key={room.id} className="hover:bg-[#F7F9F7]">
-                        <td className="py-2 pl-4 pr-3 font-medium text-[#1E241E]">{room.name}</td>
+                      <tr key={room.id} className="hover:bg-link-surface-hover">
+                        <td className="py-2 pl-4 pr-3 font-medium text-link-text-strong">{room.name}</td>
                         <td className="py-2 px-3 text-right font-mono text-[12px] tabular-nums">{room.total_units}</td>
                         <td className="py-2 px-3 text-right font-mono text-[12px] tabular-nums">{room.booking_count}</td>
                         <td className="py-2 px-3 text-right font-mono text-[12px] tabular-nums">{room.room_nights}</td>
-                        <td className="py-2 pl-3 pr-4 text-right font-mono text-[12px] tabular-nums text-[#2E7D32]">
+                        <td className="py-2 pl-3 pr-4 text-right font-mono text-[12px] tabular-nums text-link-deep">
                           {formatPhp(room.revenue_php)}
                         </td>
                       </tr>
@@ -635,9 +635,9 @@ export function ReportsAnalyticsPage() {
             </div>
 
             <div>
-              <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex flex-wrap items-baseline justify-between gap-2">
+              <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="link-section-title">Online Service Applications Breakdown</h2>
-                <span className="font-mono text-[11px] text-[#5B635B] tabular-nums">
+                <span className="font-mono text-[11px] text-link-text-muted tabular-nums">
                   Req {formatPhp(memberReport.applications?.serviceKpis.totalRequestedAmountPhp ?? 0)} · Rel{' '}
                   {formatPhp(memberReport.applications?.serviceKpis.totalReleasedAmountPhp ?? 0)}
                 </span>
@@ -653,7 +653,7 @@ export function ReportsAnalyticsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-[13px] text-left border-collapse">
                     <thead>
-                      <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] text-[#5B635B]">
+                      <tr className="border-b border-link-border bg-link-canvas text-[12px] text-link-text-muted">
                         <th className="py-2 pl-4 pr-3 font-medium">Service Type</th>
                         <th className="py-2 px-3 font-medium text-right">Total</th>
                         <th className="py-2 px-3 font-medium text-right">Pending</th>
@@ -661,20 +661,20 @@ export function ReportsAnalyticsPage() {
                         <th className="py-2 pl-3 pr-4 font-medium text-right">Active Volume</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#ECEEEC]">
+                    <tbody className="divide-y divide-link-border-subtle">
                       {(memberReport.applications?.serviceByType || []).map((row) => (
-                        <tr key={row.service_type} className="hover:bg-[#F7F9F7]">
-                          <td className="py-2 pl-4 pr-3 font-medium text-[#1E241E] capitalize">
+                        <tr key={row.service_type} className="hover:bg-link-surface-hover">
+                          <td className="py-2 pl-4 pr-3 font-medium text-link-text-strong capitalize">
                             {row.service_type.replace(/_/g, ' ')}
                           </td>
                           <td className="py-2 px-3 text-right font-mono text-[12px] tabular-nums">{row.total_count}</td>
-                          <td className="py-2 px-3 text-right font-mono text-[12px] tabular-nums text-[#A16207]">
+                          <td className="py-2 px-3 text-right font-mono text-[12px] tabular-nums text-link-warning">
                             {row.pending_count}
                           </td>
-                          <td className="py-2 px-3 text-right font-mono text-[12px] tabular-nums text-[#2E7D32]">
+                          <td className="py-2 px-3 text-right font-mono text-[12px] tabular-nums text-link-deep">
                             {row.released_count}
                           </td>
-                          <td className="py-2 pl-3 pr-4 text-right font-mono text-[12px] tabular-nums text-[#1E241E]">
+                          <td className="py-2 pl-3 pr-4 text-right font-mono text-[12px] tabular-nums text-link-text-strong">
                             {formatPhp(row.total_amount_php)}
                           </td>
                         </tr>
@@ -723,21 +723,21 @@ export function ReportsAnalyticsPage() {
           />
 
           {/* Compact Data Lineage & Metric Formulas Strip */}
-          <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
-            <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-2 text-[12px]">
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#1E241E]">
-                <Info className="w-3.5 h-3.5 text-[#2E7D32] shrink-0" />
+          <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
+            <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex flex-wrap items-center justify-between gap-2 text-[12px]">
+              <span className="inline-flex items-center gap-1.5 font-medium text-link-text-strong">
+                <Info className="w-3.5 h-3.5 text-link-deep shrink-0" />
                 <span>Metric Definitions &amp; Data Lineage · {report.metadata.dataSource}</span>
               </span>
-              <span className="font-mono text-[11px] text-[#5B635B] tabular-nums">
+              <span className="font-mono text-[11px] text-link-text-muted tabular-nums">
                 {report.metadata.periodLabel} · {formatDateTime(report.metadata.generatedAt)}
               </span>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#ECEEEC]">
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-link-border-subtle">
               {report.metadata.kpiDefinitions.map((def) => (
                 <div key={def.key} className="px-4 py-3">
-                  <p className="text-[12px] font-semibold text-[#1E241E]">{def.label}</p>
-                  <p className="text-[12px] text-[#5B635B] mt-0.5 leading-relaxed">{def.formula}</p>
+                  <p className="text-[12px] font-semibold text-link-text-strong">{def.label}</p>
+                  <p className="text-[12px] text-link-text-muted mt-0.5 leading-relaxed">{def.formula}</p>
                 </div>
               ))}
             </div>
@@ -750,7 +750,7 @@ export function ReportsAnalyticsPage() {
               <div className="p-5 space-y-3">
                 <div>
                   <h2 className="link-section-title">Department Workload &amp; Completion Comparison</h2>
-                  <p className="text-[12px] text-[#5B635B] mt-0.5">
+                  <p className="text-[12px] text-link-text-muted mt-0.5">
                     Live completed vs. open task load and interdepartmental request volume per unit
                   </p>
                 </div>
@@ -769,9 +769,9 @@ export function ReportsAnalyticsPage() {
             }
             secondary={
               <div className="flex flex-col h-full">
-                <div className="px-4 py-3 border-b border-[#E2E5E2] flex items-center justify-between">
+                <div className="px-4 py-3 border-b border-link-border flex items-center justify-between">
                   <h2 className="link-section-title">Staff Workload Distribution</h2>
-                  <span className="font-mono text-[11px] text-[#5B635B] tabular-nums">
+                  <span className="font-mono text-[11px] text-link-text-muted tabular-nums">
                     {report.workloadByEmployee.length}
                   </span>
                 </div>
@@ -786,25 +786,25 @@ export function ReportsAnalyticsPage() {
                   <div className="overflow-x-auto max-h-96 overflow-y-auto">
                     <table className="w-full text-[12px] text-left border-collapse">
                       <thead>
-                        <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[#5B635B]">
+                        <tr className="border-b border-link-border bg-link-canvas text-link-text-muted">
                           <th className="py-2 pl-4 pr-2 font-medium">Employee</th>
                           <th className="py-2 px-2 font-medium text-right">Act</th>
                           <th className="py-2 px-2 font-medium text-right">Done</th>
                           <th className="py-2 pl-2 pr-4 font-medium text-right">Late</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#ECEEEC] bg-white">
+                      <tbody className="divide-y divide-link-border-subtle bg-link-surface">
                         {report.workloadByEmployee.map((w) => (
-                          <tr key={w.id} className="hover:bg-[#F7F9F7]">
+                          <tr key={w.id} className="hover:bg-link-surface-hover">
                             <td className="py-2 pl-4 pr-2">
-                              <div className="font-medium text-[#1E241E]">{w.full_name}</div>
-                              <div className="text-[11px] text-[#5B635B]">{w.department_name || 'HQ'}</div>
+                              <div className="font-medium text-link-text-strong">{w.full_name}</div>
+                              <div className="text-[11px] text-link-text-muted">{w.department_name || 'HQ'}</div>
                             </td>
                             <td className="py-2 px-2 text-right font-mono tabular-nums">{w.active_tasks}</td>
-                            <td className="py-2 px-2 text-right font-mono tabular-nums text-[#2E7D32]">{w.completed_tasks}</td>
+                            <td className="py-2 px-2 text-right font-mono tabular-nums text-link-deep">{w.completed_tasks}</td>
                             <td
                               className={`py-2 pl-2 pr-4 text-right font-mono tabular-nums ${
-                                w.overdue_tasks > 0 ? 'text-[#B91C1C] font-semibold' : 'text-[#5B635B]'
+                                w.overdue_tasks > 0 ? 'text-link-danger font-semibold' : 'text-link-text-muted'
                               }`}
                             >
                               {w.overdue_tasks}
@@ -820,10 +820,10 @@ export function ReportsAnalyticsPage() {
           />
 
           {/* Operational Exceptions Ledger */}
-          <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
-            <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex items-center justify-between">
+          <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
+            <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex items-center justify-between">
               <h2 className="link-section-title">Operational Exceptions &amp; Escalations</h2>
-              <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">
+              <span className="font-mono text-[12px] text-link-text-muted tabular-nums">
                 {report.exceptions.length} item{report.exceptions.length === 1 ? '' : 's'}
               </span>
             </div>
@@ -838,7 +838,7 @@ export function ReportsAnalyticsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-[13px] text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] text-[#5B635B]">
+                    <tr className="border-b border-link-border bg-link-canvas text-[12px] text-link-text-muted">
                       <th className="py-2 pl-4 pr-3 font-medium">Type</th>
                       <th className="py-2 px-3 font-medium">Code</th>
                       <th className="py-2 px-3 font-medium">Title</th>
@@ -847,17 +847,17 @@ export function ReportsAnalyticsPage() {
                       <th className="py-2 pl-3 pr-4 font-medium">Deadline</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECEEEC]">
+                  <tbody className="divide-y divide-link-border-subtle">
                     {report.exceptions.map((ex, i) => (
-                      <tr key={`${ex.code}-${i}`} className="hover:bg-[#F7F9F7]">
-                        <td className="py-2.5 pl-4 pr-3 text-[12px] text-[#B91C1C] font-medium whitespace-nowrap">
+                      <tr key={`${ex.code}-${i}`} className="hover:bg-link-surface-hover">
+                        <td className="py-2.5 pl-4 pr-3 text-[12px] text-link-danger font-medium whitespace-nowrap">
                           {ex.exception_type}
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-[12px] text-[#5B635B] whitespace-nowrap">{ex.code}</td>
-                        <td className="py-2.5 px-3 text-[#1E241E] font-medium">{ex.title}</td>
-                        <td className="py-2.5 px-3 text-[12px] text-[#424242] whitespace-nowrap">{ex.department_name}</td>
+                        <td className="py-2.5 px-3 font-mono text-[12px] text-link-text-muted whitespace-nowrap">{ex.code}</td>
+                        <td className="py-2.5 px-3 text-link-text-strong font-medium">{ex.title}</td>
+                        <td className="py-2.5 px-3 text-[12px] text-link-text whitespace-nowrap">{ex.department_name}</td>
                         <td className="py-2.5 px-3 whitespace-nowrap"><PriorityText priority={ex.severity} /></td>
-                        <td className="py-2.5 pl-3 pr-4 font-mono text-[12px] text-[#424242] tabular-nums whitespace-nowrap">
+                        <td className="py-2.5 pl-3 pr-4 font-mono text-[12px] text-link-text tabular-nums whitespace-nowrap">
                           {formatDate(ex.deadline)}
                         </td>
                       </tr>
@@ -869,10 +869,10 @@ export function ReportsAnalyticsPage() {
           </section>
 
           {/* Drill-Down Records Table */}
-          <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
-            <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex items-center justify-between">
+          <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
+            <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex items-center justify-between">
               <h2 className="link-section-title">Drill-Down Records ({reportType.toUpperCase()})</h2>
-              <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">
+              <span className="font-mono text-[12px] text-link-text-muted tabular-nums">
                 {report.drilldownRows.length} row{report.drilldownRows.length === 1 ? '' : 's'}
               </span>
             </div>
@@ -887,7 +887,7 @@ export function ReportsAnalyticsPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-[13px] text-left border-collapse">
                   <thead>
-                    <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] text-[#5B635B]">
+                    <tr className="border-b border-link-border bg-link-canvas text-[12px] text-link-text-muted">
                       {Object.keys(report.drilldownRows[0]).map((col, idx) => (
                         <th
                           key={col}
@@ -898,20 +898,20 @@ export function ReportsAnalyticsPage() {
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECEEEC]">
+                  <tbody className="divide-y divide-link-border-subtle">
                     {report.drilldownRows.map((row, idx) => (
-                      <tr key={idx} className="hover:bg-[#F7F9F7]">
+                      <tr key={idx} className="hover:bg-link-surface-hover">
                         {Object.entries(row).map(([k, val], colIdx) => (
                           <td
                             key={k}
-                            className={`py-2.5 text-[#1E241E] whitespace-nowrap ${
+                            className={`py-2.5 text-link-text-strong whitespace-nowrap ${
                               colIdx === 0 ? 'pl-4 pr-3' : 'px-3'
                             }`}
                           >
                             {k === 'status' ? (
                               <StatusDot status={String(val || '')} />
                             ) : k === 'code' ? (
-                              <span className="font-mono text-[12px] text-[#2E7D32] font-medium">
+                              <span className="font-mono text-[12px] text-link-deep font-medium">
                                 {String(val || '')}
                               </span>
                             ) : (

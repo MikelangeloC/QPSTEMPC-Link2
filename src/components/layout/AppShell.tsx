@@ -43,6 +43,9 @@ import {
   setSoundAlertsEnabled,
 } from '../../lib/messengerAlerts.ts';
 import { OfflineIndicator, PWAInstallButton } from '../pwa/PWAComponents.tsx';
+import { StaffThemeHeaderMenu } from './StaffThemePicker.tsx';
+import { STAFF_THEMES, getStaffTheme, type StaffThemeId } from '../../lib/staffThemes.ts';
+import { useFeedback } from '../../context/FeedbackContext.tsx';
 import emblemMarkImg from '../../assets/images/cooperative_emblem_mark_1795318307648.jpg';
 import type { Department } from '../../types/domain.ts';
 
@@ -156,6 +159,8 @@ export function AppShell({
 }) {
   const {
     user,
+    staffTheme,
+    setStaffTheme,
     hasPermission,
     unreadNotifications,
     favorites,
@@ -163,6 +168,18 @@ export function AppShell({
     toggleFavorite,
     logout,
   } = useAuth();
+  const feedback = useFeedback();
+
+  const handleSelectTheme = (themeId: StaffThemeId) => {
+    const def = getStaffTheme(themeId);
+    void setStaffTheme(themeId)
+      .then(() => {
+        feedback.success(`Workspace theme set to ${def.name}.`);
+      })
+      .catch(() => {
+        feedback.error('Unable to save theme preference.');
+      });
+  };
 
   const [collapsed, setCollapsed] = useState(false);
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>(loadCollapsedGroups);
@@ -371,6 +388,16 @@ export function AppShell({
         window.setTimeout(() => window.print(), 120);
       },
     },
+    ...STAFF_THEMES.map((theme) => ({
+      key: `act-theme-${theme.id}`,
+      section: 'Quick Actions' as const,
+      title: `Switch Theme: ${theme.name}`,
+      subtitle: `${theme.mode === 'dark' ? 'Dark' : 'Light'} workspace theme · ${theme.tagline}`,
+      run: () => {
+        setSearchOpen(false);
+        handleSelectTheme(theme.id);
+      },
+    })),
   ].filter(
     (entry) =>
       !normalizedQuery ||
@@ -435,9 +462,9 @@ export function AppShell({
   const visibleRecents = recentPages.filter((r) => !r.route_path.startsWith('/broadcasts'));
 
   const sidebarContent = (
-    <div className="flex flex-col h-full bg-[#FAFAFA] border-r border-[#E2E5E2]">
+    <div className="flex flex-col h-full bg-link-surface-alt border-r border-link-border">
       {/* Brand Header */}
-      <div className="flex items-center justify-between h-[52px] px-3.5 border-b border-[#E2E5E2] bg-white shrink-0">
+      <div className="flex items-center justify-between h-[52px] px-3.5 border-b border-link-border bg-link-surface shrink-0">
         <button
           type="button"
           onClick={() => handleNav('/')}
@@ -447,14 +474,14 @@ export function AppShell({
             src={emblemMarkImg}
             alt="QPSTEMPC Emblem"
             referrerPolicy="no-referrer"
-            className="w-7 h-7 rounded-md object-cover border border-[#CBD2CB] shrink-0"
+            className="w-7 h-7 rounded-md object-cover border border-link-border-strong shrink-0"
           />
           {!collapsed && (
             <div className="min-w-0 leading-tight">
-              <span className="block font-display font-semibold text-[14px] tracking-[-0.01em] text-[#1E241E] group-hover:text-[#2E7D32] transition-colors whitespace-nowrap truncate">
+              <span className="block font-display font-semibold text-[14px] tracking-[-0.01em] text-link-text-strong group-hover:text-link-deep transition-colors whitespace-nowrap truncate">
                 QPSTEMPC LINK
               </span>
-              <span className="block text-[11px] font-medium text-[#5B635B] truncate">
+              <span className="block text-[11px] font-medium text-link-text-muted truncate">
                 Cooperative Operations
               </span>
             </div>
@@ -464,7 +491,7 @@ export function AppShell({
           type="button"
           onClick={() => setCollapsed((c) => !c)}
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="hidden lg:inline-flex items-center justify-center min-h-[32px] min-w-[32px] rounded-md text-[#5B635B] hover:text-[#1E241E] hover:bg-[#F1F3F1] transition-colors"
+          className="hidden lg:inline-flex items-center justify-center min-h-[32px] min-w-[32px] rounded-md text-link-text-muted hover:text-link-text-strong hover:bg-link-surface-hover transition-colors"
         >
           {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
         </button>
@@ -480,20 +507,20 @@ export function AppShell({
             return (
               <div
                 key={group.id}
-                className={collapsed && groupIdx > 0 ? 'pt-2.5 border-t border-[#E2E5E2]' : ''}
+                className={collapsed && groupIdx > 0 ? 'pt-2.5 border-t border-link-border' : ''}
               >
                 {!collapsed && (
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.id)}
                     aria-expanded={!isGroupCollapsed}
-                    className="w-full flex items-center justify-between px-2.5 py-1 mb-0.5 text-[12px] font-medium text-[#5B635B] hover:text-[#1E241E] rounded transition-colors"
+                    className="w-full flex items-center justify-between px-2.5 py-1 mb-0.5 text-[12px] font-medium text-link-text-muted hover:text-link-text-strong rounded transition-colors"
                   >
                     <span>{group.label}</span>
                     {isGroupCollapsed ? (
-                      <ChevronRight className="w-3.5 h-3.5 text-[#5B635B]" />
+                      <ChevronRight className="w-3.5 h-3.5 text-link-text-muted" />
                     ) : (
-                      <ChevronDown className="w-3.5 h-3.5 text-[#5B635B]" />
+                      <ChevronDown className="w-3.5 h-3.5 text-link-text-muted" />
                     )}
                   </button>
                 )}
@@ -514,13 +541,13 @@ export function AppShell({
                             collapsed ? 'justify-center' : ''
                           } ${
                             active
-                              ? 'bg-[#F1F7EE] text-[#2E7D32] font-semibold before:content-[""] before:absolute before:left-0 before:top-1 before:bottom-1 before:w-[2.5px] before:rounded-r before:bg-[#2E7D32]'
-                              : 'text-[#424242] font-medium hover:bg-[#ECEFEC] hover:text-[#1E241E]'
+                              ? 'bg-link-tint text-link-deep font-semibold before:content-[""] before:absolute before:left-0 before:top-1 before:bottom-1 before:w-[2.5px] before:rounded-r before:bg-link-deep'
+                              : 'text-link-text font-medium hover:bg-link-surface-hover hover:text-link-text-strong'
                           }`}
                         >
                           <Icon
                             className={`w-4 h-4 shrink-0 ${
-                              active ? 'text-[#2E7D32]' : 'text-[#5B635B]'
+                              active ? 'text-link-deep' : 'text-link-text-muted'
                             }`}
                           />
                           {!collapsed && <span className="truncate">{item.label}</span>}
@@ -535,23 +562,23 @@ export function AppShell({
         </nav>
 
         {!collapsed && departments.length > 0 && hasPermission('departments.workspace') && (
-          <div className="pt-3 border-t border-[#E2E5E2]">
+          <div className="pt-3 border-t border-link-border">
             <button
               type="button"
               onClick={() => toggleGroup('departments')}
               aria-expanded={!collapsedGroups.departments}
-              className="w-full flex items-center justify-between px-2.5 py-1 mb-0.5 text-[12px] font-medium text-[#5B635B] hover:text-[#1E241E] rounded transition-colors"
+              className="w-full flex items-center justify-between px-2.5 py-1 mb-0.5 text-[12px] font-medium text-link-text-muted hover:text-link-text-strong rounded transition-colors"
             >
               <span>
                 Department Workspaces{' '}
-                <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">
+                <span className="font-mono text-[12px] text-link-text-muted tabular-nums">
                   ({departments.length})
                 </span>
               </span>
               {collapsedGroups.departments ? (
-                <ChevronRight className="w-3.5 h-3.5 text-[#5B635B]" />
+                <ChevronRight className="w-3.5 h-3.5 text-link-text-muted" />
               ) : (
-                <ChevronDown className="w-3.5 h-3.5 text-[#5B635B]" />
+                <ChevronDown className="w-3.5 h-3.5 text-link-text-muted" />
               )}
             </button>
             {!collapsedGroups.departments && (
@@ -567,14 +594,14 @@ export function AppShell({
                       aria-current={active ? 'page' : undefined}
                       className={`relative w-full flex items-center justify-between px-2.5 py-1.5 rounded-md text-[13px] transition-colors ${
                         active
-                          ? 'bg-[#F1F7EE] text-[#2E7D32] font-semibold before:content-[""] before:absolute before:left-0 before:top-1 before:bottom-1 before:w-[2.5px] before:rounded-r before:bg-[#2E7D32]'
-                          : 'text-[#424242] hover:bg-[#ECEFEC] hover:text-[#1E241E]'
+                          ? 'bg-link-tint text-link-deep font-semibold before:content-[""] before:absolute before:left-0 before:top-1 before:bottom-1 before:w-[2.5px] before:rounded-r before:bg-link-deep'
+                          : 'text-link-text hover:bg-link-surface-hover hover:text-link-text-strong'
                       }`}
                     >
                       <span className="truncate">{d.name}</span>
                       <span
                         className={`font-mono text-[12px] ml-2 shrink-0 tabular-nums ${
-                          active ? 'text-[#2E7D32] font-semibold' : 'text-[#5B635B]'
+                          active ? 'text-link-deep font-semibold' : 'text-link-text-muted'
                         }`}
                       >
                         {d.code}
@@ -588,19 +615,19 @@ export function AppShell({
         )}
 
         {visibleAdmin.length > 0 && (
-          <div className="pt-3 border-t border-[#E2E5E2]">
+          <div className="pt-3 border-t border-link-border">
             {!collapsed && (
               <button
                 type="button"
                 onClick={() => toggleGroup('governance')}
                 aria-expanded={!collapsedGroups.governance}
-                className="w-full flex items-center justify-between px-2.5 py-1 mb-0.5 text-[12px] font-medium text-[#5B635B] hover:text-[#1E241E] rounded transition-colors"
+                className="w-full flex items-center justify-between px-2.5 py-1 mb-0.5 text-[12px] font-medium text-link-text-muted hover:text-link-text-strong rounded transition-colors"
               >
                 <span>System Governance</span>
                 {collapsedGroups.governance ? (
-                  <ChevronRight className="w-3.5 h-3.5 text-[#5B635B]" />
+                  <ChevronRight className="w-3.5 h-3.5 text-link-text-muted" />
                 ) : (
-                  <ChevronDown className="w-3.5 h-3.5 text-[#5B635B]" />
+                  <ChevronDown className="w-3.5 h-3.5 text-link-text-muted" />
                 )}
               </button>
             )}
@@ -620,13 +647,13 @@ export function AppShell({
                         collapsed ? 'justify-center' : ''
                       } ${
                         active
-                          ? 'bg-[#F1F7EE] text-[#2E7D32] font-semibold before:content-[""] before:absolute before:left-0 before:top-1 before:bottom-1 before:w-[2.5px] before:rounded-r before:bg-[#2E7D32]'
-                          : 'text-[#424242] font-medium hover:bg-[#ECEFEC] hover:text-[#1E241E]'
+                          ? 'bg-link-tint text-link-deep font-semibold before:content-[""] before:absolute before:left-0 before:top-1 before:bottom-1 before:w-[2.5px] before:rounded-r before:bg-link-deep'
+                          : 'text-link-text font-medium hover:bg-link-surface-hover hover:text-link-text-strong'
                       }`}
                     >
                       <Icon
                         className={`w-4 h-4 shrink-0 ${
-                          active ? 'text-[#2E7D32]' : 'text-[#5B635B]'
+                          active ? 'text-link-deep' : 'text-link-text-muted'
                         }`}
                       />
                       {!collapsed && <span className="truncate">{item.label}</span>}
@@ -639,8 +666,8 @@ export function AppShell({
         )}
 
         {!collapsed && visibleFavorites.length > 0 && (
-          <div className="pt-3 border-t border-[#E2E5E2]">
-            <p className="px-2.5 mb-1 text-[12px] font-medium text-[#5B635B]">
+          <div className="pt-3 border-t border-link-border">
+            <p className="px-2.5 mb-1 text-[12px] font-medium text-link-text-muted">
               Favorites
             </p>
             <div className="space-y-0.5">
@@ -649,9 +676,9 @@ export function AppShell({
                   key={fav.route_path}
                   type="button"
                   onClick={() => handleNav(fav.route_path)}
-                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[13px] text-[#424242] hover:bg-[#ECEFEC] hover:text-[#1E241E] transition-colors truncate"
+                  className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[13px] text-link-text hover:bg-link-surface-hover hover:text-link-text-strong transition-colors truncate"
                 >
-                  <Star className="w-3.5 h-3.5 text-[#2E7D32] fill-[#6DBE45]/35 shrink-0" />
+                  <Star className="w-3.5 h-3.5 text-link-deep fill-link-green/35 shrink-0" />
                   <span className="truncate">{fav.label}</span>
                 </button>
               ))}
@@ -660,8 +687,8 @@ export function AppShell({
         )}
 
         {!collapsed && visibleRecents.length > 0 && (
-          <div className="pt-3 border-t border-[#E2E5E2]">
-            <p className="px-2.5 mb-1 text-[12px] font-medium text-[#5B635B]">
+          <div className="pt-3 border-t border-link-border">
+            <p className="px-2.5 mb-1 text-[12px] font-medium text-link-text-muted">
               Recent
             </p>
             <div className="space-y-0.5">
@@ -670,7 +697,7 @@ export function AppShell({
                   key={rp.route_path}
                   type="button"
                   onClick={() => handleNav(rp.route_path)}
-                  className="w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-[#5B635B] hover:bg-[#ECEFEC] hover:text-[#1E241E] transition-colors truncate"
+                  className="w-full text-left px-2.5 py-1.5 rounded-md text-[12px] text-link-text-muted hover:bg-link-surface-hover hover:text-link-text-strong transition-colors truncate"
                 >
                   {rp.label}
                 </button>
@@ -685,14 +712,14 @@ export function AppShell({
         <button
           type="button"
           onClick={() => handleNav('/profile')}
-          className="px-3 py-2.5 border-t border-[#E2E5E2] bg-white hover:bg-[#F5F5F5] transition-colors flex items-center gap-2.5 text-left"
+          className="px-3 py-2.5 border-t border-link-border bg-link-surface hover:bg-link-surface-hover transition-colors flex items-center gap-2.5 text-left"
         >
-          <span className="w-7 h-7 rounded-md bg-[#2E7D32] text-white text-[12px] font-semibold inline-flex items-center justify-center shrink-0">
+          <span className="w-7 h-7 rounded-md bg-link-accent-bg text-white text-[12px] font-semibold inline-flex items-center justify-center shrink-0">
             {user.fullName.slice(0, 1).toUpperCase()}
           </span>
           <div className="min-w-0 flex-1">
-            <div className="text-[13px] font-semibold text-[#1E241E] truncate leading-tight">{user.fullName}</div>
-            <div className="text-[12px] text-[#5B635B] truncate">
+            <div className="text-[13px] font-semibold text-link-text-strong truncate leading-tight">{user.fullName}</div>
+            <div className="text-[12px] text-link-text-muted truncate">
               {user.roleName} · <span className="font-mono">{user.departmentCode || 'HQ'}</span>
             </div>
           </div>
@@ -706,14 +733,14 @@ export function AppShell({
 
   return (
     <div
-      className={`min-h-screen flex bg-[#F5F5F5] text-[#424242] ${
+      className={`min-h-screen flex bg-link-canvas text-link-text ${
         isFullViewportPage ? 'h-dvh overflow-hidden' : ''
       }`}
     >
       {/* Accessible Skip Link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#2E7D32] focus:text-white focus:text-sm focus:font-medium focus:shadow-md"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-md focus:bg-link-accent-bg focus:text-white focus:text-sm focus:font-medium focus:shadow-md"
       >
         Skip to main content
       </a>
@@ -737,7 +764,7 @@ export function AppShell({
         >
           <div className="qp-drawer-enter w-72 max-w-[85vw] h-full shadow-xl">{sidebarContent}</div>
           <div
-            className="flex-1 bg-[#1E241E]/45 backdrop-blur-[1px]"
+            className="flex-1 bg-black/50 backdrop-blur-[1px]"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
@@ -750,13 +777,13 @@ export function AppShell({
           isFullViewportPage ? 'h-full min-h-0 overflow-hidden' : ''
         }`}
       >
-        <header className="sticky top-0 z-30 h-[52px] shrink-0 bg-white border-b border-[#E2E5E2] px-4 sm:px-5 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-30 h-[52px] shrink-0 bg-link-surface border-b border-link-border px-4 sm:px-5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-md text-[#424242] hover:bg-[#F5F5F5] transition-colors"
+              className="lg:hidden inline-flex items-center justify-center min-h-[36px] min-w-[36px] rounded-md text-link-text hover:bg-link-surface-hover transition-colors"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -764,20 +791,20 @@ export function AppShell({
               {breadcrumbs.map((b, idx) => (
                 <React.Fragment key={idx}>
                   {idx > 0 && (
-                    <ChevronRight className="w-3.5 h-3.5 text-[#5B635B] shrink-0" aria-hidden="true" />
+                    <ChevronRight className="w-3.5 h-3.5 text-link-text-muted shrink-0" aria-hidden="true" />
                   )}
                   {b.path && idx < breadcrumbs.length - 1 ? (
                     <button
                       type="button"
                       onClick={() => handleNav(b.path!)}
-                      className="text-[#5B635B] hover:text-[#2E7D32] transition-colors truncate whitespace-nowrap"
+                      className="text-link-text-muted hover:text-link-deep transition-colors truncate whitespace-nowrap"
                     >
                       {b.label}
                     </button>
                   ) : (
                     <span
                       aria-current="page"
-                      className="font-semibold text-[#1E241E] truncate whitespace-nowrap"
+                      className="font-semibold text-link-text-strong truncate whitespace-nowrap"
                     >
                       {b.label}
                     </span>
@@ -794,25 +821,31 @@ export function AppShell({
               title={isFavorited ? 'Remove from favorites' : 'Pin to favorites'}
               aria-label={isFavorited ? 'Remove page from favorites' : 'Pin page to favorites'}
               aria-pressed={isFavorited}
-              className="inline-flex items-center justify-center min-h-[34px] min-w-[34px] rounded-md text-[#5B635B] hover:bg-[#F5F5F5] hover:text-[#2E7D32] transition-colors"
+              className="inline-flex items-center justify-center min-h-[34px] min-w-[34px] rounded-md text-link-text-muted hover:bg-link-surface-hover hover:text-link-deep transition-colors"
             >
-              <Star className={`w-4 h-4 ${isFavorited ? 'fill-[#6DBE45] text-[#2E7D32]' : ''}`} />
+              <Star className={`w-4 h-4 ${isFavorited ? 'fill-link-green text-link-deep' : ''}`} />
             </button>
 
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search workspace (Ctrl+K)"
-              className="inline-flex items-center gap-2 min-h-[34px] px-2.5 py-1 text-[12px] font-medium rounded-md border border-[#CBD2CB] bg-[#FAFAFA] text-[#424242] hover:bg-[#F5F5F5] hover:border-[#A6B0A6] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 min-h-[34px] px-2.5 py-1 text-[12px] font-medium rounded-md border border-link-border-strong bg-link-surface-alt text-link-text hover:bg-link-surface-hover transition-colors whitespace-nowrap shrink-0"
             >
-              <Search className="w-3.5 h-3.5 text-[#5B635B]" />
-              <span className="hidden sm:inline text-[#5B635B]">Search workspace…</span>
-              <kbd className="hidden md:inline-block font-mono text-[11px] text-[#5B635B] border border-[#E2E5E2] bg-white rounded px-1.5 py-0.5 leading-none">
+              <Search className="w-3.5 h-3.5 text-link-text-muted" />
+              <span className="hidden sm:inline text-link-text-muted">Search workspace…</span>
+              <kbd className="hidden md:inline-block font-mono text-[11px] text-link-text-muted border border-link-border bg-link-surface rounded px-1.5 py-0.5 leading-none">
                 Ctrl K
               </kbd>
             </button>
 
             <PWAInstallButton compact />
+
+            <StaffThemeHeaderMenu
+              activeTheme={staffTheme}
+              onSelectTheme={handleSelectTheme}
+              onOpenPreferences={() => handleNav('/profile')}
+            />
 
             <button
               type="button"
@@ -820,8 +853,8 @@ export function AppShell({
               title={soundOn ? 'Sound & desktop alerts on (click to mute)' : 'Alerts muted (click to enable)'}
               aria-label={soundOn ? 'Mute message alerts' : 'Enable message alerts'}
               aria-pressed={soundOn}
-              className={`inline-flex items-center justify-center min-h-[34px] min-w-[34px] rounded-md border border-transparent hover:border-[#E2E5E2] hover:bg-[#F5F5F5] transition-colors ${
-                soundOn ? 'text-[#2E7D32]' : 'text-[#5B635B]'
+              className={`inline-flex items-center justify-center min-h-[34px] min-w-[34px] rounded-md border border-transparent hover:border-link-border hover:bg-link-surface-hover transition-colors ${
+                soundOn ? 'text-link-deep' : 'text-link-text-muted'
               }`}
             >
               {soundOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
@@ -833,8 +866,8 @@ export function AppShell({
               aria-label={unreadNotifications > 0 ? `Notifications (${unreadNotifications} unread)` : 'Notifications'}
               className={`relative inline-flex items-center gap-1.5 min-h-[34px] px-2 py-1 rounded-md border text-[12px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                 unreadNotifications > 0
-                  ? 'border-[#CBD2CB] bg-[#F1F7EE] text-[#2E7D32] hover:bg-[#E6F1E1]'
-                  : 'border-transparent hover:border-[#E2E5E2] bg-white hover:bg-[#F5F5F5] text-[#424242]'
+                  ? 'border-link-tint-border bg-link-tint text-link-deep hover:opacity-90'
+                  : 'border-transparent hover:border-link-border bg-link-surface hover:bg-link-surface-hover text-link-text'
               }`}
             >
               <Bell className="w-4 h-4" />
@@ -852,25 +885,25 @@ export function AppShell({
                 aria-expanded={profileMenuOpen}
                 aria-haspopup="menu"
                 aria-label="Account menu"
-                className="inline-flex items-center gap-2 min-h-[34px] px-2 py-1 rounded-md border border-[#E2E5E2] bg-white hover:bg-[#F5F5F5] text-[12px] font-medium text-[#1E241E] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-2 min-h-[34px] px-2 py-1 rounded-md border border-link-border bg-link-surface hover:bg-link-surface-hover text-[12px] font-medium text-link-text-strong transition-colors whitespace-nowrap shrink-0"
               >
-                <span className="w-5 h-5 rounded bg-[#2E7D32] text-white text-[11px] font-semibold inline-flex items-center justify-center">
+                <span className="w-5 h-5 rounded bg-link-accent-bg text-white text-[11px] font-semibold inline-flex items-center justify-center">
                   {user?.fullName?.slice(0, 1).toUpperCase() || 'U'}
                 </span>
                 <span className="hidden md:inline max-w-[140px] truncate">{user?.fullName}</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#5B635B] hidden md:inline" />
+                <ChevronDown className="w-3.5 h-3.5 text-link-text-muted hidden md:inline" />
               </button>
 
               {profileMenuOpen && (
                 <div
                   role="menu"
                   aria-label="User profile actions"
-                  className="qp-dropdown-enter absolute right-0 mt-1.5 w-60 bg-white border border-[#CBD2CB] rounded-lg shadow-[0_8px_24px_rgba(30,36,30,0.1)] py-1.5 z-50"
+                  className="qp-dropdown-enter absolute right-0 mt-1.5 w-60 bg-link-surface border border-link-border-strong rounded-lg shadow-[0_8px_24px_rgba(0,0,0,0.16)] py-1.5 z-50"
                 >
-                  <div className="px-3.5 py-2.5 border-b border-[#E2E5E2]">
-                    <p className="text-[13px] font-semibold text-[#1E241E] truncate">{user?.fullName}</p>
-                    <p className="text-[12px] text-[#5B635B] truncate">{user?.email}</p>
-                    <p className="text-[12px] font-mono text-[#2E7D32] mt-0.5 truncate">
+                  <div className="px-3.5 py-2.5 border-b border-link-border">
+                    <p className="text-[13px] font-semibold text-link-text-strong truncate">{user?.fullName}</p>
+                    <p className="text-[12px] text-link-text-muted truncate">{user?.email}</p>
+                    <p className="text-[12px] font-mono text-link-deep mt-0.5 truncate">
                       {user?.roleName}{user?.departmentCode ? ` · ${user.departmentCode}` : ''}
                     </p>
                   </div>
@@ -878,16 +911,16 @@ export function AppShell({
                     type="button"
                     role="menuitem"
                     onClick={() => handleNav('/profile')}
-                    className="w-full text-left px-3.5 py-2 text-[13px] text-[#424242] hover:bg-[#F5F5F5] hover:text-[#1E241E] transition-colors"
+                    className="w-full text-left px-3.5 py-2 text-[13px] text-link-text hover:bg-link-surface-hover hover:text-link-text-strong transition-colors"
                   >
-                    Profile & Security Preferences
+                    Profile, Theme & Security
                   </button>
                   {user && (
                     <button
                       type="button"
                       role="menuitem"
                       onClick={() => handleNav(`/employees/${user.id}`)}
-                      className="w-full text-left px-3.5 py-2 text-[13px] text-[#424242] hover:bg-[#F5F5F5] hover:text-[#1E241E] transition-colors"
+                      className="w-full text-left px-3.5 py-2 text-[13px] text-link-text hover:bg-link-surface-hover hover:text-link-text-strong transition-colors"
                     >
                       My Employee Record
                     </button>
@@ -896,7 +929,7 @@ export function AppShell({
                     type="button"
                     role="menuitem"
                     onClick={() => handleNav('/portal')}
-                    className="w-full text-left px-3.5 py-2 text-[13px] text-[#2E7D32] font-medium hover:bg-[#F1F7EE] transition-colors"
+                    className="w-full text-left px-3.5 py-2 text-[13px] text-link-deep font-medium hover:bg-link-tint transition-colors"
                   >
                     Open Member Portal View
                   </button>
@@ -904,7 +937,7 @@ export function AppShell({
                     type="button"
                     role="menuitem"
                     onClick={logout}
-                    className="w-full flex items-center gap-2 px-3.5 py-2 text-[13px] text-[#B91C1C] hover:bg-[#FEF2F2] border-t border-[#E2E5E2] mt-1 transition-colors"
+                    className="w-full flex items-center gap-2 px-3.5 py-2 text-[13px] text-link-danger hover:bg-link-danger-bg border-t border-link-border mt-1 transition-colors"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>Sign Out</span>
@@ -945,11 +978,11 @@ export function AppShell({
           onClick={(e) => {
             if (e.target === e.currentTarget) setSearchOpen(false);
           }}
-          className="fixed inset-0 z-50 bg-[#1E241E]/45 backdrop-blur-[1px] flex items-start justify-center pt-16 sm:pt-20 p-4"
+          className="fixed inset-0 z-50 bg-black/50 backdrop-blur-[1px] flex items-start justify-center pt-16 sm:pt-20 p-4"
         >
-          <div className="qp-modal-enter w-full max-w-xl bg-white border border-[#DCDCDC] rounded-xl shadow-2xl overflow-hidden">
-            <div className="flex items-center gap-2.5 px-4 py-3.5 border-b border-[#ECEEEC]">
-              <Search className="w-4 h-4 text-[#2E7D32] shrink-0" />
+          <div className="qp-modal-enter w-full max-w-xl bg-link-surface border border-link-border-strong rounded-xl shadow-2xl overflow-hidden">
+            <div className="flex items-center gap-2.5 px-4 py-3.5 border-b border-link-border-subtle">
+              <Search className="w-4 h-4 text-link-deep shrink-0" />
               <input
                 ref={searchInputRef}
                 type="text"
@@ -965,14 +998,14 @@ export function AppShell({
                   setSearchActiveIdx(0);
                 }}
                 onKeyDown={handleSearchKeyDown}
-                placeholder="Jump to a module, run a quick action, or search records..."
-                className="flex-1 text-sm bg-transparent focus:outline-none text-[#1E241E] placeholder:text-[#8E948E]"
+                placeholder="Jump to a module, switch theme, or search records..."
+                className="flex-1 text-sm bg-transparent focus:outline-none text-link-text-strong placeholder:text-link-text-muted"
               />
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
                 aria-label="Close command palette"
-                className="inline-flex items-center justify-center min-h-[32px] min-w-[32px] rounded-md text-[#616961] hover:text-[#1E241E] hover:bg-[#F3F5F3] transition-colors"
+                className="inline-flex items-center justify-center min-h-[32px] min-w-[32px] rounded-md text-link-text-muted hover:text-link-text-strong hover:bg-link-surface-hover transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -981,10 +1014,10 @@ export function AppShell({
               id="global-search-listbox"
               role="listbox"
               aria-label="Command palette results"
-              className="max-h-96 overflow-y-auto divide-y divide-[#F0F2F0]"
+              className="max-h-96 overflow-y-auto divide-y divide-link-border-subtle"
             >
               {paletteEntries.length === 0 ? (
-                <p className="p-5 text-xs text-[#616961] text-center">
+                <p className="p-5 text-xs text-link-text-muted text-center">
                   No matching actions, modules, or authorized records found.
                 </p>
               ) : (
@@ -994,7 +1027,7 @@ export function AppShell({
                   return (
                     <React.Fragment key={entry.key}>
                       {showHeader && (
-                        <div className="px-4 py-1.5 bg-[#FAFAFA] text-[10.5px] font-semibold uppercase tracking-wider text-[#616961]">
+                        <div className="px-4 py-1.5 bg-link-surface-alt text-[10.5px] font-semibold uppercase tracking-wider text-link-text-muted">
                           {entry.section}
                         </div>
                       )}
@@ -1006,24 +1039,24 @@ export function AppShell({
                         onMouseEnter={() => setSearchActiveIdx(idx)}
                         onClick={entry.run}
                         className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 transition-colors ${
-                          isActive ? 'bg-[#EEF7EA]' : 'hover:bg-[#F5F7F5]'
+                          isActive ? 'bg-link-tint' : 'hover:bg-link-surface-hover'
                         }`}
                       >
                         <div className="min-w-0 flex items-center gap-2.5">
                           {entry.section === 'Quick Actions' && (
                             entry.key === 'act-print' ? (
-                              <Printer className="w-3.5 h-3.5 text-[#2E7D32] shrink-0" />
+                              <Printer className="w-3.5 h-3.5 text-link-deep shrink-0" />
                             ) : (
-                              <Plus className="w-3.5 h-3.5 text-[#2E7D32] shrink-0" />
+                              <Plus className="w-3.5 h-3.5 text-link-deep shrink-0" />
                             )
                           )}
                           <div className="min-w-0">
-                            <p className="text-sm font-medium text-[#1E241E] truncate">{entry.title}</p>
-                            <p className="text-xs text-[#616961] truncate">{entry.subtitle}</p>
+                            <p className="text-sm font-medium text-link-text-strong truncate">{entry.title}</p>
+                            <p className="text-xs text-link-text-muted truncate">{entry.subtitle}</p>
                           </div>
                         </div>
                         {isActive && (
-                          <span className="text-[11px] font-mono text-[#2E7D32] shrink-0">Enter ↵</span>
+                          <span className="text-[11px] font-mono text-link-deep shrink-0">Enter ↵</span>
                         )}
                       </button>
                     </React.Fragment>
@@ -1031,12 +1064,12 @@ export function AppShell({
                 })
               )}
               {searchQuery.trim().length > 0 && searchQuery.trim().length < 2 && (
-                <p className="px-4 py-2 text-[11px] text-[#616961] bg-[#FAFAFA]">
+                <p className="px-4 py-2 text-[11px] text-link-text-muted bg-link-surface-alt">
                   Type at least 2 characters to also search tasks, requests, documents, employees, and knowledge records.
                 </p>
               )}
             </div>
-            <div className="px-4 py-2 bg-[#FAFAFA] border-t border-[#ECEEEC] flex items-center justify-between text-[11px] text-[#616961]">
+            <div className="px-4 py-2 bg-link-surface-alt border-t border-link-border-subtle flex items-center justify-between text-[11px] text-link-text-muted">
               <span>↑↓ Navigate · Enter Run / Open</span>
               <span>Esc Close</span>
             </div>

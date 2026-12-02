@@ -308,7 +308,7 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <h1 className="link-page-title">Document &amp; Records Repository</h1>
           <p className="link-meta mt-1">
@@ -366,15 +366,15 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
       {/* Three-Zone Repository Browser: Folder Tree | Metadata List | Persistent Document Inspector */}
       <section
         aria-label="Controlled document browser"
-        className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-[196px_minmax(0,1fr)_268px] divide-y lg:divide-y-0 lg:divide-x divide-[#E2E5E2]"
+        className="bg-link-surface border border-link-border rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-[196px_minmax(0,1fr)_268px] divide-y lg:divide-y-0 lg:divide-x divide-link-border"
       >
         {/* Zone 1: Folder & Scope Tree */}
-        <aside className="bg-[#FAFAFA] flex flex-col min-w-0">
-          <div className="px-3.5 py-2.5 border-b border-[#E2E5E2] flex items-center justify-between">
-            <h2 className="text-[12px] font-semibold text-[#1E241E]">Folders</h2>
-            <span className="font-mono text-[11px] text-[#5B635B] tabular-nums">{folders.length + 1}</span>
+        <aside className="bg-link-surface-alt flex flex-col min-w-0">
+          <div className="px-3.5 py-2.5 border-b border-link-border flex items-center justify-between">
+            <h2 className="text-[12px] font-semibold text-link-text-strong">Folders</h2>
+            <span className="font-mono text-[11px] text-link-text-muted tabular-nums">{folders.length + 1}</span>
           </div>
-          <nav aria-label="Document folders" className="divide-y divide-[#ECEEEC]">
+          <nav aria-label="Document folders" className="divide-y divide-link-border-subtle">
             <button
               type="button"
               onClick={() => {
@@ -383,15 +383,15 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
               }}
               className={`w-full text-left px-3.5 py-2.5 text-[13px] flex items-center justify-between gap-2 transition-colors border-l-[2.5px] ${
                 !selectedFolderId
-                  ? 'bg-[#F1F7EE] border-l-[#2E7D32] text-[#1E241E] font-semibold'
-                  : 'border-l-transparent text-[#424242] hover:bg-white'
+                  ? 'bg-link-tint border-l-[#2E7D32] text-link-text-strong font-semibold'
+                  : 'border-l-transparent text-link-text hover:bg-link-surface'
               }`}
             >
               <span className="inline-flex items-center gap-2 min-w-0">
-                <Folder className={`w-3.5 h-3.5 shrink-0 ${!selectedFolderId ? 'text-[#2E7D32]' : 'text-[#5B635B]'}`} />
+                <Folder className={`w-3.5 h-3.5 shrink-0 ${!selectedFolderId ? 'text-link-deep' : 'text-link-text-muted'}`} />
                 <span className="truncate">All Authorized</span>
               </span>
-              <span className="font-mono text-[11px] text-[#5B635B] tabular-nums shrink-0">{total}</span>
+              <span className="font-mono text-[11px] text-link-text-muted tabular-nums shrink-0">{total}</span>
             </button>
             {folders.map((f) => {
               const active = selectedFolderId === String(f.id);
@@ -405,15 +405,15 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
                   }}
                   className={`w-full text-left px-3.5 py-2.5 text-[13px] flex items-center justify-between gap-2 transition-colors border-l-[2.5px] ${
                     active
-                      ? 'bg-[#F1F7EE] border-l-[#2E7D32] text-[#1E241E] font-semibold'
-                      : 'border-l-transparent text-[#424242] hover:bg-white'
+                      ? 'bg-link-tint border-l-[#2E7D32] text-link-text-strong font-semibold'
+                      : 'border-l-transparent text-link-text hover:bg-link-surface'
                   }`}
                 >
                   <span className="inline-flex items-center gap-2 min-w-0">
-                    <Folder className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-[#2E7D32]' : 'text-[#5B635B]'}`} />
+                    <Folder className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-link-deep' : 'text-link-text-muted'}`} />
                     <span className="truncate">{f.name}</span>
                   </span>
-                  <span className="text-[11px] text-[#5B635B] shrink-0">
+                  <span className="text-[11px] text-link-text-muted shrink-0">
                     {formatAccessShort(f.access_level)}
                   </span>
                 </button>
@@ -423,10 +423,10 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
         </aside>
 
         {/* Zone 2: Dense Metadata Ledger */}
-        <div className="min-w-0 bg-white flex flex-col">
-          <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-2.5">
+        <div className="min-w-0 bg-link-surface flex flex-col">
+          <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex flex-wrap items-center justify-between gap-2.5">
             <div className="relative flex-1 min-w-[200px] max-w-sm">
-              <Search className="w-3.5 h-3.5 text-[#5B635B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-link-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={search}
@@ -439,7 +439,7 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
                 className={`${inputClass} pl-8 py-1.5`}
               />
             </div>
-            <span className="text-[12px] text-[#5B635B] font-mono tabular-nums">
+            <span className="text-[12px] text-link-text-muted font-mono tabular-nums">
               {activeFolderObj ? activeFolderObj.name : 'All Folders'} · {sortedDocuments.length} shown
             </span>
           </div>
@@ -459,7 +459,7 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
             <div className="overflow-x-auto flex-1">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] font-medium text-[#5B635B]">
+                  <tr className="border-b border-link-border bg-link-canvas text-[12px] font-medium text-link-text-muted">
                     <SortableHeader label="Code" sortKey="doc_code" activeKey={sortBy} direction={sortDir} onSort={handleSort} className="py-2 pl-3.5 pr-2.5" />
                     <SortableHeader label="Document & Category" sortKey="title" activeKey={sortBy} direction={sortDir} onSort={handleSort} className="py-2 px-2.5" />
                     <th className="py-2 px-2.5 font-medium">Scope</th>
@@ -467,7 +467,7 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
                     <th className="py-2 pl-2 pr-3.5 font-medium text-right">Files</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEEEC] text-[13px]">
+                <tbody className="divide-y divide-link-border-subtle text-[13px]">
                   {sortedDocuments.map((doc) => {
                     const isSelected = selectedDoc?.id === doc.id;
                     return (
@@ -475,12 +475,12 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
                         key={doc.id}
                         onClick={() => setSelectedDocId(doc.id)}
                         className={`cursor-pointer transition-colors ${
-                          isSelected ? 'bg-[#F1F7EE]' : 'hover:bg-[#F7F9F7]'
+                          isSelected ? 'bg-link-tint' : 'hover:bg-link-surface-hover'
                         }`}
                       >
-                        <td className="py-2.5 pl-3.5 pr-2.5 font-mono text-[12px] text-[#5B635B] whitespace-nowrap align-top">
+                        <td className="py-2.5 pl-3.5 pr-2.5 font-mono text-[12px] text-link-text-muted whitespace-nowrap align-top">
                           <span className="block">{doc.doc_code}</span>
-                          <span className="text-[11px] text-[#2E7D32] font-semibold tabular-nums">
+                          <span className="text-[11px] text-link-deep font-semibold tabular-nums">
                             v{doc.current_version}
                           </span>
                         </td>
@@ -491,15 +491,15 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
                               e.stopPropagation();
                               onNavigate(`/documents/${doc.id}`);
                             }}
-                            className="font-medium text-[#1E241E] hover:text-[#2E7D32] hover:underline text-left block leading-snug"
+                            className="font-medium text-link-text-strong hover:text-link-deep hover:underline text-left block leading-snug"
                           >
                             {doc.title}
                           </button>
-                          <span className="text-[12px] text-[#5B635B]">
+                          <span className="text-[12px] text-link-text-muted">
                             {doc.category} · {doc.owner_name}
                           </span>
                         </td>
-                        <td className="py-2.5 px-2.5 text-[12px] text-[#424242] whitespace-nowrap align-top">
+                        <td className="py-2.5 px-2.5 text-[12px] text-link-text whitespace-nowrap align-top">
                           {formatAccessShort(doc.access_level)}
                         </td>
                         <td className="py-2.5 px-2.5 whitespace-nowrap align-top">
@@ -516,7 +516,7 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
                                 onClick={() => void handleQuickPreview(doc)}
                                 title="Preview document"
                                 aria-label={`Preview ${doc.title}`}
-                                className="p-1.5 rounded text-[#424242] hover:text-[#2E7D32] hover:bg-[#E8F2E4] transition-colors"
+                                className="p-1.5 rounded text-link-text hover:text-link-deep hover:bg-link-tint transition-colors"
                               >
                                 <Eye className="w-3.5 h-3.5" />
                               </button>
@@ -526,7 +526,7 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
                               onClick={() => void handleDownload(doc.id)}
                               title="Download document"
                               aria-label={`Download ${doc.title}`}
-                              className="p-1.5 rounded text-[#2E7D32] hover:bg-[#E8F2E4] transition-colors"
+                              className="p-1.5 rounded text-link-deep hover:bg-link-tint transition-colors"
                             >
                               <Download className="w-3.5 h-3.5" />
                             </button>
@@ -540,7 +540,7 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
             </div>
           )}
 
-          <div className="px-4 py-2 border-t border-[#E2E5E2] bg-[#FAFAFA]">
+          <div className="px-4 py-2 border-t border-link-border bg-link-surface-alt">
             <PaginationBar
               page={page}
               pageSize={PAGE_SIZE}
@@ -552,29 +552,29 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
         </div>
 
         {/* Zone 3: Persistent Document Metadata Inspector */}
-        <aside className="bg-[#FAFAFA] flex flex-col min-w-0">
-          <div className="px-4 py-2.5 border-b border-[#E2E5E2] flex items-center justify-between">
-            <h2 className="text-[12px] font-semibold text-[#1E241E]">Document Inspector</h2>
+        <aside className="bg-link-surface-alt flex flex-col min-w-0">
+          <div className="px-4 py-2.5 border-b border-link-border flex items-center justify-between">
+            <h2 className="text-[12px] font-semibold text-link-text-strong">Document Inspector</h2>
             {selectedDoc && (
-              <span className="font-mono text-[11px] text-[#2E7D32] font-semibold">
+              <span className="font-mono text-[11px] text-link-deep font-semibold">
                 v{selectedDoc.current_version}
               </span>
             )}
           </div>
 
           {!selectedDoc ? (
-            <div className="p-5 text-center text-[12px] text-[#5B635B] my-auto">
-              <FileText className="w-5 h-5 mx-auto mb-2 text-[#5B635B]" />
+            <div className="p-5 text-center text-[12px] text-link-text-muted my-auto">
+              <FileText className="w-5 h-5 mx-auto mb-2 text-link-text-muted" />
               <p>Select a document row to inspect version metadata, access scope, and retention details.</p>
             </div>
           ) : (
             <div className="p-4 space-y-4 flex-1 flex flex-col justify-between">
               <div className="space-y-4">
                 <div>
-                  <p className="font-mono text-[12px] text-[#2E7D32] font-semibold">
+                  <p className="font-mono text-[12px] text-link-deep font-semibold">
                     {selectedDoc.doc_code}
                   </p>
-                  <h3 className="text-[14px] font-semibold text-[#1E241E] mt-0.5 leading-snug">
+                  <h3 className="text-[14px] font-semibold text-link-text-strong mt-0.5 leading-snug">
                     {selectedDoc.title}
                   </h3>
                   <div className="mt-2">
@@ -583,65 +583,65 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
                 </div>
 
                 {selectedDoc.description && (
-                  <p className="text-[12px] text-[#424242] leading-relaxed border-t border-[#E2E5E2] pt-3">
+                  <p className="text-[12px] text-link-text leading-relaxed border-t border-link-border pt-3">
                     {selectedDoc.description}
                   </p>
                 )}
 
-                <dl className="border-t border-[#E2E5E2] pt-3 space-y-2 text-[12px]">
+                <dl className="border-t border-link-border pt-3 space-y-2 text-[12px]">
                   <div className="flex items-baseline justify-between gap-2">
-                    <dt className="text-[#5B635B]">Category</dt>
-                    <dd className="text-[#1E241E] font-medium text-right">{selectedDoc.category}</dd>
+                    <dt className="text-link-text-muted">Category</dt>
+                    <dd className="text-link-text-strong font-medium text-right">{selectedDoc.category}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <dt className="text-[#5B635B]">Owner</dt>
-                    <dd className="text-[#1E241E] text-right">{selectedDoc.owner_name}</dd>
+                    <dt className="text-link-text-muted">Owner</dt>
+                    <dd className="text-link-text-strong text-right">{selectedDoc.owner_name}</dd>
                   </div>
                   {selectedDoc.department_name && (
                     <div className="flex items-baseline justify-between gap-2">
-                      <dt className="text-[#5B635B]">Department</dt>
-                      <dd className="text-[#1E241E] text-right">{selectedDoc.department_name}</dd>
+                      <dt className="text-link-text-muted">Department</dt>
+                      <dd className="text-link-text-strong text-right">{selectedDoc.department_name}</dd>
                     </div>
                   )}
                   <div className="flex items-baseline justify-between gap-2">
-                    <dt className="text-[#5B635B]">Access Scope</dt>
-                    <dd className="text-[#1E241E] text-right">{formatAccessLabel(selectedDoc.access_level)}</dd>
+                    <dt className="text-link-text-muted">Access Scope</dt>
+                    <dd className="text-link-text-strong text-right">{formatAccessLabel(selectedDoc.access_level)}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <dt className="text-[#5B635B]">Retention</dt>
-                    <dd className="text-[#1E241E] text-right">{selectedDoc.retention_policy || 'Standard'}</dd>
+                    <dt className="text-link-text-muted">Retention</dt>
+                    <dd className="text-link-text-strong text-right">{selectedDoc.retention_policy || 'Standard'}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <dt className="text-[#5B635B]">Expires</dt>
-                    <dd className="font-mono text-[#1E241E] tabular-nums text-right">
+                    <dt className="text-link-text-muted">Expires</dt>
+                    <dd className="font-mono text-link-text-strong tabular-nums text-right">
                       {formatDate(selectedDoc.expires_at)}
                     </dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <dt className="text-[#5B635B]">File Size</dt>
-                    <dd className="font-mono text-[#1E241E] tabular-nums text-right">
+                    <dt className="text-link-text-muted">File Size</dt>
+                    <dd className="font-mono text-link-text-strong tabular-nums text-right">
                       {formatFileSize(selectedDoc.file_size)}
                     </dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-2">
-                    <dt className="text-[#5B635B]">Updated</dt>
-                    <dd className="font-mono text-[#5B635B] tabular-nums text-right">
+                    <dt className="text-link-text-muted">Updated</dt>
+                    <dd className="font-mono text-link-text-muted tabular-nums text-right">
                       {formatDate(selectedDoc.updated_at)}
                     </dd>
                   </div>
                 </dl>
 
                 {parseDocTags(selectedDoc.tags_json).length > 0 && (
-                  <div className="border-t border-[#E2E5E2] pt-3">
-                    <p className="text-[11px] font-medium text-[#5B635B] mb-1">Tags</p>
-                    <p className="text-[12px] text-[#424242]">
+                  <div className="border-t border-link-border pt-3">
+                    <p className="text-[11px] font-medium text-link-text-muted mb-1">Tags</p>
+                    <p className="text-[12px] text-link-text">
                       {parseDocTags(selectedDoc.tags_json).join(' · ')}
                     </p>
                   </div>
                 )}
               </div>
 
-              <div className="border-t border-[#E2E5E2] pt-3 space-y-2">
+              <div className="border-t border-link-border pt-3 space-y-2">
                 <button
                   type="button"
                   onClick={() => onNavigate(`/documents/${selectedDoc.id}`)}
@@ -777,7 +777,7 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
           <LoadingRows rows={4} />
         ) : (
           <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5B635B] pb-2 border-b border-[#E2E5E2]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-link-text-muted pb-2 border-b border-link-border">
               <span>
                 {previewDoc?.original_filename || previewDoc?.title} · v{previewDoc?.current_version} · Auditable preview logged
               </span>
@@ -793,21 +793,21 @@ export function DocumentRepositoryPage({ onNavigate }: { onNavigate: (path: stri
               )}
             </div>
             {previewText ? (
-              <pre className="text-xs font-mono bg-[#FAFAFA] p-4 rounded border border-[#E2E5E2] overflow-auto max-h-[65vh] whitespace-pre-wrap">
+              <pre className="text-xs font-mono bg-link-surface-alt p-4 rounded border border-link-border overflow-auto max-h-[65vh] whitespace-pre-wrap">
                 {previewText}
               </pre>
             ) : previewMime.startsWith('image/') && previewUrl ? (
-              <div className="flex justify-center bg-[#FAFAFA] p-3 rounded border border-[#E2E5E2]">
+              <div className="flex justify-center bg-link-surface-alt p-3 rounded border border-link-border">
                 <img src={previewUrl} alt={previewDoc?.title || 'Document preview'} className="max-h-[65vh] rounded object-contain" />
               </div>
             ) : previewUrl ? (
               <iframe
                 title={previewDoc?.title || 'Document Preview'}
                 src={previewUrl}
-                className="w-full h-[65vh] border border-[#E2E5E2] rounded bg-white"
+                className="w-full h-[65vh] border border-link-border rounded bg-link-surface"
               />
             ) : (
-              <p className="text-xs text-[#5B635B]">
+              <p className="text-xs text-link-text-muted">
                 Inline preview is not available for this file format. Use Download File above to open locally.
               </p>
             )}
@@ -945,19 +945,19 @@ export function DocumentDetailPage({
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-[#5B635B] mb-1">
+          <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-link-text-muted mb-1">
             <button
               type="button"
               onClick={() => onNavigate('/documents')}
-              className="inline-flex items-center gap-1 hover:text-[#1E241E] transition-colors"
+              className="inline-flex items-center gap-1 hover:text-link-text-strong transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Documents</span>
             </button>
             <span aria-hidden="true">/</span>
-            <span className="font-mono font-semibold text-[#2E7D32]">{doc.doc_code}</span>
+            <span className="font-mono font-semibold text-link-deep">{doc.doc_code}</span>
             <span aria-hidden="true">·</span>
             <span>{doc.category}</span>
             <span aria-hidden="true">·</span>
@@ -982,7 +982,7 @@ export function DocumentDetailPage({
 
       {error && <ErrorBanner message={error} />}
 
-      <div className="bg-white border border-[#E2E5E2] rounded-md px-5 py-3">
+      <div className="bg-link-surface border border-link-border rounded-md px-5 py-3">
         <WorkflowStepper
           steps={docSteps}
           currentIndex={docStepIdx}
@@ -991,8 +991,8 @@ export function DocumentDetailPage({
       </div>
 
       {(previewUrl || previewText) && (
-        <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
-          <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex items-center justify-between">
+        <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
+          <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex items-center justify-between">
             <h2 className="link-section-title">Authenticated Document Preview</h2>
             <button
               type="button"
@@ -1001,20 +1001,20 @@ export function DocumentDetailPage({
                 setPreviewUrl(null);
                 setPreviewText('');
               }}
-              className="text-[12px] text-[#5B635B] hover:text-[#1E241E]"
+              className="text-[12px] text-link-text-muted hover:text-link-text-strong"
             >
               Close Preview
             </button>
           </div>
           <div className="p-4">
             {previewText ? (
-              <pre className="text-xs font-mono bg-[#FAFAFA] p-4 rounded border border-[#E2E5E2] overflow-x-auto max-h-96">
+              <pre className="text-xs font-mono bg-link-surface-alt p-4 rounded border border-link-border overflow-x-auto max-h-96">
                 {previewText}
               </pre>
             ) : previewMime.startsWith('image/') && previewUrl ? (
-              <img src={previewUrl} alt={doc.title} className="max-h-96 rounded border border-[#E2E5E2]" />
+              <img src={previewUrl} alt={doc.title} className="max-h-96 rounded border border-link-border" />
             ) : previewUrl ? (
-              <iframe title="Document Preview" src={previewUrl} className="w-full h-96 border border-[#E2E5E2] rounded" />
+              <iframe title="Document Preview" src={previewUrl} className="w-full h-96 border border-link-border rounded" />
             ) : null}
           </div>
         </section>
@@ -1023,30 +1023,30 @@ export function DocumentDetailPage({
       <SplitWorkspace
         ratio="65-35"
         primary={
-          <div className="divide-y divide-[#E2E5E2]">
+          <div className="divide-y divide-link-border">
             <section className="p-5">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="link-section-title">Version History Ledger</h2>
-                <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">
+                <span className="font-mono text-[12px] text-link-text-muted tabular-nums">
                   {data.versions.length} version{data.versions.length === 1 ? '' : 's'}
                 </span>
               </div>
-              <div className="divide-y divide-[#ECEEEC]">
+              <div className="divide-y divide-link-border-subtle">
                 {data.versions.map((v) => (
                   <div key={v.id} className="py-3 flex items-start justify-between gap-3 text-[13px]">
                     <div className="min-w-0">
-                      <p className="font-medium text-[#1E241E]">
-                        <span className="font-mono text-[#2E7D32] mr-1.5">v{v.version_number}</span>
+                      <p className="font-medium text-link-text-strong">
+                        <span className="font-mono text-link-deep mr-1.5">v{v.version_number}</span>
                         <span>{v.original_filename}</span>
                       </p>
-                      <p className="text-[12px] text-[#5B635B] mt-0.5">
+                      <p className="text-[12px] text-link-text-muted mt-0.5">
                         {v.uploaded_by_name} · <span className="font-mono tabular-nums">{formatDateTime(v.created_at)}</span> ·{' '}
                         <span className="font-mono tabular-nums">{formatFileSize(v.file_size)}</span>
                       </p>
                       {v.change_notes && (
-                        <p className="text-[12px] text-[#424242] mt-1">{v.change_notes}</p>
+                        <p className="text-[12px] text-link-text mt-1">{v.change_notes}</p>
                       )}
-                      <p className="font-mono text-[11px] text-[#5B635B] truncate mt-1">
+                      <p className="font-mono text-[11px] text-link-text-muted truncate mt-1">
                         SHA-256: {v.sha256_hash}
                       </p>
                     </div>
@@ -1064,8 +1064,8 @@ export function DocumentDetailPage({
             </section>
 
             {hasPermission('documents.write') && (
-              <section className="p-5 bg-[#FAFAFA]">
-                <h3 className="text-[13px] font-semibold text-[#1E241E] mb-3">Commit New Version</h3>
+              <section className="p-5 bg-link-surface-alt">
+                <h3 className="text-[13px] font-semibold text-link-text-strong mb-3">Commit New Version</h3>
                 <form onSubmit={handleUploadVersion} className="flex flex-wrap items-end gap-3">
                   <div className="w-full sm:w-56">
                     <label className={labelClass}>Replacement File</label>
@@ -1096,30 +1096,30 @@ export function DocumentDetailPage({
           </div>
         }
         secondary={
-          <div className="divide-y divide-[#E2E5E2]">
+          <div className="divide-y divide-link-border">
             <section className="p-5 space-y-3">
               <h2 className="link-section-title">Governance &amp; Lifecycle</h2>
               <dl className="space-y-2.5 text-[12px]">
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B]">Status</dt>
+                  <dt className="text-link-text-muted">Status</dt>
                   <dd><StatusDot status={doc.status} /></dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B]">Access Scope</dt>
-                  <dd className="font-medium text-[#1E241E]">{formatAccessLabel(doc.access_level)}</dd>
+                  <dt className="text-link-text-muted">Access Scope</dt>
+                  <dd className="font-medium text-link-text-strong">{formatAccessLabel(doc.access_level)}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B]">Retention Policy</dt>
-                  <dd className="text-[#1E241E]">{doc.retention_policy || 'Standard'}</dd>
+                  <dt className="text-link-text-muted">Retention Policy</dt>
+                  <dd className="text-link-text-strong">{doc.retention_policy || 'Standard'}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B]">Expiration</dt>
-                  <dd className="font-mono text-[#1E241E] tabular-nums">{formatDate(doc.expires_at)}</dd>
+                  <dt className="text-link-text-muted">Expiration</dt>
+                  <dd className="font-mono text-link-text-strong tabular-nums">{formatDate(doc.expires_at)}</dd>
                 </div>
               </dl>
 
               {hasPermission('documents.write') && (
-                <div className="pt-3 border-t border-[#E2E5E2]">
+                <div className="pt-3 border-t border-link-border">
                   <label className={labelClass}>Review / Approval Workflow</label>
                   <select value={doc.status} onChange={(e) => handleStatusChange(e.target.value)} className={inputClass}>
                     <option value="draft">Draft</option>
@@ -1135,16 +1135,16 @@ export function DocumentDetailPage({
             <section className="p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="link-section-title">Restricted Access Grants</h2>
-                <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">{data.grants.length}</span>
+                <span className="font-mono text-[12px] text-link-text-muted tabular-nums">{data.grants.length}</span>
               </div>
               <div className="space-y-2 text-[12px]">
                 {data.grants.length === 0 ? (
-                  <p className="text-[#5B635B]">No individual user grants assigned.</p>
+                  <p className="text-link-text-muted">No individual user grants assigned.</p>
                 ) : (
                   data.grants.map((g) => (
-                    <div key={g.user_id} className="flex items-center justify-between gap-2 py-1 border-b border-[#ECEEEC] last:border-b-0">
-                      <span className="font-medium text-[#1E241E]">{g.full_name}</span>
-                      <span className="font-mono text-[#5B635B]">{g.employee_code}</span>
+                    <div key={g.user_id} className="flex items-center justify-between gap-2 py-1 border-b border-link-border-subtle last:border-b-0">
+                      <span className="font-medium text-link-text-strong">{g.full_name}</span>
+                      <span className="font-mono text-link-text-muted">{g.employee_code}</span>
                     </div>
                   ))
                 )}

@@ -2109,6 +2109,13 @@ const MIGRATIONS: Migration[] = [
         ON member_appointments(department_id, appointment_date ASC, status);
     `,
   },
+  {
+    version: 26,
+    name: 'staff_theme_preferences',
+    sql: `
+      ALTER TABLE user_preferences ADD COLUMN theme TEXT NOT NULL DEFAULT 'cooperative-green';
+    `,
+  },
 ];
 
 const BASELINE_DEPARTMENTS = [

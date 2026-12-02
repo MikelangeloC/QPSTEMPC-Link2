@@ -85,7 +85,7 @@ export function AdministrationHubPage({ onNavigate }: { onNavigate: (path: strin
 
       {error && <ErrorBanner message={error} onRetry={load} />}
       {notice && (
-        <div className="px-4 py-2.5 rounded-md bg-[#EEF7EA] border border-[#C5E1B8] text-sm text-[#2E7D32]">
+        <div className="px-4 py-2.5 rounded-md bg-link-tint border border-link-tint-border text-sm text-link-deep">
           {notice}
         </div>
       )}
@@ -104,11 +104,11 @@ export function AdministrationHubPage({ onNavigate }: { onNavigate: (path: strin
               key={card.path}
               type="button"
               onClick={() => onNavigate(card.path)}
-              className="text-left bg-white border border-[#E2E5E2] hover:border-[#2E7D32] rounded-lg p-5 transition-colors"
+              className="text-left bg-link-surface border border-link-border hover:border-link-deep rounded-lg p-5 transition-colors"
             >
-              <Icon className="w-5 h-5 text-[#2E7D32] mb-2.5" />
-              <h2 className="text-sm font-semibold text-[#1E241E]">{card.title}</h2>
-              <p className="text-xs text-[#6B726B] mt-1">{card.desc}</p>
+              <Icon className="w-5 h-5 text-link-deep mb-2.5" />
+              <h2 className="text-sm font-semibold text-link-text-strong">{card.title}</h2>
+              <p className="text-xs text-link-text-muted mt-1">{card.desc}</p>
             </button>
           );
         })}
@@ -117,19 +117,19 @@ export function AdministrationHubPage({ onNavigate }: { onNavigate: (path: strin
       {health && (
         <Panel title="System Governance Configuration">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="divide-y divide-[#ECEEEC]">
+            <div className="divide-y divide-link-border-subtle">
               {health.systemConfig.map((cfg) => (
                 <div key={cfg.key} className="py-2.5 flex items-center justify-between gap-4 text-xs">
                   <div>
-                    <div className="font-mono font-medium text-[#1E241E]">{cfg.key}</div>
-                    <div className="text-[#6B726B]">Updated {formatDateTime(cfg.updated_at)}</div>
+                    <div className="font-mono font-medium text-link-text-strong">{cfg.key}</div>
+                    <div className="text-link-text-muted">Updated {formatDateTime(cfg.updated_at)}</div>
                   </div>
-                  <div className="font-mono text-[#2E7D32]">{cfg.value}</div>
+                  <div className="font-mono text-link-deep">{cfg.value}</div>
                 </div>
               ))}
             </div>
-            <form onSubmit={saveConfig} className="space-y-3 bg-[#FAFAFA] border border-[#ECEEEC] rounded-lg p-4">
-              <h3 className="text-xs font-semibold text-[#1E241E]">Update or Add Configuration Key</h3>
+            <form onSubmit={saveConfig} className="space-y-3 bg-link-surface-alt border border-link-border-subtle rounded-lg p-4">
+              <h3 className="text-xs font-semibold text-link-text-strong">Update or Add Configuration Key</h3>
               <div>
                 <label className={labelClass}>Config Key</label>
                 <input type="text" value={configKey} onChange={(e) => setConfigKey(e.target.value)} className={inputClass} placeholder="e.g., cooperative_name" required />
@@ -284,7 +284,7 @@ export function UserRoleManagementPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead>
-                <tr className="border-b border-[#ECEEEC] text-xs text-[#6B726B]">
+                <tr className="border-b border-link-border-subtle text-xs text-link-text-muted">
                   <th className="py-2.5 pr-4 font-medium">Employee</th>
                   <th className="py-2.5 pr-4 font-medium">Role</th>
                   <th className="py-2.5 pr-4 font-medium">Department</th>
@@ -293,14 +293,14 @@ export function UserRoleManagementPage() {
                   <th className="py-2.5 font-medium text-right">Controls</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEEC]">
+              <tbody className="divide-y divide-link-border-subtle">
                 {users.map((u) => {
                   const isLocked = Boolean(u.locked_until && new Date(u.locked_until).getTime() > Date.now());
                   return (
-                    <tr key={u.id} className="hover:bg-[#FAFAFA]">
+                    <tr key={u.id} className="hover:bg-link-surface-hover">
                       <td className="py-3 pr-4">
-                        <div className="font-medium text-[#1E241E]">{u.full_name}</div>
-                        <div className="text-xs text-[#6B726B]">
+                        <div className="font-medium text-link-text-strong">{u.full_name}</div>
+                        <div className="text-xs text-link-text-muted">
                           <span className="font-mono">{u.employee_code}</span> · {u.email}
                         </div>
                       </td>
@@ -309,7 +309,7 @@ export function UserRoleManagementPage() {
                           aria-label={`Role for ${u.full_name}`}
                           value={u.role_id}
                           onChange={(e) => handleUpdateUser(u.id, { roleId: Number(e.target.value) })}
-                          className="text-xs border border-[#DCDCDC] rounded px-2 py-1 bg-white"
+                          className="text-xs border border-link-border-strong rounded px-2 py-1 bg-link-surface"
                         >
                           {roles.map((r) => (
                             <option key={r.id} value={r.id}>
@@ -318,7 +318,7 @@ export function UserRoleManagementPage() {
                           ))}
                         </select>
                       </td>
-                      <td className="py-3 pr-4 text-xs text-[#424242]">{u.department_name || 'Unassigned'}</td>
+                      <td className="py-3 pr-4 text-xs text-link-text">{u.department_name || 'Unassigned'}</td>
                       <td className="py-3 pr-4 text-xs font-mono">
                         {u.mfa_enabled ? 'Enabled' : 'Off'}
                       </td>
@@ -326,7 +326,7 @@ export function UserRoleManagementPage() {
                         <div className="flex items-center gap-1.5">
                           <StatusIndicator status={u.status} />
                           {isLocked && (
-                            <span className="text-[11px] font-medium text-[#B91C1C]">(Locked)</span>
+                            <span className="text-[11px] font-medium text-link-danger">(Locked)</span>
                           )}
                         </div>
                       </td>
@@ -336,7 +336,7 @@ export function UserRoleManagementPage() {
                             <button
                               type="button"
                               onClick={() => handleUpdateUser(u.id, { unlockAccount: true })}
-                              className="inline-flex items-center gap-1 text-xs font-medium text-[#2E7D32] hover:underline"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-link-deep hover:underline"
                             >
                               <Unlock className="w-3.5 h-3.5" />
                               <span>Unlock</span>
@@ -345,7 +345,7 @@ export function UserRoleManagementPage() {
                           <button
                             type="button"
                             onClick={() => handleIssueResetToken(u.id)}
-                            className="inline-flex items-center gap-1 text-xs font-medium text-[#424242] hover:text-[#2E7D32]"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-link-text hover:text-link-deep"
                             title="Generate one-time password recovery token"
                           >
                             <KeyRound className="w-3.5 h-3.5" />
@@ -355,7 +355,7 @@ export function UserRoleManagementPage() {
                             aria-label={`Account status for ${u.full_name}`}
                             value={u.status}
                             onChange={(e) => handleUpdateUser(u.id, { status: e.target.value })}
-                            className="text-xs border border-[#DCDCDC] rounded px-2 py-1 bg-white"
+                            className="text-xs border border-link-border-strong rounded px-2 py-1 bg-link-surface"
                           >
                             <option value="active">Active</option>
                             <option value="suspended">Suspended</option>
@@ -430,11 +430,11 @@ export function UserRoleManagementPage() {
       <Modal open={Boolean(issuedToken)} onClose={() => setIssuedToken(null)} title="One-Time Password Recovery Token">
         {issuedToken && (
           <div className="space-y-3 text-sm">
-            <p className="text-[#424242]">
+            <p className="text-link-text">
               Share this single-use token securely with <span className="font-semibold">{issuedToken.userEmail}</span>. It expires at{' '}
               <span className="font-mono">{formatDateTime(issuedToken.expiresAt)}</span>.
             </p>
-            <div className="p-3 rounded bg-[#F5F5F5] border border-[#DCDCDC] font-mono text-xs break-all select-all">
+            <div className="p-3 rounded bg-link-canvas border border-link-border-strong font-mono text-xs break-all select-all">
               {issuedToken.resetToken}
             </div>
             <div className="flex justify-end">
@@ -550,7 +550,7 @@ export function PermissionManagementPage() {
 
       {error && <ErrorBanner message={error} onRetry={load} />}
       {notice && (
-        <div className="px-4 py-2.5 rounded-md bg-[#EEF7EA] border border-[#C5E1B8] text-sm text-[#2E7D32]">
+        <div className="px-4 py-2.5 rounded-md bg-link-tint border border-link-tint-border text-sm text-link-deep">
           {notice}
         </div>
       )}
@@ -567,15 +567,15 @@ export function PermissionManagementPage() {
                 onClick={() => handleSelectRole(r.id)}
                 className={`w-full text-left p-4 rounded-lg border transition-colors ${
                   r.id === selectedRoleId
-                    ? 'bg-[#EEF7EA] border-[#2E7D32]'
-                    : 'bg-white border-[#E2E5E2] hover:border-[#BDBDBD]'
+                    ? 'bg-link-tint border-link-deep'
+                    : 'bg-link-surface border-link-border hover:border-link-border-strong'
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-[#1E241E]">{r.name}</span>
-                  <span className="font-mono text-xs text-[#2E7D32]">{r.permissionCodes.length} perms</span>
+                  <span className="text-sm font-semibold text-link-text-strong">{r.name}</span>
+                  <span className="font-mono text-xs text-link-deep">{r.permissionCodes.length} perms</span>
                 </div>
-                <p className="text-xs text-[#6B726B] mt-1">{r.description || r.code}</p>
+                <p className="text-xs text-link-text-muted mt-1">{r.description || r.code}</p>
               </button>
             ))}
           </div>
@@ -593,8 +593,8 @@ export function PermissionManagementPage() {
               >
                 <div className="space-y-5">
                   {modules.map((mod) => (
-                    <div key={mod} className="border border-[#ECEEEC] rounded-lg p-3.5">
-                      <h3 className="text-xs font-semibold uppercase tracking-wide text-[#2E7D32] mb-2.5">
+                    <div key={mod} className="border border-link-border-subtle rounded-lg p-3.5">
+                      <h3 className="text-xs font-semibold uppercase tracking-wide text-link-deep mb-2.5">
                         {mod}
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -605,7 +605,7 @@ export function PermissionManagementPage() {
                             return (
                               <label
                                 key={p.code}
-                                className="flex items-start gap-2.5 p-2 rounded hover:bg-[#FAFAFA] cursor-pointer"
+                                className="flex items-start gap-2.5 p-2 rounded hover:bg-link-surface-hover cursor-pointer"
                               >
                                 <input
                                   type="checkbox"
@@ -620,8 +620,8 @@ export function PermissionManagementPage() {
                                   className="mt-0.5"
                                 />
                                 <div className="min-w-0">
-                                  <div className="text-xs font-mono font-medium text-[#1E241E]">{p.code}</div>
-                                  <div className="text-[11px] text-[#6B726B]">{p.description}</div>
+                                  <div className="text-xs font-mono font-medium text-link-text-strong">{p.code}</div>
+                                  <div className="text-[11px] text-link-text-muted">{p.description}</div>
                                 </div>
                               </label>
                             );
@@ -740,19 +740,19 @@ export function AuditTrailPage() {
           {sessions.length === 0 ? (
             <EmptyState title="No active sessions" description="Authenticated user sessions appear here." />
           ) : (
-            <div className="divide-y divide-[#ECEEEC] max-h-64 overflow-y-auto">
+            <div className="divide-y divide-link-border-subtle max-h-64 overflow-y-auto">
               {sessions.map((s) => (
                 <div key={s.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                   <div className="min-w-0">
-                    <div className="font-medium text-[#1E241E] truncate">{s.full_name} ({s.email})</div>
-                    <div className="text-[#6B726B] truncate">
+                    <div className="font-medium text-link-text-strong truncate">{s.full_name} ({s.email})</div>
+                    <div className="text-link-text-muted truncate">
                       {s.device_label} · IP {s.ip_address} · Active {formatDateTime(s.last_active_at)}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => void revokeSession(s.id, `${s.full_name} (${s.device_label})`)}
-                    className="text-xs font-medium text-[#B91C1C] hover:underline shrink-0"
+                    className="text-xs font-medium text-link-danger hover:underline shrink-0"
                   >
                     Revoke
                   </button>
@@ -766,14 +766,14 @@ export function AuditTrailPage() {
           {failedLogins.length === 0 ? (
             <EmptyState title="No failed login attempts" description="Failed password or MFA verification events are recorded here." />
           ) : (
-            <div className="divide-y divide-[#ECEEEC] max-h-64 overflow-y-auto">
+            <div className="divide-y divide-link-border-subtle max-h-64 overflow-y-auto">
               {failedLogins.map((f) => (
                 <div key={f.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                   <div className="min-w-0">
-                    <div className="font-medium text-[#B91C1C] truncate">{f.email_attempted}</div>
-                    <div className="text-[#6B726B] truncate">{f.failure_reason} · IP {f.ip_address}</div>
+                    <div className="font-medium text-link-danger truncate">{f.email_attempted}</div>
+                    <div className="text-link-text-muted truncate">{f.failure_reason} · IP {f.ip_address}</div>
                   </div>
-                  <span className="text-[11px] text-[#6B726B] shrink-0">{formatDateTime(f.created_at)}</span>
+                  <span className="text-[11px] text-link-text-muted shrink-0">{formatDateTime(f.created_at)}</span>
                 </div>
               ))}
             </div>
@@ -821,7 +821,7 @@ export function AuditTrailPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
               <thead>
-                <tr className="border-b border-[#ECEEEC] text-[#6B726B]">
+                <tr className="border-b border-link-border-subtle text-link-text-muted">
                   <th className="py-2 pr-3 font-medium">Timestamp</th>
                   <th className="py-2 pr-3 font-medium">Actor</th>
                   <th className="py-2 pr-3 font-medium">Action</th>
@@ -831,22 +831,22 @@ export function AuditTrailPage() {
                   <th className="py-2 font-medium">Details</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEEC]">
+              <tbody className="divide-y divide-link-border-subtle">
                 {logs.map((l) => (
-                  <tr key={l.id} className="hover:bg-[#FAFAFA]">
-                    <td className="py-2.5 pr-3 whitespace-nowrap tabular-nums text-[#6B726B]">
+                  <tr key={l.id} className="hover:bg-link-surface-hover">
+                    <td className="py-2.5 pr-3 whitespace-nowrap tabular-nums text-link-text-muted">
                       {formatDateTime(l.created_at)}
                     </td>
-                    <td className="py-2.5 pr-3 font-medium text-[#1E241E]">{l.actor_email}</td>
-                    <td className="py-2.5 pr-3 font-mono text-[#2E7D32]">{l.action}</td>
-                    <td className="py-2.5 pr-3 font-mono text-[#424242]">
+                    <td className="py-2.5 pr-3 font-medium text-link-text-strong">{l.actor_email}</td>
+                    <td className="py-2.5 pr-3 font-mono text-link-deep">{l.action}</td>
+                    <td className="py-2.5 pr-3 font-mono text-link-text">
                       {l.entity_type}#{l.entity_id || '—'}
                     </td>
                     <td className="py-2.5 pr-3">
                       <StatusIndicator status={l.severity === 'security' ? 'critical' : l.severity === 'warning' ? 'pending' : 'active'} />
                     </td>
-                    <td className="py-2.5 pr-3 font-mono text-[#6B726B]">{l.ip_address || '—'}</td>
-                    <td className="py-2.5 font-mono text-[11px] text-[#6B726B] max-w-xs truncate">
+                    <td className="py-2.5 pr-3 font-mono text-link-text-muted">{l.ip_address || '—'}</td>
+                    <td className="py-2.5 font-mono text-[11px] text-link-text-muted max-w-xs truncate">
                       {l.details_json}
                     </td>
                   </tr>
@@ -989,8 +989,8 @@ export function IntegrationSettingsPage() {
         <div
           className={`px-4 py-2.5 rounded-md border text-sm ${
             testResult.tone === 'ok'
-              ? 'bg-[#EEF7EA] border-[#C5E1B8] text-[#2E7D32]'
-              : 'bg-[#FFFBEB] border-[#FDE68A] text-[#B45309]'
+              ? 'bg-link-tint border-link-tint-border text-link-deep'
+              : 'bg-link-warning-bg border-link-warning-border text-link-warning'
           }`}
         >
           {testResult.text}
@@ -999,18 +999,18 @@ export function IntegrationSettingsPage() {
 
       {messagingProviders && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="bg-white border border-[#E2E5E2] rounded-lg p-4 flex flex-col justify-between gap-3">
+          <div className="bg-link-surface border border-link-border rounded-lg p-4 flex flex-col justify-between gap-3">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-[#2E7D32]" />
-                  <h3 className="text-sm font-semibold text-[#1E241E]">Philippine SMS Gateway</h3>
+                  <MessageSquare className="w-4 h-4 text-link-deep" />
+                  <h3 className="text-sm font-semibold text-link-text-strong">Philippine SMS Gateway</h3>
                 </div>
                 <StatusIndicator status={messagingProviders.sms.configured ? 'active' : 'unconfigured'} />
               </div>
-              <p className="text-xs font-medium text-[#424242] mt-2">{messagingProviders.sms.providerLabel}</p>
-              <p className="text-xs text-[#6B726B] mt-1">{messagingProviders.sms.summary}</p>
-              <p className="text-[11px] text-[#6B726B] mt-1.5 font-mono">
+              <p className="text-xs font-medium text-link-text mt-2">{messagingProviders.sms.providerLabel}</p>
+              <p className="text-xs text-link-text-muted mt-1">{messagingProviders.sms.summary}</p>
+              <p className="text-[11px] text-link-text-muted mt-1.5 font-mono">
                 Sender ID: {messagingProviders.sms.senderId} · Supported: PhilSMS (default), M360, or SMS webhook
               </p>
             </div>
@@ -1030,18 +1030,18 @@ export function IntegrationSettingsPage() {
             </div>
           </div>
 
-          <div className="bg-white border border-[#E2E5E2] rounded-lg p-4 flex flex-col justify-between gap-3">
+          <div className="bg-link-surface border border-link-border rounded-lg p-4 flex flex-col justify-between gap-3">
             <div>
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#2E7D32]" />
-                  <h3 className="text-sm font-semibold text-[#1E241E]">Transactional Email Transport</h3>
+                  <Mail className="w-4 h-4 text-link-deep" />
+                  <h3 className="text-sm font-semibold text-link-text-strong">Transactional Email Transport</h3>
                 </div>
                 <StatusIndicator status={messagingProviders.email.configured ? 'active' : 'unconfigured'} />
               </div>
-              <p className="text-xs font-medium text-[#424242] mt-2">{messagingProviders.email.providerLabel}</p>
-              <p className="text-xs text-[#6B726B] mt-1">{messagingProviders.email.summary}</p>
-              <p className="text-[11px] text-[#6B726B] mt-1.5 font-mono">
+              <p className="text-xs font-medium text-link-text mt-2">{messagingProviders.email.providerLabel}</p>
+              <p className="text-xs text-link-text-muted mt-1">{messagingProviders.email.summary}</p>
+              <p className="text-[11px] text-link-text-muted mt-1.5 font-mono">
                 From: {messagingProviders.email.fromAddress} · Supported: Resend API, SMTP Relay
               </p>
             </div>
@@ -1067,22 +1067,22 @@ export function IntegrationSettingsPage() {
         {loading ? (
           <LoadingRows rows={5} />
         ) : (
-          <div className="divide-y divide-[#ECEEEC]">
+          <div className="divide-y divide-link-border-subtle">
             {integrations.map((integ) => (
               <div key={integ.id} className="py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-sm font-semibold text-[#1E241E]">{integ.name}</span>
+                    <span className="text-sm font-semibold text-link-text-strong">{integ.name}</span>
                     <StatusIndicator status={integ.status} />
                   </div>
-                  <p className="text-xs text-[#6B726B] mt-1">
+                  <p className="text-xs text-link-text-muted mt-1">
                     Code: <span className="font-mono">{integ.code}</span> · Category: {integ.category}
                   </p>
-                  <p className="text-xs text-[#424242] mt-1">
+                  <p className="text-xs text-link-text mt-1">
                     Endpoint: <span className="font-mono">{integ.endpoint_url || 'Server-configured provider'}</span>
                   </p>
                   {integ.last_error && (
-                    <p className={`text-xs mt-1 ${integ.status === 'active' ? 'text-[#2E7D32]' : 'text-[#B45309]'}`}>
+                    <p className={`text-xs mt-1 ${integ.status === 'active' ? 'text-link-deep' : 'text-link-warning'}`}>
                       {integ.last_error}
                     </p>
                   )}
@@ -1115,14 +1115,14 @@ export function IntegrationSettingsPage() {
           {logs.length === 0 ? (
             <EmptyState title="No integration events yet" description="Connectivity checks and configuration edits appear here." />
           ) : (
-            <div className="divide-y divide-[#ECEEEC] max-h-72 overflow-y-auto">
+            <div className="divide-y divide-link-border-subtle max-h-72 overflow-y-auto">
               {logs.map((l) => (
                 <div key={l.id} className="py-2.5 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-[#1E241E]">{l.integration_name}</span>
-                    <span className="text-[#6B726B]">{formatDateTime(l.created_at)}</span>
+                    <span className="font-semibold text-link-text-strong">{l.integration_name}</span>
+                    <span className="text-link-text-muted">{formatDateTime(l.created_at)}</span>
                   </div>
-                  <p className="text-[#424242] mt-0.5">{l.event_type}: {l.message}</p>
+                  <p className="text-link-text mt-0.5">{l.event_type}: {l.message}</p>
                 </div>
               ))}
             </div>
@@ -1130,7 +1130,7 @@ export function IntegrationSettingsPage() {
         </Panel>
 
         <Panel title="SQL Server (T-SQL) Migration Schema Reference" subtitle="Deployment parity DDL for institutional SQL Server environments">
-          <pre className="p-3 rounded bg-[#F5F5F5] border border-[#DCDCDC] text-[11px] font-mono text-[#1E241E] overflow-auto max-h-72">
+          <pre className="p-3 rounded bg-link-canvas border border-link-border-strong text-[11px] font-mono text-link-text-strong overflow-auto max-h-72">
             {ddl}
           </pre>
         </Panel>
@@ -1147,7 +1147,7 @@ export function IntegrationSettingsPage() {
               className={inputClass}
               placeholder="https://bridge.qpstempc.org/api"
             />
-            <p className="text-[11px] text-[#6B726B] mt-1">
+            <p className="text-[11px] text-link-text-muted mt-1">
               Secrets and credentials must be supplied via server environment variables—never stored in browser state. Loopback and private network URLs are blocked.
             </p>
           </div>
@@ -1365,7 +1365,7 @@ export function SystemHealthPage() {
 
       {error && <ErrorBanner message={error} onRetry={load} />}
       {notice && (
-        <div className="px-4 py-2.5 rounded-md bg-[#EEF7EA] border border-[#C5E1B8] text-sm text-[#2E7D32] flex items-center gap-2">
+        <div className="px-4 py-2.5 rounded-md bg-link-tint border border-link-tint-border text-sm text-link-deep flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{notice}</span>
         </div>
@@ -1376,29 +1376,29 @@ export function SystemHealthPage() {
       ) : (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="bg-white border border-[#E2E5E2] rounded-lg p-4">
-              <p className="text-xs text-[#6B726B]">System Status</p>
+            <div className="bg-link-surface border border-link-border rounded-lg p-4">
+              <p className="text-xs text-link-text-muted">System Status</p>
               <div className="mt-2"><StatusIndicator status={health.status} /></div>
-              <p className="text-xs text-[#6B726B] mt-2 font-mono">Node {health.nodeVersion}</p>
+              <p className="text-xs text-link-text-muted mt-2 font-mono">Node {health.nodeVersion}</p>
             </div>
-            <div className="bg-white border border-[#E2E5E2] rounded-lg p-4">
-              <p className="text-xs text-[#6B726B]">SQLite Integrity Check</p>
-              <p className="text-lg font-semibold text-[#2E7D32] mt-1 font-mono uppercase">{health.database.integrityCheck}</p>
-              <p className="text-xs text-[#6B726B] mt-1">FK violations: {health.database.foreignKeyViolations}</p>
+            <div className="bg-link-surface border border-link-border rounded-lg p-4">
+              <p className="text-xs text-link-text-muted">SQLite Integrity Check</p>
+              <p className="text-lg font-semibold text-link-deep mt-1 font-mono uppercase">{health.database.integrityCheck}</p>
+              <p className="text-xs text-link-text-muted mt-1">FK violations: {health.database.foreignKeyViolations}</p>
             </div>
-            <div className="bg-white border border-[#E2E5E2] rounded-lg p-4">
-              <p className="text-xs text-[#6B726B]">Database Size</p>
-              <p className="text-lg font-semibold text-[#1E241E] mt-1 font-mono tabular-nums">
+            <div className="bg-link-surface border border-link-border rounded-lg p-4">
+              <p className="text-xs text-link-text-muted">Database Size</p>
+              <p className="text-lg font-semibold text-link-text-strong mt-1 font-mono tabular-nums">
                 {(health.database.sizeBytes / 1024).toFixed(1)} KB
               </p>
-              <p className="text-xs text-[#6B726B] mt-1">{health.database.engine}</p>
+              <p className="text-xs text-link-text-muted mt-1">{health.database.engine}</p>
             </div>
-            <div className="bg-white border border-[#E2E5E2] rounded-lg p-4">
-              <p className="text-xs text-[#6B726B]">Process Uptime</p>
-              <p className="text-lg font-semibold text-[#1E241E] mt-1 font-mono tabular-nums">
+            <div className="bg-link-surface border border-link-border rounded-lg p-4">
+              <p className="text-xs text-link-text-muted">Process Uptime</p>
+              <p className="text-lg font-semibold text-link-text-strong mt-1 font-mono tabular-nums">
                 {health.uptimeSeconds}s
               </p>
-              <p className="text-xs text-[#6B726B] mt-1">
+              <p className="text-xs text-link-text-muted mt-1">
                 Verified backups: {health.counts.backupsVerified}
               </p>
             </div>
@@ -1407,9 +1407,9 @@ export function SystemHealthPage() {
           <Panel title="Relational Table Counts">
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
               {Object.entries(health.counts).map(([key, val]) => (
-                <div key={key} className="p-3 rounded bg-[#FAFAFA] border border-[#ECEEEC]">
-                  <p className="text-[11px] text-[#6B726B] capitalize">{key.replace(/([A-Z])/g, ' $1')}</p>
-                  <p className="text-lg font-semibold text-[#1E241E] font-mono tabular-nums mt-0.5">{val}</p>
+                <div key={key} className="p-3 rounded bg-link-surface-alt border border-link-border-subtle">
+                  <p className="text-[11px] text-link-text-muted capitalize">{key.replace(/([A-Z])/g, ' $1')}</p>
+                  <p className="text-lg font-semibold text-link-text-strong font-mono tabular-nums mt-0.5">{val}</p>
                 </div>
               ))}
             </div>
@@ -1432,70 +1432,70 @@ export function SystemHealthPage() {
             >
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-                  <div className="p-3 rounded bg-[#FAFAFA] border border-[#ECEEEC]">
-                    <p className="text-[11px] text-[#6B726B]">Scheduler Worker</p>
+                  <div className="p-3 rounded bg-link-surface-alt border border-link-border-subtle">
+                    <p className="text-[11px] text-link-text-muted">Scheduler Worker</p>
                     <div className="mt-1">
                       <StatusIndicator status={health.automation.running ? 'active' : 'inactive'} />
                     </div>
                   </div>
-                  <div className="p-3 rounded bg-[#FAFAFA] border border-[#ECEEEC]">
-                    <p className="text-[11px] text-[#6B726B]">Polling Cadence</p>
-                    <p className="text-sm font-semibold text-[#1E241E] font-mono tabular-nums mt-1">
+                  <div className="p-3 rounded bg-link-surface-alt border border-link-border-subtle">
+                    <p className="text-[11px] text-link-text-muted">Polling Cadence</p>
+                    <p className="text-sm font-semibold text-link-text-strong font-mono tabular-nums mt-1">
                       Every {Math.round(health.automation.intervalMs / 1000)}s
                     </p>
                   </div>
-                  <div className="p-3 rounded bg-[#FAFAFA] border border-[#ECEEEC]">
-                    <p className="text-[11px] text-[#6B726B]">Total Sweeps</p>
-                    <p className="text-sm font-semibold text-[#1E241E] font-mono tabular-nums mt-1">
+                  <div className="p-3 rounded bg-link-surface-alt border border-link-border-subtle">
+                    <p className="text-[11px] text-link-text-muted">Total Sweeps</p>
+                    <p className="text-sm font-semibold text-link-text-strong font-mono tabular-nums mt-1">
                       {health.automation.totalRuns}
                     </p>
                   </div>
-                  <div className="p-3 rounded bg-[#FAFAFA] border border-[#ECEEEC]">
-                    <p className="text-[11px] text-[#6B726B]">Last Completed Sweep</p>
-                    <p className="text-xs font-medium text-[#1E241E] font-mono mt-1">
+                  <div className="p-3 rounded bg-link-surface-alt border border-link-border-subtle">
+                    <p className="text-[11px] text-link-text-muted">Last Completed Sweep</p>
+                    <p className="text-xs font-medium text-link-text-strong font-mono mt-1">
                       {health.automation.lastRunAt ? formatDateTime(health.automation.lastRunAt) : 'Pending first cycle'}
                     </p>
                   </div>
                 </div>
 
                 {health.automation.lastError && (
-                  <div className="px-3 py-2 rounded bg-[#FFF3F3] border border-[#F5C6CB] text-xs text-[#C62828]">
+                  <div className="px-3 py-2 rounded bg-[#FFF3F3] border border-[#F5C6CB] text-xs text-link-danger">
                     Last sweep error: {health.automation.lastError}
                   </div>
                 )}
 
                 {health.automation.lastSummary && (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                    <div className="p-2.5 rounded border border-[#ECEEEC]">
-                      <p className="text-[11px] text-[#6B726B]">Broadcasts Dispatched</p>
-                      <p className="text-base font-semibold font-mono tabular-nums text-[#1E241E]">
+                    <div className="p-2.5 rounded border border-link-border-subtle">
+                      <p className="text-[11px] text-link-text-muted">Broadcasts Dispatched</p>
+                      <p className="text-base font-semibold font-mono tabular-nums text-link-text-strong">
                         {health.automation.lastSummary.scheduledBroadcastsDispatched}
                       </p>
                     </div>
-                    <div className="p-2.5 rounded border border-[#ECEEEC]">
-                      <p className="text-[11px] text-[#6B726B]">Recurring Tasks Spawned</p>
-                      <p className="text-base font-semibold font-mono tabular-nums text-[#1E241E]">
+                    <div className="p-2.5 rounded border border-link-border-subtle">
+                      <p className="text-[11px] text-link-text-muted">Recurring Tasks Spawned</p>
+                      <p className="text-base font-semibold font-mono tabular-nums text-link-text-strong">
                         {health.automation.lastSummary.recurringTasksSpawned}
                       </p>
                     </div>
-                    <div className="p-2.5 rounded border border-[#ECEEEC]">
-                      <p className="text-[11px] text-[#6B726B]">SLA & Expiry Alerts</p>
-                      <p className="text-base font-semibold font-mono tabular-nums text-[#1E241E]">
+                    <div className="p-2.5 rounded border border-link-border-subtle">
+                      <p className="text-[11px] text-link-text-muted">SLA & Expiry Alerts</p>
+                      <p className="text-base font-semibold font-mono tabular-nums text-link-text-strong">
                         {health.automation.lastSummary.taskDeadlineAlertsSent +
                           health.automation.lastSummary.requestDeadlineAlertsSent +
                           health.automation.lastSummary.documentExpiryAlertsSent}
                       </p>
                     </div>
-                    <div className="p-2.5 rounded border border-[#ECEEEC]">
-                      <p className="text-[11px] text-[#6B726B]">Docs Auto-Expired / Auto-Backup</p>
-                      <p className="text-base font-semibold font-mono tabular-nums text-[#1E241E]">
+                    <div className="p-2.5 rounded border border-link-border-subtle">
+                      <p className="text-[11px] text-link-text-muted">Docs Auto-Expired / Auto-Backup</p>
+                      <p className="text-base font-semibold font-mono tabular-nums text-link-text-strong">
                         {health.automation.lastSummary.documentsAutoExpired} /{' '}
                         {health.automation.lastSummary.automatedBackupCreated ? 'Created' : 'Up-to-date'}
                       </p>
                     </div>
                   </div>
                 )}
-                <p className="text-[11px] text-[#6B726B]">
+                <p className="text-[11px] text-link-text-muted">
                   Automated workers process due scheduled broadcasts, recurring task generation, daily-deduplicated task/request SLA alerts, 14-day controlled document expiry reminders, and scheduled SQLite backup retention.
                 </p>
               </div>
@@ -1512,7 +1512,7 @@ export function SystemHealthPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
                   <thead>
-                    <tr className="border-b border-[#ECEEEC] text-[#6B726B]">
+                    <tr className="border-b border-link-border-subtle text-link-text-muted">
                       <th className="py-2 pr-3 font-medium">Backup File</th>
                       <th className="py-2 pr-3 font-medium">Size</th>
                       <th className="py-2 pr-3 font-medium">SHA-256 Digest</th>
@@ -1521,23 +1521,23 @@ export function SystemHealthPage() {
                       <th className="py-2 font-medium text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECEEEC]">
+                  <tbody className="divide-y divide-link-border-subtle">
                     {backups.map((b) => (
-                      <tr key={b.id} className="hover:bg-[#FAFAFA]">
-                        <td className="py-2.5 pr-3 font-mono text-[#1E241E]">
+                      <tr key={b.id} className="hover:bg-link-surface-hover">
+                        <td className="py-2.5 pr-3 font-mono text-link-text-strong">
                           <div>{b.backup_filename}</div>
-                          <div className="text-[11px] text-[#6B726B]">{formatDateTime(b.created_at)}</div>
+                          <div className="text-[11px] text-link-text-muted">{formatDateTime(b.created_at)}</div>
                         </td>
                         <td className="py-2.5 pr-3 font-mono tabular-nums">
                           {(b.file_size / 1024).toFixed(1)} KB
                         </td>
-                        <td className="py-2.5 pr-3 font-mono text-[11px] text-[#6B726B] max-w-[160px] truncate">
+                        <td className="py-2.5 pr-3 font-mono text-[11px] text-link-text-muted max-w-[160px] truncate">
                           {b.sha256_hash}
                         </td>
                         <td className="py-2.5 pr-3">
                           <StatusIndicator status={b.status} />
                         </td>
-                        <td className="py-2.5 pr-3 text-[#424242]">
+                        <td className="py-2.5 pr-3 text-link-text">
                           {b.verification_notes || 'Not yet restore-tested'}
                         </td>
                         <td className="py-2.5 text-right whitespace-nowrap">
@@ -1546,7 +1546,7 @@ export function SystemHealthPage() {
                               type="button"
                               disabled={busy}
                               onClick={() => handleVerifyRestore(b.id)}
-                              className="inline-flex items-center gap-1 font-medium text-[#2E7D32] hover:underline"
+                              className="inline-flex items-center gap-1 font-medium text-link-deep hover:underline"
                             >
                               <Activity className="w-3.5 h-3.5" />
                               <span>Verify Restore</span>
@@ -1555,7 +1555,7 @@ export function SystemHealthPage() {
                               type="button"
                               disabled={busy}
                               onClick={() => handleDownloadBackup(b.id, b.backup_filename)}
-                              className="inline-flex items-center gap-1 font-medium text-[#1E241E] hover:underline"
+                              className="inline-flex items-center gap-1 font-medium text-link-text-strong hover:underline"
                             >
                               <Download className="w-3.5 h-3.5" />
                               <span>Download</span>

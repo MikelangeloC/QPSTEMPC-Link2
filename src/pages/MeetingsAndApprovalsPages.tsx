@@ -155,7 +155,7 @@ export function MeetingsManagementPage() {
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <h1 className="link-page-title">Meetings &amp; Resolutions</h1>
           <p className="link-meta mt-0.5">
@@ -187,14 +187,14 @@ export function MeetingsManagementPage() {
           }
         />
       ) : (
-        <div className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-[minmax(280px,33%)_1fr] divide-y lg:divide-y-0 lg:divide-x divide-[#E2E5E2]">
+        <div className="bg-link-surface border border-link-border rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-[minmax(280px,33%)_1fr] divide-y lg:divide-y-0 lg:divide-x divide-link-border">
           {/* Left Schedule Rail */}
-          <aside className="bg-[#FAFAFA] flex flex-col min-w-0">
-            <div className="px-4 py-3 border-b border-[#E2E5E2] bg-white flex items-center justify-between gap-2">
+          <aside className="bg-link-surface-alt flex flex-col min-w-0">
+            <div className="px-4 py-3 border-b border-link-border bg-link-surface flex items-center justify-between gap-2">
               <h2 className="link-section-title">Meeting Schedule</h2>
-              <span className="link-code text-[#5B635B]">{meetings.length}</span>
+              <span className="link-code text-link-text-muted">{meetings.length}</span>
             </div>
-            <div className="divide-y divide-[#ECEEEC] max-h-[680px] overflow-y-auto">
+            <div className="divide-y divide-link-border-subtle max-h-[680px] overflow-y-auto">
               {meetings.map((m) => {
                 const active = selectedId === m.id;
                 return (
@@ -204,16 +204,16 @@ export function MeetingsManagementPage() {
                     onClick={() => setSelectedId(m.id)}
                     className={`relative w-full text-left px-4 py-3 transition-colors ${
                       active
-                        ? 'bg-[#F1F7EE] before:content-[""] before:absolute before:inset-y-0 before:left-0 before:w-[2.5px] before:bg-[#2E7D32]'
-                        : 'bg-[#FAFAFA] hover:bg-white'
+                        ? 'bg-link-tint before:content-[""] before:absolute before:inset-y-0 before:left-0 before:w-[2.5px] before:bg-link-accent-bg'
+                        : 'bg-link-surface-alt hover:bg-link-surface'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="link-code text-[#2E7D32] font-semibold">{m.meeting_code}</span>
+                      <span className="link-code text-link-deep font-semibold">{m.meeting_code}</span>
                       <StatusDot status={m.status} />
                     </div>
-                    <p className="text-[13px] font-semibold text-[#1E241E] truncate mt-1">{m.title}</p>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12px] text-[#5B635B]">
+                    <p className="text-[13px] font-semibold text-link-text-strong truncate mt-1">{m.title}</p>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12px] text-link-text-muted">
                       <span className="font-mono tabular-nums">{formatDateTime(m.scheduled_start)}</span>
                       {m.action_items_count > 0 && (
                         <span>· {m.action_items_count} action{m.action_items_count === 1 ? '' : 's'}</span>
@@ -226,21 +226,21 @@ export function MeetingsManagementPage() {
           </aside>
 
           {/* Right Meeting Desk */}
-          <div className="min-w-0 bg-white flex flex-col">
+          <div className="min-w-0 bg-link-surface flex flex-col">
             {detail ? (
               <>
-                <div className="px-5 py-4 border-b border-[#E2E5E2] flex flex-wrap items-start justify-between gap-3">
+                <div className="px-5 py-4 border-b border-link-border flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="link-code text-[#2E7D32] font-semibold">
+                      <span className="link-code text-link-deep font-semibold">
                         {detail.meeting.meeting_code}
                       </span>
                       <StatusDot status={detail.meeting.status} />
                     </div>
-                    <h2 className="text-[16px] font-semibold text-[#1E241E] tracking-tight leading-snug">
+                    <h2 className="text-[16px] font-semibold text-link-text-strong tracking-tight leading-snug">
                       {detail.meeting.title}
                     </h2>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[#5B635B]">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-link-text-muted">
                       <span className="inline-flex items-center gap-1.5 font-mono tabular-nums">
                         <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         {formatDateTime(detail.meeting.scheduled_start)}
@@ -257,7 +257,7 @@ export function MeetingsManagementPage() {
                       onClick={() => handleRsvp('accepted')}
                       className={secondaryBtnClass}
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#2E7D32]" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-link-deep" />
                       <span>Accept RSVP</span>
                     </button>
                     <button
@@ -285,9 +285,9 @@ export function MeetingsManagementPage() {
 
                 {activeTab === 'minutes' && (
                   <div className="p-5 space-y-4">
-                    <div className="p-3.5 rounded-md bg-[#FAFAFA] border border-[#E2E5E2]">
-                      <p className="text-[12px] font-semibold text-[#1E241E] mb-1">Published Agenda</p>
-                      <p className="text-[13px] text-[#424242] whitespace-pre-line leading-relaxed">
+                    <div className="p-3.5 rounded-md bg-link-surface-alt border border-link-border">
+                      <p className="text-[12px] font-semibold text-link-text-strong mb-1">Published Agenda</p>
+                      <p className="text-[13px] text-link-text whitespace-pre-line leading-relaxed">
                         {detail.meeting.agenda || 'No formal agenda recorded.'}
                       </p>
                     </div>
@@ -328,7 +328,7 @@ export function MeetingsManagementPage() {
                     </div>
 
                     {canWriteMeetings && (
-                      <div className="pt-2 border-t border-[#ECEEEC] flex justify-end">
+                      <div className="pt-2 border-t border-link-border-subtle flex justify-end">
                         <button type="button" onClick={handleSaveMinutes} className={primaryBtnClass}>
                           Save Minutes &amp; Mark Completed
                         </button>
@@ -339,21 +339,21 @@ export function MeetingsManagementPage() {
 
                 {activeTab === 'actions' && (
                   <div className="p-5 space-y-4">
-                    <p className="text-[12px] text-[#5B635B]">
+                    <p className="text-[12px] text-link-text-muted">
                       Action items added here automatically spawn accountable tasks linked to the assigned staff member.
                     </p>
-                    <div className="divide-y divide-[#ECEEEC] border border-[#E2E5E2] rounded-md">
+                    <div className="divide-y divide-link-border-subtle border border-link-border rounded-md">
                       {detail.actionItems.length === 0 ? (
-                        <p className="p-4 text-[12px] text-[#5B635B]">No action items assigned yet.</p>
+                        <p className="p-4 text-[12px] text-link-text-muted">No action items assigned yet.</p>
                       ) : (
                         detail.actionItems.map((ai) => (
                           <div key={ai.id} className="px-4 py-3 flex items-center justify-between gap-3 text-[13px]">
                             <div className="min-w-0">
-                              <p className="font-medium text-[#1E241E]">{ai.description}</p>
-                              <p className="text-[12px] text-[#5B635B] mt-0.5">
+                              <p className="font-medium text-link-text-strong">{ai.description}</p>
+                              <p className="text-[12px] text-link-text-muted mt-0.5">
                                 {ai.assignee_name || 'Unassigned'}
                                 {ai.task_code && (
-                                  <span className="ml-2 link-code text-[#2E7D32]">{ai.task_code}</span>
+                                  <span className="ml-2 link-code text-link-deep">{ai.task_code}</span>
                                 )}
                               </p>
                             </div>
@@ -366,7 +366,7 @@ export function MeetingsManagementPage() {
                     {canWriteMeetings && (
                       <form
                         onSubmit={handleAddActionItem}
-                        className="p-3.5 rounded-md bg-[#FAFAFA] border border-[#E2E5E2] flex flex-wrap gap-2 items-center"
+                        className="p-3.5 rounded-md bg-link-surface-alt border border-link-border flex flex-wrap gap-2 items-center"
                       >
                         <div className="flex-1 min-w-[200px]">
                           <input
@@ -396,22 +396,22 @@ export function MeetingsManagementPage() {
                 {activeTab === 'participants' && (
                   <div className="p-5">
                     {detail.participants.length === 0 ? (
-                      <p className="text-[12px] text-[#5B635B]">No participants recorded yet.</p>
+                      <p className="text-[12px] text-link-text-muted">No participants recorded yet.</p>
                     ) : (
-                      <div className="divide-y divide-[#ECEEEC] border border-[#E2E5E2] rounded-md">
+                      <div className="divide-y divide-link-border-subtle border border-link-border rounded-md">
                         {detail.participants.map((p) => (
                           <div
                             key={p.user_id}
                             className="px-4 py-2.5 flex items-center justify-between gap-3 text-[13px]"
                           >
-                            <span className="inline-flex items-center gap-2 font-medium text-[#1E241E]">
-                              <Users className="w-3.5 h-3.5 text-[#5B635B]" aria-hidden="true" />
+                            <span className="inline-flex items-center gap-2 font-medium text-link-text-strong">
+                              <Users className="w-3.5 h-3.5 text-link-text-muted" aria-hidden="true" />
                               {p.full_name}
                             </span>
                             <div className="flex items-center gap-3 text-[12px]">
                               <StatusDot status={p.rsvp_status} />
                               {p.attended ? (
-                                <span className="text-[#2E7D32] font-medium">Attended</span>
+                                <span className="text-link-deep font-medium">Attended</span>
                               ) : null}
                             </div>
                           </div>
@@ -629,7 +629,7 @@ export function ApprovalCenterPage() {
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <h1 className="link-page-title">Approval &amp; Decision Center</h1>
           <p className="link-meta mt-0.5">
@@ -683,7 +683,7 @@ export function ApprovalCenterPage() {
         ]}
       />
 
-      <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
+      <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
         <div className="px-4 pt-1">
           <UnderlineTabs
             ariaLabel="Approval views"
@@ -715,29 +715,29 @@ export function ApprovalCenterPage() {
             ) : (
               <table className="w-full text-left text-[13px] border-collapse">
                 <thead>
-                  <tr className="border-b border-[#E2E5E2] bg-[#FAFAFA] text-[12px] text-[#5B635B]">
+                  <tr className="border-b border-link-border bg-link-surface-alt text-[12px] text-link-text-muted">
                     <th className="py-2.5 pl-5 pr-3 font-medium">Route Name</th>
                     <th className="py-2.5 px-3 font-medium">Category</th>
                     <th className="py-2.5 px-3 font-medium">Sign-Off Sequence</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEEEC]">
+                <tbody className="divide-y divide-link-border-subtle">
                   {routes.map((r) => (
-                    <tr key={r.id} className="hover:bg-[#F7F9F7]">
-                      <td className="py-3 pl-5 pr-3 font-semibold text-[#1E241E] whitespace-nowrap">
+                    <tr key={r.id} className="hover:bg-link-surface-hover">
+                      <td className="py-3 pl-5 pr-3 font-semibold text-link-text-strong whitespace-nowrap">
                         {r.name}
                       </td>
-                      <td className="py-3 px-3 text-[12px] text-[#5B635B] capitalize whitespace-nowrap">
+                      <td className="py-3 px-3 text-[12px] text-link-text-muted capitalize whitespace-nowrap">
                         {r.entity_type}
                       </td>
-                      <td className="py-3 px-3 text-[12px] text-[#424242]">
+                      <td className="py-3 px-3 text-[12px] text-link-text">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                           {r.steps.map((s, idx) => (
                             <span key={s.step_order} className="inline-flex items-center gap-1.5">
                               {idx > 0 && <span className="text-[#CBD2CB]">→</span>}
-                              <span className="link-code text-[#2E7D32] font-semibold">{s.step_order}.</span>
-                              <span className="font-medium text-[#1E241E]">{s.step_name}</span>
-                              <span className="text-[#5B635B]">({s.role_name || 'Assigned'})</span>
+                              <span className="link-code text-link-deep font-semibold">{s.step_order}.</span>
+                              <span className="font-medium text-link-text-strong">{s.step_name}</span>
+                              <span className="text-link-text-muted">({s.role_name || 'Assigned'})</span>
                             </span>
                           ))}
                         </div>
@@ -768,9 +768,9 @@ export function ApprovalCenterPage() {
           </div>
         ) : (
           /* Master-Detail Decision Desk */
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(300px,36%)_1fr] divide-y lg:divide-y-0 lg:divide-x divide-[#E2E5E2]">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(300px,36%)_1fr] divide-y lg:divide-y-0 lg:divide-x divide-link-border">
             {/* Left Decision Queue */}
-            <div className="bg-[#FAFAFA] divide-y divide-[#ECEEEC] max-h-[700px] overflow-y-auto">
+            <div className="bg-link-surface-alt divide-y divide-link-border-subtle max-h-[700px] overflow-y-auto">
               {approvals.map((a) => {
                 const isSelected = selectedApproval?.id === a.id;
                 return (
@@ -780,23 +780,23 @@ export function ApprovalCenterPage() {
                     onClick={() => setSelectedId(a.id)}
                     className={`relative w-full text-left px-4 py-3 transition-colors ${
                       isSelected
-                        ? 'bg-[#F1F7EE] before:content-[""] before:absolute before:inset-y-0 before:left-0 before:w-[2.5px] before:bg-[#2E7D32]'
-                        : 'bg-[#FAFAFA] hover:bg-white'
+                        ? 'bg-link-tint before:content-[""] before:absolute before:inset-y-0 before:left-0 before:w-[2.5px] before:bg-link-accent-bg'
+                        : 'bg-link-surface-alt hover:bg-link-surface'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="link-code text-[#2E7D32] font-semibold">{a.approval_code}</span>
+                      <span className="link-code text-link-deep font-semibold">{a.approval_code}</span>
                       <StatusDot status={a.status} />
                     </div>
-                    <p className="text-[13px] font-semibold text-[#1E241E] truncate mt-1">{a.title}</p>
-                    <div className="mt-1 flex items-center justify-between gap-2 text-[12px] text-[#5B635B]">
+                    <p className="text-[13px] font-semibold text-link-text-strong truncate mt-1">{a.title}</p>
+                    <div className="mt-1 flex items-center justify-between gap-2 text-[12px] text-link-text-muted">
                       <span className="truncate">{a.requester_name}</span>
                       <span className="link-code shrink-0">
                         Step {a.current_step_order}/{a.total_steps}
                       </span>
                     </div>
                     {a.canAct && (
-                      <p className="mt-1.5 text-[11px] font-semibold text-[#2E7D32]">
+                      <p className="mt-1.5 text-[11px] font-semibold text-link-deep">
                         ● Your sign-off required
                       </p>
                     )}
@@ -807,23 +807,23 @@ export function ApprovalCenterPage() {
 
             {/* Right Active Decision & Audit Desk */}
             {selectedApproval && (
-              <div className="bg-white min-w-0 divide-y divide-[#E2E5E2]">
+              <div className="bg-link-surface min-w-0 divide-y divide-link-border">
                 {/* Header */}
                 <div className="p-5 space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <span className="link-code text-[#2E7D32] font-semibold">
+                      <span className="link-code text-link-deep font-semibold">
                         {selectedApproval.approval_code}
                       </span>
-                      <span className="text-[12px] text-[#5B635B]">· {selectedApproval.route_name}</span>
+                      <span className="text-[12px] text-link-text-muted">· {selectedApproval.route_name}</span>
                     </div>
                     <StatusDot status={selectedApproval.status} />
                   </div>
-                  <h2 className="text-[16px] font-semibold text-[#1E241E] leading-snug">
+                  <h2 className="text-[16px] font-semibold text-link-text-strong leading-snug">
                     {selectedApproval.title}
                   </h2>
-                  <p className="text-[12px] text-[#5B635B]">
-                    Submitted by <span className="font-medium text-[#1E241E]">{selectedApproval.requester_name}</span> · Step{' '}
+                  <p className="text-[12px] text-link-text-muted">
+                    Submitted by <span className="font-medium text-link-text-strong">{selectedApproval.requester_name}</span> · Step{' '}
                     <span className="font-mono tabular-nums">{selectedApproval.current_step_order}</span> of{' '}
                     <span className="font-mono tabular-nums">{selectedApproval.total_steps}</span> (
                     {selectedApproval.current_step_name || 'Completed'})
@@ -831,7 +831,7 @@ export function ApprovalCenterPage() {
                 </div>
 
                 {/* Route Stepper */}
-                <div className="px-5 py-3.5 bg-[#FAFAFA]">
+                <div className="px-5 py-3.5 bg-link-surface-alt">
                   <WorkflowStepper
                     steps={selectedSteps}
                     currentIndex={selectedStepIdx}
@@ -842,16 +842,16 @@ export function ApprovalCenterPage() {
                 {/* Justification & SoD */}
                 <div className="p-5 space-y-3">
                   <div>
-                    <h3 className="text-[12px] font-semibold text-[#5B635B] mb-1">
+                    <h3 className="text-[12px] font-semibold text-link-text-muted mb-1">
                       Justification &amp; Supporting Context
                     </h3>
-                    <p className="text-[13px] text-[#424242] whitespace-pre-line leading-relaxed">
+                    <p className="text-[13px] text-link-text whitespace-pre-line leading-relaxed">
                       {selectedApproval.summary || 'No justification details provided.'}
                     </p>
                   </div>
 
                   {selectedApproval.sodBlocked && (
-                    <div className="px-3.5 py-2.5 rounded-md bg-[#FFFBEB] border border-[#FDE68A] text-[12px] text-[#A16207]">
+                    <div className="px-3.5 py-2.5 rounded-md bg-link-warning-bg border border-link-warning-border text-[12px] text-link-warning">
                       Separation of duties enforced: You submitted this approval item and cannot act as its approver.
                     </div>
                   )}
@@ -859,14 +859,14 @@ export function ApprovalCenterPage() {
 
                 {/* Inline Decision Workbench when actionable */}
                 {selectedApproval.canAct && (
-                  <form onSubmit={handleInlineDecision} className="p-5 bg-[#FAFAFA] space-y-3.5">
+                  <form onSubmit={handleInlineDecision} className="p-5 bg-link-surface-alt space-y-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="link-section-title inline-flex items-center gap-1.5">
-                        <ShieldCheck className="w-4 h-4 text-[#2E7D32]" aria-hidden="true" />
+                        <ShieldCheck className="w-4 h-4 text-link-deep" aria-hidden="true" />
                         <span>Record Governance Decision</span>
                       </h3>
-                      <span className="text-[12px] text-[#5B635B]">
-                        Current Step: <strong className="text-[#1E241E]">{selectedApproval.current_step_name}</strong>
+                      <span className="text-[12px] text-link-text-muted">
+                        Current Step: <strong className="text-link-text-strong">{selectedApproval.current_step_name}</strong>
                       </span>
                     </div>
 
@@ -888,7 +888,7 @@ export function ApprovalCenterPage() {
                       <div className="sm:col-span-2">
                         <label className={labelClass}>
                           Decision Remarks{' '}
-                          <span className="text-[#5B635B] font-normal">
+                          <span className="text-link-text-muted font-normal">
                             (required when returning or rejecting)
                           </span>
                         </label>

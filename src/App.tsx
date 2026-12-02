@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from './context/AuthContext.tsx';
 import { FeedbackProvider } from './context/FeedbackContext.tsx';
 import { MemberAuthProvider, useMemberAuth } from './context/MemberAuthContext.tsx';
 import { applyRouteSeoMetadata } from './lib/seoManager.ts';
+import { applyStaffThemeToDocument } from './lib/staffThemes.ts';
 
 const AdministrationHubPage = lazy(() =>
   import('./pages/AdminPages.tsx').then((m) => ({ default: m.AdministrationHubPage }))
@@ -181,7 +182,7 @@ const TasksManagementPage = lazy(() =>
 function RouteLoadingFallback() {
   return (
     <div className="min-h-[40vh] flex items-center justify-center p-6">
-      <div className="w-full max-w-md bg-white border border-[#E2E5E2] rounded-lg p-6">
+      <div className="w-full max-w-md bg-link-surface border border-link-border rounded-lg p-6">
         <LoadingRows rows={4} />
       </div>
     </div>
@@ -532,7 +533,7 @@ function parsePathAndLabel(fullPath: string): {
 }
 
 function UnifiedRouterWorkspace() {
-  const { user, loading, hasPermission, recordRecentPage } = useAuth();
+  const { user, staffTheme, loading, hasPermission, recordRecentPage } = useAuth();
   const { member, loading: memberLoading } = useMemberAuth();
   const [route, setRoute] = useState<string>(() => {
     const p = window.location.pathname + window.location.search;
@@ -580,6 +581,12 @@ function UnifiedRouterWorkspace() {
     });
   }, [pathname, isPublicPortalView, meta.label]);
 
+  // Apply chosen staff theme exclusively inside authenticated internal LINK screens
+  useEffect(() => {
+    const isStaffWorkspaceRoute = Boolean(user) && !isPortalRoute && !isDefaultPublicEntry;
+    applyStaffThemeToDocument(isStaffWorkspaceRoute ? staffTheme : null);
+  }, [user, staffTheme, isPortalRoute, isDefaultPublicEntry]);
+
   useEffect(() => {
     if (user && !isPortalRoute && meta.label !== 'Page Not Found') {
       recordRecentPage(meta.pathname, meta.label);
@@ -588,8 +595,8 @@ function UnifiedRouterWorkspace() {
 
   if ((loading && !isPortalRoute) || (pathname === '/' && memberLoading)) {
     return (
-      <div className="min-h-screen bg-[#F5F5F5] flex items-center justify-center p-6">
-        <div className="w-full max-w-md bg-white border border-[#E2E5E2] rounded-lg p-6">
+      <div className="min-h-screen bg-link-canvas flex items-center justify-center p-6">
+        <div className="w-full max-w-md bg-link-surface border border-link-border rounded-lg p-6">
           <LoadingRows rows={4} />
         </div>
       </div>

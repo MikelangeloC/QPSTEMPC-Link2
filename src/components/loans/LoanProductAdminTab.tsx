@@ -473,27 +473,27 @@ export function LoanProductAdminTab({
       {error && <ErrorBanner message={error} />}
 
       {/* DepEd Regulatory Guardrails Banner */}
-      <div className="bg-[#EEF7EA] border border-[#C5E1B8] rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#1E241E]">
+      <div className="bg-link-tint border border-link-tint-border rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-link-text-strong">
         <div className="flex items-start gap-2.5">
-          <ShieldCheck className="w-4 h-4 text-[#2E7D32] shrink-0 mt-0.5" />
+          <ShieldCheck className="w-4 h-4 text-link-deep shrink-0 mt-0.5" />
           <div>
             <p className="font-semibold">
               DepEd APDS Guardrails Active ({DEPED_APDS_CEILINGS.orderReference}) · Config Version{' '}
               <span className="font-mono">v{config.version}</span>
             </p>
-            <p className="text-[#375A39] mt-0.5">
+            <p className="text-link-deep mt-0.5">
               APDS products enforce diminishing-balance ceilings (1 yr ≤ 7.500%, 2 yrs ≤ 9.000%, 3–7 yrs ≤ 9.660%),
               upfront charges ≤ 6.00%, max 84-month term, and mandatory ₱5,000.00 GAA Net Take-Home Pay floor.
               Cooperative rates at or below these ceilings remain fully editable.
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-1 p-1 bg-white border border-[#C5E1B8] rounded-md shrink-0">
+        <div className="flex items-center gap-1 p-1 bg-link-surface border border-link-tint-border rounded-md shrink-0">
           <button
             type="button"
             onClick={() => setSubTab('products')}
             className={`px-3 py-1 rounded text-xs font-medium whitespace-nowrap ${
-              subTab === 'products' ? 'bg-[#2E7D32] text-white' : 'text-[#424242] hover:bg-[#F5F5F5]'
+              subTab === 'products' ? 'bg-link-accent-bg text-white' : 'text-link-text hover:bg-link-surface-hover'
             }`}
           >
             Loan Products ({config.products.length})
@@ -505,7 +505,7 @@ export function LoanProductAdminTab({
               setSubTab('general');
             }}
             className={`px-3 py-1 rounded text-xs font-medium whitespace-nowrap inline-flex items-center gap-1 ${
-              subTab === 'general' ? 'bg-[#2E7D32] text-white' : 'text-[#424242] hover:bg-[#F5F5F5]'
+              subTab === 'general' ? 'bg-link-accent-bg text-white' : 'text-link-text hover:bg-link-surface-hover'
             }`}
           >
             <Sliders className="w-3.5 h-3.5" />
@@ -524,7 +524,7 @@ export function LoanProductAdminTab({
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as 'all' | ProductStatus)}
                 aria-label="Filter products by status"
-                className="px-2.5 py-1.5 text-xs bg-white border border-[#BDBDBD] rounded-md text-[#1E241E]"
+                className="px-2.5 py-1.5 text-xs bg-link-surface border border-link-border-strong rounded-md text-link-text-strong"
               >
                 <option value="all">All Statuses</option>
                 <option value="active">Active</option>
@@ -551,7 +551,7 @@ export function LoanProductAdminTab({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#ECEEEC] text-[#6B726B]">
+                <tr className="border-b border-link-border-subtle text-link-text-muted">
                   <th className="py-2 pr-3 font-medium">Product</th>
                   <th className="py-2 px-2 font-medium">Method / Rule</th>
                   <th className="py-2 px-2 font-medium text-right">Max Limit</th>
@@ -562,39 +562,39 @@ export function LoanProductAdminTab({
                   <th className="py-2 pl-2 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F0F2F0]">
+              <tbody className="divide-y divide-link-border-subtle">
                 {filteredProducts.map((p) => {
                   const refs = usageCounts[p.productId] ?? 0;
                   return (
-                    <tr key={p.productId} className="hover:bg-[#FAFAFA]">
+                    <tr key={p.productId} className="hover:bg-link-surface-hover">
                       <td className="py-2.5 pr-3">
                         <div className="flex items-center gap-1.5">
-                          <span className="font-semibold text-[#1E241E]">{p.name}</span>
+                          <span className="font-semibold text-link-text-strong">{p.name}</span>
                           {p.isApds && (
-                            <span className="px-1.5 py-0.5 rounded bg-[#EEF7EA] border border-[#C5E1B8] text-[10px] font-semibold text-[#2E7D32]">
+                            <span className="px-1.5 py-0.5 rounded bg-link-tint border border-link-tint-border text-[10px] font-semibold text-link-deep">
                               DepEd APDS
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] font-mono text-[#6B726B] mt-0.5">
+                        <p className="text-[11px] font-mono text-link-text-muted mt-0.5">
                           {p.productId} · {p.category}
                         </p>
                       </td>
-                      <td className="py-2.5 px-2 text-[#424242]">
+                      <td className="py-2.5 px-2 text-link-text">
                         <div>{p.calculationMethod}</div>
-                        <div className="text-[11px] text-[#6B726B]">{p.amountRule}</div>
+                        <div className="text-[11px] text-link-text-muted">{p.amountRule}</div>
                       </td>
-                      <td className="py-2.5 px-2 text-right font-mono tabular-nums text-[#1E241E]">
+                      <td className="py-2.5 px-2 text-right font-mono tabular-nums text-link-text-strong">
                         {p.maxAmount !== null ? formatPhp(p.maxAmount) : 'Advisory (Uncapped)'}
                       </td>
-                      <td className="py-2.5 px-2 text-right font-mono tabular-nums text-[#1E241E]">
+                      <td className="py-2.5 px-2 text-right font-mono tabular-nums text-link-text-strong">
                         <div>{p.defaultAnnualRatePercent.toFixed(2)}% p.a.</div>
-                        <div className="text-[11px] text-[#6B726B]">{p.serviceFeePercent.toFixed(2)}% fee</div>
+                        <div className="text-[11px] text-link-text-muted">{p.serviceFeePercent.toFixed(2)}% fee</div>
                       </td>
-                      <td className="py-2.5 px-2 font-mono text-[11px] text-[#424242]">
+                      <td className="py-2.5 px-2 font-mono text-[11px] text-link-text">
                         {p.allowedTermsMonths.join(', ')}
                       </td>
-                      <td className="py-2.5 px-2 text-right font-mono tabular-nums text-[#424242]">
+                      <td className="py-2.5 px-2 text-right font-mono tabular-nums text-link-text">
                         {refs}
                       </td>
                       <td className="py-2.5 px-2">
@@ -606,7 +606,7 @@ export function LoanProductAdminTab({
                             type="button"
                             onClick={() => openEditModal(p)}
                             title="Edit product"
-                            className="p-1.5 rounded border border-[#DCDCDC] bg-white hover:bg-[#F5F5F5] text-[#424242]"
+                            className="p-1.5 rounded border border-link-border-strong bg-link-surface hover:bg-link-surface-hover text-link-text"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                           </button>
@@ -616,7 +616,7 @@ export function LoanProductAdminTab({
                               disabled={busy}
                               onClick={() => void handleLifecycleChange(p, 'archived')}
                               title="Archive product (preserves history)"
-                              className="p-1.5 rounded border border-[#DCDCDC] bg-white hover:bg-[#FFFBEB] text-[#B45309]"
+                              className="p-1.5 rounded border border-link-border-strong bg-link-surface hover:bg-link-warning-bg text-link-warning"
                             >
                               <Archive className="w-3.5 h-3.5" />
                             </button>
@@ -626,7 +626,7 @@ export function LoanProductAdminTab({
                               disabled={busy}
                               onClick={() => void handleLifecycleChange(p, 'active')}
                               title="Reactivate product"
-                              className="p-1.5 rounded border border-[#C5E1B8] bg-[#EEF7EA] hover:bg-[#DCF0D5] text-[#2E7D32]"
+                              className="p-1.5 rounded border border-link-tint-border bg-link-tint hover:bg-link-tint text-link-deep"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
                             </button>
@@ -640,7 +640,7 @@ export function LoanProductAdminTab({
                                 ? `Protected: ${refs} saved assessments reference this product. Archive instead.`
                                 : 'Delete unreferenced product'
                             }
-                            className="p-1.5 rounded border border-[#DCDCDC] bg-white hover:bg-[#FEF2F2] text-[#B91C1C] disabled:opacity-35 disabled:cursor-not-allowed"
+                            className="p-1.5 rounded border border-link-border-strong bg-link-surface hover:bg-link-danger-bg text-link-danger disabled:opacity-35 disabled:cursor-not-allowed"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -907,7 +907,7 @@ export function LoanProductAdminTab({
               </div>
             </div>
 
-            <div className="flex justify-end pt-2 border-t border-[#ECEEEC]">
+            <div className="flex justify-end pt-2 border-t border-link-border-subtle">
               <button type="submit" disabled={busy} className={primaryBtnClass}>
                 <Save className="w-4 h-4" />
                 <span>{busy ? 'Saving Rules...' : 'Save General Loan Rules'}</span>
@@ -926,7 +926,7 @@ export function LoanProductAdminTab({
       >
         <form onSubmit={handleSaveProduct} className="space-y-4">
           {liveApdsWarnings.length > 0 && (
-            <div className="p-3 rounded-md bg-[#FEF2F2] border border-[#FECACA] text-xs text-[#991B1B] space-y-1">
+            <div className="p-3 rounded-md bg-link-danger-bg border border-link-danger-border text-xs text-link-danger space-y-1">
               <p className="font-semibold">DepEd APDS Statutory Ceiling Guardrail Triggered:</p>
               <ul className="list-disc pl-4 space-y-0.5">
                 {liveApdsWarnings.map((w, i) => (
@@ -1281,87 +1281,87 @@ export function LoanProductAdminTab({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 border-t border-[#ECEEEC] text-xs">
-            <label className="inline-flex items-center gap-2 text-[#1E241E]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-2 border-t border-link-border-subtle text-xs">
+            <label className="inline-flex items-center gap-2 text-link-text-strong">
               <input
                 type="checkbox"
                 checked={form.isApds}
                 onChange={(e) => setForm((f) => ({ ...f, isApds: e.target.checked }))}
-                className="rounded border-[#BDBDBD] text-[#2E7D32]"
+                className="rounded border-link-border-strong text-link-deep"
               />
               <span>DepEd APDS Product</span>
             </label>
-            <label className="inline-flex items-center gap-2 text-[#1E241E]">
+            <label className="inline-flex items-center gap-2 text-link-text-strong">
               <input
                 type="checkbox"
                 checked={form.useAgeBasedTermLimits}
                 onChange={(e) => setForm((f) => ({ ...f, useAgeBasedTermLimits: e.target.checked }))}
-                className="rounded border-[#BDBDBD] text-[#2E7D32]"
+                className="rounded border-link-border-strong text-link-deep"
               />
               <span>Age-Based Term Limits</span>
             </label>
-            <label className="inline-flex items-center gap-2 text-[#1E241E]">
+            <label className="inline-flex items-center gap-2 text-link-text-strong">
               <input
                 type="checkbox"
                 checked={form.isRegularLoan}
                 onChange={(e) => setForm((f) => ({ ...f, isRegularLoan: e.target.checked }))}
-                className="rounded border-[#BDBDBD] text-[#2E7D32]"
+                className="rounded border-link-border-strong text-link-deep"
               />
               <span>Regular Loan Rules</span>
             </label>
-            <label className="inline-flex items-center gap-2 text-[#1E241E]">
+            <label className="inline-flex items-center gap-2 text-link-text-strong">
               <input
                 type="checkbox"
                 checked={form.allow10MonthAdvanceInterest}
                 onChange={(e) =>
                   setForm((f) => ({ ...f, allow10MonthAdvanceInterest: e.target.checked }))
                 }
-                className="rounded border-[#BDBDBD] text-[#2E7D32]"
+                className="rounded border-link-border-strong text-link-deep"
               />
               <span>10-Mo Advance Interest</span>
             </label>
-            <label className="inline-flex items-center gap-2 text-[#1E241E]">
+            <label className="inline-flex items-center gap-2 text-link-text-strong">
               <input
                 type="checkbox"
                 checked={form.isShareCapitalLoan}
                 onChange={(e) => setForm((f) => ({ ...f, isShareCapitalLoan: e.target.checked }))}
-                className="rounded border-[#BDBDBD] text-[#2E7D32]"
+                className="rounded border-link-border-strong text-link-deep"
               />
               <span>Share Capital Loan (60m cap)</span>
             </label>
-            <label className="inline-flex items-center gap-2 text-[#1E241E]">
+            <label className="inline-flex items-center gap-2 text-link-text-strong">
               <input
                 type="checkbox"
                 checked={form.isEmergencyLoan}
                 onChange={(e) => setForm((f) => ({ ...f, isEmergencyLoan: e.target.checked }))}
-                className="rounded border-[#BDBDBD] text-[#2E7D32]"
+                className="rounded border-link-border-strong text-link-deep"
               />
               <span>Emergency Loan Product</span>
             </label>
-            <label className="inline-flex items-center gap-2 text-[#1E241E]">
+            <label className="inline-flex items-center gap-2 text-link-text-strong">
               <input
                 type="checkbox"
                 checked={form.showOffsetNote}
                 onChange={(e) => setForm((f) => ({ ...f, showOffsetNote: e.target.checked }))}
-                className="rounded border-[#BDBDBD] text-[#2E7D32]"
+                className="rounded border-link-border-strong text-link-deep"
               />
               <span>Show Offset Note</span>
             </label>
-            <label className="inline-flex items-center gap-2 text-[#1E241E]">
+            <label className="inline-flex items-center gap-2 text-link-text-strong">
               <input
                 type="checkbox"
                 checked={form.isEligibleForRenewal}
                 onChange={(e) => setForm((f) => ({ ...f, isEligibleForRenewal: e.target.checked }))}
-                className="rounded border-[#BDBDBD] text-[#2E7D32]"
+                className="rounded border-link-border-strong text-link-deep"
               />
               <span>Eligible for Renewal</span>
             </label>
-            <label className="inline-flex items-center gap-2 text-[#1E241E]">
+            <label className="inline-flex items-center gap-2 text-link-text-strong">
               <input
                 type="checkbox"
                 checked={form.hasNoLoanableAmountLimit}
                 onChange={(e) => setForm((f) => ({ ...f, hasNoLoanableAmountLimit: e.target.checked }))}
-                className="rounded border-[#BDBDBD] text-[#2E7D32]"
+                className="rounded border-link-border-strong text-link-deep"
               />
               <span>No Loanable Amount Limit</span>
             </label>
@@ -1388,7 +1388,7 @@ export function LoanProductAdminTab({
             />
           </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#ECEEEC]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-link-border-subtle">
             <button type="button" onClick={() => setModalOpen(false)} className={secondaryBtnClass}>
               Cancel
             </button>

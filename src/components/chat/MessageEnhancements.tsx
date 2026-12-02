@@ -90,11 +90,11 @@ export function QuotedReplyPreview({
     tone === 'dark'
       ? 'bg-white/15 border-white/60 text-white/95 hover:bg-white/25'
       : tone === 'note'
-        ? 'bg-[#FEF3C7]/70 border-[#D97706] text-[#78350F] hover:bg-[#FEF3C7]'
-        : 'bg-[#F4F7F4] border-[#2E7D32] text-[#334133] hover:bg-[#EAF3E8]';
+        ? 'bg-link-warning-bg/70 border-link-warning text-link-warning hover:bg-link-warning-bg'
+        : 'bg-[#F4F7F4] border-link-deep text-link-text hover:bg-link-tint';
 
   const senderClass =
-    tone === 'dark' ? 'text-[#D7F0D4]' : tone === 'note' ? 'text-[#92400E]' : 'text-[#2E7D32]';
+    tone === 'dark' ? 'text-[#D7F0D4]' : tone === 'note' ? 'text-link-warning' : 'text-link-deep';
 
   return (
     <button
@@ -128,12 +128,12 @@ export function ComposerReplyBanner({
     <div
       className={`flex items-start justify-between gap-2 px-3 py-2 rounded-lg border-l-2 text-xs ${
         isNote
-          ? 'bg-[#FFFBEB] border-[#D97706] text-[#78350F]'
-          : 'bg-[#F3F8F2] border-[#2E7D32] text-[#1E241E]'
+          ? 'bg-link-warning-bg border-link-warning text-link-warning'
+          : 'bg-[#F3F8F2] border-link-deep text-link-text-strong'
       }`}
     >
       <div className="min-w-0 flex-1">
-        <p className={`text-[11px] font-semibold inline-flex items-center gap-1 ${isNote ? 'text-[#92400E]' : 'text-[#2E7D32]'}`}>
+        <p className={`text-[11px] font-semibold inline-flex items-center gap-1 ${isNote ? 'text-link-warning' : 'text-link-deep'}`}>
           <Reply className="w-3 h-3 shrink-0" />
           <span>
             Replying to {target.sender_name}
@@ -146,7 +146,7 @@ export function ComposerReplyBanner({
         type="button"
         onClick={onClear}
         aria-label="Cancel reply"
-        className="p-1 rounded hover:bg-black/5 text-[#6B726B] hover:text-[#1E241E] shrink-0"
+        className="p-1 rounded hover:bg-black/5 text-link-text-muted hover:text-link-text-strong shrink-0"
       >
         <X className="w-3.5 h-3.5" />
       </button>
@@ -203,8 +203,8 @@ export function MessageReactionBar({
           title={r.actors.length > 0 ? r.actors.join(', ') : r.emoji}
           className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[11px] border transition-colors ${
             r.reactedByMe
-              ? 'bg-[#EEF7EA] border-[#2E7D32] text-[#1E241E] font-semibold'
-              : 'bg-white border-[#DCDCDC] text-[#424242] hover:border-[#9E9E9E]'
+              ? 'bg-link-tint border-link-deep text-link-text-strong font-semibold'
+              : 'bg-link-surface border-link-border-strong text-link-text hover:border-link-border-strong'
           }`}
         >
           <span>{r.emoji}</span>
@@ -219,14 +219,14 @@ export function MessageReactionBar({
             onClick={() => setPickerOpen((v) => !v)}
             aria-label="Add reaction"
             title="React"
-            className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-transparent hover:border-[#DCDCDC] hover:bg-white text-[#6B726B] hover:text-[#1E241E] transition-colors"
+            className="inline-flex items-center justify-center w-6 h-6 rounded-full border border-transparent hover:border-link-border-strong hover:bg-link-surface text-link-text-muted hover:text-link-text-strong transition-colors"
           >
             <SmilePlus className="w-3.5 h-3.5" />
           </button>
 
           {pickerOpen && (
             <div
-              className={`absolute bottom-7 z-30 flex items-center gap-1 px-2 py-1 rounded-full bg-white border border-[#DCDCDC] shadow-md ${
+              className={`absolute bottom-7 z-30 flex items-center gap-1 px-2 py-1 rounded-full bg-link-surface border border-link-border-strong shadow-md ${
                 align === 'right' ? 'right-0' : 'left-0'
               }`}
             >
@@ -238,7 +238,7 @@ export function MessageReactionBar({
                     onToggleReaction(emoji);
                     setPickerOpen(false);
                   }}
-                  className="w-7 h-7 rounded-full hover:bg-[#EEF7EA] flex items-center justify-center text-sm transition-transform hover:scale-110"
+                  className="w-7 h-7 rounded-full hover:bg-link-tint flex items-center justify-center text-sm transition-transform hover:scale-110"
                   aria-label={`React with ${emoji}`}
                 >
                   {emoji}
@@ -255,7 +255,7 @@ export function MessageReactionBar({
           onClick={onReply}
           aria-label="Reply to this message"
           title="Reply"
-          className="inline-flex items-center gap-1 px-1.5 h-6 rounded-full border border-transparent hover:border-[#DCDCDC] hover:bg-white text-[10px] font-medium text-[#6B726B] hover:text-[#2E7D32] transition-colors"
+          className="inline-flex items-center gap-1 px-1.5 h-6 rounded-full border border-transparent hover:border-link-border-strong hover:bg-link-surface text-[10px] font-medium text-link-text-muted hover:text-link-deep transition-colors"
         >
           <Reply className="w-3 h-3" />
           <span className="hidden sm:inline">Reply</span>
@@ -279,10 +279,10 @@ export function SlaBadge({
   if (!sla) return null;
 
   const styles: Record<SlaStatusSummary['state'], string> = {
-    breached: 'bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]',
-    at_risk: 'bg-[#FFFBEB] border-[#FDE68A] text-[#B45309]',
-    on_track: 'bg-[#F5F9F4] border-[#DCE6DA] text-[#375A39]',
-    met: 'bg-[#EEF7EA] border-[#C5E1B8] text-[#2E7D32]',
+    breached: 'bg-link-danger-bg border-link-danger-border text-link-danger',
+    at_risk: 'bg-link-warning-bg border-link-warning-border text-link-warning',
+    on_track: 'bg-link-tint border-link-tint-border text-link-deep',
+    met: 'bg-link-tint border-link-tint-border text-link-deep',
   };
 
   const Icon =
@@ -353,19 +353,19 @@ export function MemberCsatCard({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl bg-[#F6FAF5] border border-[#C5E1B8] p-4 space-y-3"
+      className="rounded-2xl bg-[#F6FAF5] border border-link-tint-border p-4 space-y-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-xs font-bold text-[#1E241E]">
+          <p className="text-xs font-bold text-link-text-strong">
             {existingRating ? 'Your Service Satisfaction Rating' : 'How was our service on this inquiry?'}
           </p>
-          <p className="text-[11px] text-[#4E634F]">
+          <p className="text-[11px] text-link-text-muted">
             Rate your experience so QPSTEMPC can continue improving member assistance.
           </p>
         </div>
         {activeStars > 0 && (
-          <span className="text-xs font-semibold text-[#2E7D32]">
+          <span className="text-xs font-semibold text-link-deep">
             {activeStars}/5 · {STAR_LABELS[activeStars]}
           </span>
         )}
@@ -391,7 +391,7 @@ export function MemberCsatCard({
             >
               <Star
                 className={`w-6 h-6 transition-colors ${
-                  filled ? 'fill-[#F59E0B] text-[#D97706]' : 'text-[#9CA3AF]'
+                  filled ? 'fill-[#F59E0B] text-link-warning' : 'text-[#9CA3AF]'
                 }`}
               />
             </button>
@@ -409,19 +409,19 @@ export function MemberCsatCard({
             setSavedNotice(false);
           }}
           placeholder="Optional feedback or suggestion for our team..."
-          className="flex-1 rounded-xl border border-[#C5D8C1] bg-white px-3 py-2 text-xs text-[#1E241E] focus:outline-none focus:border-[#2E7D32]"
+          className="flex-1 rounded-xl border border-[#C5D8C1] bg-link-surface px-3 py-2 text-xs text-link-text-strong focus:outline-none focus:border-link-deep"
         />
         <button
           type="submit"
           disabled={saving || selected < 1}
-          className="min-h-[38px] px-4 py-2 rounded-xl bg-[#2E7D32] text-white text-xs font-semibold hover:bg-[#246628] disabled:opacity-45 shrink-0"
+          className="min-h-[38px] px-4 py-2 rounded-xl bg-link-accent-bg text-white text-xs font-semibold hover:bg-link-accent-hover disabled:opacity-45 shrink-0"
         >
           {saving ? 'Saving...' : existingRating ? 'Update Rating' : 'Submit Rating'}
         </button>
       </div>
 
       {savedNotice && (
-        <p className="text-[11px] font-medium text-[#2E7D32] inline-flex items-center gap-1">
+        <p className="text-[11px] font-medium text-link-deep inline-flex items-center gap-1">
           <CheckCircle2 className="w-3.5 h-3.5" />
           Thank you! Your feedback has been recorded for our cooperative quality team.
         </p>
@@ -436,26 +436,26 @@ export function MemberCsatCard({
 
 export function StaffCsatSummaryCard({ rating }: { rating: ConversationRating }) {
   return (
-    <div className="rounded-lg bg-[#FFFDF5] border border-[#FDE68A] p-3 space-y-1.5">
+    <div className="rounded-lg bg-link-warning-bg border border-link-warning-border p-3 space-y-1.5">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-0.5" aria-label={`Rated ${rating.rating} out of 5`}>
           {[1, 2, 3, 4, 5].map((star) => (
             <Star
               key={star}
               className={`w-3.5 h-3.5 ${
-                star <= rating.rating ? 'fill-[#F59E0B] text-[#D97706]' : 'text-[#D1D5DB]'
+                star <= rating.rating ? 'fill-[#F59E0B] text-link-warning' : 'text-[#D1D5DB]'
               }`}
             />
           ))}
         </div>
-        <span className="text-xs font-bold text-[#92400E] font-mono">
+        <span className="text-xs font-bold text-link-warning font-mono">
           {rating.rating}.0 / 5
         </span>
       </div>
       {rating.feedback ? (
-        <p className="text-xs text-[#424242] italic">&ldquo;{rating.feedback}&rdquo;</p>
+        <p className="text-xs text-link-text italic">&ldquo;{rating.feedback}&rdquo;</p>
       ) : (
-        <p className="text-[11px] text-[#6B726B]">No written comment provided.</p>
+        <p className="text-[11px] text-link-text-muted">No written comment provided.</p>
       )}
     </div>
   );
@@ -512,19 +512,19 @@ export function LoanAssessmentDecisionCard({
   const isApproved = assessment.member_decision === 'approved';
 
   return (
-    <div className="mt-3 rounded-xl border border-[#D4E6D1] bg-[#F7FBF6] p-3 text-xs text-[#1E241E] space-y-2.5">
+    <div className="mt-3 rounded-xl border border-link-tint-border bg-[#F7FBF6] p-3 text-xs text-link-text-strong space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
-          <span className="font-mono font-bold text-[#2E7D32]">{assessment.assessment_code}</span>
-          <span className="mx-1.5 text-[#9AA59A]">·</span>
-          <span className="font-semibold text-[#1E241E]">{assessment.product_name}</span>
+          <span className="font-mono font-bold text-link-deep">{assessment.assessment_code}</span>
+          <span className="mx-1.5 text-link-text-muted">·</span>
+          <span className="font-semibold text-link-text-strong">{assessment.product_name}</span>
         </div>
         {!isPending && (
           <span
             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[11px] font-semibold ${
               isApproved
-                ? 'bg-[#EEF7EA] border-[#A7D7A0] text-[#2E7D32]'
-                : 'bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]'
+                ? 'bg-link-tint border-link-tint-border text-link-deep'
+                : 'bg-link-danger-bg border-link-danger-border text-link-danger'
             }`}
           >
             {isApproved ? (
@@ -536,29 +536,29 @@ export function LoanAssessmentDecisionCard({
           </span>
         )}
         {isPending && mode === 'staff' && (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border bg-[#FFFBEB] border-[#FDE68A] text-[#B45309] text-[11px] font-semibold">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border bg-link-warning-bg border-link-warning-border text-link-warning text-[11px] font-semibold">
             <Clock className="w-3 h-3" />
             <span>Awaiting Member Response</span>
           </span>
         )}
       </div>
 
-      <div className="grid grid-cols-3 gap-2 pt-1 border-t border-[#E2ECE0] text-[11px]">
+      <div className="grid grid-cols-3 gap-2 pt-1 border-t border-link-tint-border text-[11px]">
         <div>
-          <span className="text-[#6B726B] block">Gross Loan</span>
-          <span className="font-mono font-semibold text-[#1E241E]">
+          <span className="text-link-text-muted block">Gross Loan</span>
+          <span className="font-mono font-semibold text-link-text-strong">
             {formatCardPhp(assessment.gross_amount)}
           </span>
         </div>
         <div>
-          <span className="text-[#6B726B] block">Est. Net Proceeds</span>
-          <span className="font-mono font-semibold text-[#2E7D32]">
+          <span className="text-link-text-muted block">Est. Net Proceeds</span>
+          <span className="font-mono font-semibold text-link-deep">
             {formatCardPhp(assessment.net_proceeds)}
           </span>
         </div>
         <div>
-          <span className="text-[#6B726B] block">Term / Monthly</span>
-          <span className="font-mono font-semibold text-[#1E241E]">
+          <span className="text-link-text-muted block">Term / Monthly</span>
+          <span className="font-mono font-semibold text-link-text-strong">
             {assessment.term_months}m
             {assessment.monthly_payment > 0 ? ` · ${formatCardPhp(assessment.monthly_payment)}` : ''}
           </span>
@@ -566,7 +566,7 @@ export function LoanAssessmentDecisionCard({
       </div>
 
       {isPending && mode === 'member' && !disabled && (
-        <div className="pt-2 border-t border-[#E2ECE0] space-y-2">
+        <div className="pt-2 border-t border-link-tint-border space-y-2">
           {!pendingChoice ? (
             <div className="flex flex-wrap items-center gap-2">
               <button
@@ -575,7 +575,7 @@ export function LoanAssessmentDecisionCard({
                   setLocalError('');
                   setPendingChoice('approved');
                 }}
-                className="flex-1 min-h-[40px] px-3 py-2 rounded-lg bg-[#2E7D32] hover:bg-[#256628] text-white font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                className="flex-1 min-h-[40px] px-3 py-2 rounded-lg bg-link-accent-bg hover:bg-link-accent-hover text-white font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Approved</span>
@@ -586,17 +586,17 @@ export function LoanAssessmentDecisionCard({
                   setLocalError('');
                   setPendingChoice('declined');
                 }}
-                className="flex-1 min-h-[40px] px-3 py-2 rounded-lg bg-white hover:bg-[#FEF2F2] text-[#B91C1C] border border-[#FCA5A5] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                className="flex-1 min-h-[40px] px-3 py-2 rounded-lg bg-link-surface hover:bg-link-danger-bg text-link-danger border border-link-danger-border font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
               >
                 <XCircle className="w-4 h-4" />
                 <span>Denied</span>
               </button>
             </div>
           ) : (
-            <div className="rounded-lg bg-white border border-[#DCDCDC] p-2.5 space-y-2">
-              <p className="text-xs font-semibold text-[#1E241E]">
+            <div className="rounded-lg bg-link-surface border border-link-border-strong p-2.5 space-y-2">
+              <p className="text-xs font-semibold text-link-text-strong">
                 Confirm your response:{' '}
-                <span className={pendingChoice === 'approved' ? 'text-[#2E7D32]' : 'text-[#B91C1C]'}>
+                <span className={pendingChoice === 'approved' ? 'text-link-deep' : 'text-link-danger'}>
                   {pendingChoice === 'approved' ? 'APPROVED' : 'DENIED'}
                 </span>
               </p>
@@ -606,9 +606,9 @@ export function LoanAssessmentDecisionCard({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Optional remarks (e.g. Proceed with processing, or preferred adjustment)..."
-                className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#BDBDBD] rounded-md text-[#1E241E] focus:outline-none focus:border-[#2E7D32]"
+                className="w-full px-2.5 py-1.5 text-xs bg-link-surface border border-link-border-strong rounded-md text-link-text-strong focus:outline-none focus:border-link-deep"
               />
-              {localError && <p className="text-[11px] text-[#B91C1C] font-medium">{localError}</p>}
+              {localError && <p className="text-[11px] text-link-danger font-medium">{localError}</p>}
               <div className="flex items-center justify-end gap-2">
                 <button
                   type="button"
@@ -618,7 +618,7 @@ export function LoanAssessmentDecisionCard({
                     setNote('');
                     setLocalError('');
                   }}
-                  className="px-3 py-1.5 rounded-md border border-[#DCDCDC] text-xs font-medium text-[#424242] hover:bg-[#F5F5F5]"
+                  className="px-3 py-1.5 rounded-md border border-link-border-strong text-xs font-medium text-link-text hover:bg-link-surface-hover"
                 >
                   Cancel
                 </button>
@@ -628,7 +628,7 @@ export function LoanAssessmentDecisionCard({
                   onClick={() => void handleConfirm()}
                   className={`px-3 py-1.5 rounded-md text-xs font-semibold text-white inline-flex items-center gap-1.5 disabled:opacity-60 ${
                     pendingChoice === 'approved'
-                      ? 'bg-[#2E7D32] hover:bg-[#256628]'
+                      ? 'bg-link-accent-bg hover:bg-link-accent-hover'
                       : 'bg-[#B91C1C] hover:bg-[#991B1B]'
                   }`}
                 >
@@ -648,8 +648,8 @@ export function LoanAssessmentDecisionCard({
         <div
           className={`pt-2 border-t text-[11px] ${
             isApproved
-              ? 'border-[#D4E6D1] text-[#2B582E]'
-              : 'border-[#FECACA] text-[#991B1B]'
+              ? 'border-link-tint-border text-link-deep'
+              : 'border-link-danger-border text-link-danger'
           }`}
         >
           <p className="font-medium">
@@ -659,7 +659,7 @@ export function LoanAssessmentDecisionCard({
             {assessment.member_decision_at ? ` (${assessment.member_decision_at})` : ''}
           </p>
           {assessment.member_decision_note && (
-            <p className="mt-0.5 italic text-[#424242]">
+            <p className="mt-0.5 italic text-link-text">
               Remarks: &ldquo;{assessment.member_decision_note}&rdquo;
             </p>
           )}
@@ -679,69 +679,69 @@ export function RemittanceConfirmationCard({
   remittance: RemittanceConfirmationCardInfo;
 }) {
   return (
-    <div className="mt-2.5 rounded-xl border border-[#C5E1B8] bg-[#F5FBF3] p-3 text-xs space-y-2.5 text-[#1E241E]">
+    <div className="mt-2.5 rounded-xl border border-link-tint-border bg-[#F5FBF3] p-3 text-xs space-y-2.5 text-link-text-strong">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#2E7D32] text-white text-[10px] font-bold uppercase tracking-wide">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-link-accent-bg text-white text-[10px] font-bold uppercase tracking-wide">
               <CheckCircle2 className="w-3 h-3" />
               <span>Remittance Released</span>
             </span>
             {remittance.voucher_number && (
-              <span className="font-mono text-[11px] font-semibold text-[#2B582E]">
+              <span className="font-mono text-[11px] font-semibold text-link-deep">
                 Voucher: {remittance.voucher_number}
               </span>
             )}
           </div>
           {remittance.recipient_name && (
-            <p className="text-xs font-semibold text-[#1E241E] mt-1 truncate">
+            <p className="text-xs font-semibold text-link-text-strong mt-1 truncate">
               Recipient: {remittance.recipient_name}
             </p>
           )}
         </div>
         {remittance.reference_number && (
           <div className="text-right">
-            <span className="text-[10px] uppercase tracking-wide text-[#5B6B5B] block">Reference No.</span>
-            <span className="font-mono text-xs font-bold text-[#1E241E]">{remittance.reference_number}</span>
+            <span className="text-[10px] uppercase tracking-wide text-link-text-muted block">Reference No.</span>
+            <span className="font-mono text-xs font-bold text-link-text-strong">{remittance.reference_number}</span>
           </div>
         )}
       </div>
 
-      <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#DCEBD6] text-[11px]">
+      <div className="grid grid-cols-3 gap-2 pt-2 border-t border-link-tint-border text-[11px]">
         <div>
-          <span className="text-[#5B6B5B] block">Gross Amount</span>
-          <span className="font-mono font-semibold text-[#1E241E]">
+          <span className="text-link-text-muted block">Gross Amount</span>
+          <span className="font-mono font-semibold text-link-text-strong">
             {formatCardPhp(remittance.gross_amount)}
           </span>
         </div>
         <div>
-          <span className="text-[#5B6B5B] block">Transaction Fee</span>
-          <span className="font-mono font-semibold text-[#6B726B]">
+          <span className="text-link-text-muted block">Transaction Fee</span>
+          <span className="font-mono font-semibold text-link-text-muted">
             {formatCardPhp(remittance.transaction_fee)}
           </span>
         </div>
         <div>
-          <span className="text-[#5B6B5B] block">Net Released</span>
-          <span className="font-mono font-bold text-[#2E7D32]">
+          <span className="text-link-text-muted block">Net Released</span>
+          <span className="font-mono font-bold text-link-deep">
             {formatCardPhp(remittance.net_amount)}
           </span>
         </div>
       </div>
 
       {(remittance.sender_name || remittance.remittance_channel || remittance.notes) && (
-        <div className="pt-2 border-t border-[#DCEBD6] flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-[#424242]">
+        <div className="pt-2 border-t border-link-tint-border flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11px] text-link-text">
           {remittance.sender_name && (
             <span>
-              <strong className="text-[#5B6B5B] font-medium">Sender:</strong> {remittance.sender_name}
+              <strong className="text-link-text-muted font-medium">Sender:</strong> {remittance.sender_name}
             </span>
           )}
           {remittance.remittance_channel && (
             <span>
-              <strong className="text-[#5B6B5B] font-medium">Channel:</strong> {remittance.remittance_channel}
+              <strong className="text-link-text-muted font-medium">Channel:</strong> {remittance.remittance_channel}
             </span>
           )}
           {remittance.notes && (
-            <p className="w-full text-[#424242] italic mt-0.5">&ldquo;{remittance.notes}&rdquo;</p>
+            <p className="w-full text-link-text italic mt-0.5">&ldquo;{remittance.notes}&rdquo;</p>
           )}
         </div>
       )}

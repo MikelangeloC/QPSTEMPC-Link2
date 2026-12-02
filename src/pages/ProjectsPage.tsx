@@ -194,26 +194,26 @@ export function ProjectsManagementPage({
 
     return (
       <div className="space-y-4">
-        <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+        <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#5B635B] mb-1">
+            <div className="flex flex-wrap items-center gap-2 text-[12px] text-link-text-muted mb-1">
               <button
                 type="button"
                 onClick={() => onNavigate('/projects')}
-                className="inline-flex items-center gap-1 hover:text-[#2E7D32] font-medium"
+                className="inline-flex items-center gap-1 hover:text-link-deep font-medium"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Projects</span>
               </button>
               <span>/</span>
-              <span className="link-code text-[#2E7D32] font-semibold">{p.project_code}</span>
+              <span className="link-code text-link-deep font-semibold">{p.project_code}</span>
               <span>·</span>
               <span>{p.department_name}</span>
             </div>
             <h1 className="link-page-title">{p.title}</h1>
             <p className="link-meta mt-0.5">
               Manager: {p.manager_name} · Budget Ref:{' '}
-              <span className="font-mono text-[#1E241E]">{p.budget_reference || 'N/A'}</span>
+              <span className="font-mono text-link-text-strong">{p.budget_reference || 'N/A'}</span>
             </p>
           </div>
           <div className="shrink-0">
@@ -258,22 +258,22 @@ export function ProjectsManagementPage({
         <SplitWorkspace
           ratio="65-35"
           primary={
-            <div className="divide-y divide-[#E2E5E2]">
+            <div className="divide-y divide-link-border">
               {/* Charter, Objectives & Deliverables */}
               <section className="p-5 space-y-4">
                 <h2 className="link-section-title">Project Charter, Objectives &amp; Deliverables</h2>
-                <div className="grid grid-cols-1 gap-4 text-[13px] text-[#424242]">
+                <div className="grid grid-cols-1 gap-4 text-[13px] text-link-text">
                   <div>
-                    <p className="text-[12px] font-semibold text-[#5B635B] mb-1">Charter Summary</p>
+                    <p className="text-[12px] font-semibold text-link-text-muted mb-1">Charter Summary</p>
                     <p className="whitespace-pre-line leading-relaxed">{p.charter_summary || '—'}</p>
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-[#ECEEEC]">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-link-border-subtle">
                     <div>
-                      <p className="text-[12px] font-semibold text-[#5B635B] mb-1">Objectives</p>
+                      <p className="text-[12px] font-semibold text-link-text-muted mb-1">Objectives</p>
                       <p className="whitespace-pre-line leading-relaxed">{p.objectives || '—'}</p>
                     </div>
                     <div>
-                      <p className="text-[12px] font-semibold text-[#5B635B] mb-1">Key Deliverables</p>
+                      <p className="text-[12px] font-semibold text-link-text-muted mb-1">Key Deliverables</p>
                       <p className="whitespace-pre-line leading-relaxed">{p.deliverables || '—'}</p>
                     </div>
                   </div>
@@ -284,27 +284,27 @@ export function ProjectsManagementPage({
               <section className="p-5 space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="link-section-title">Work Breakdown Milestones</h2>
-                  <span className="link-code text-[#5B635B]">
+                  <span className="link-code text-link-text-muted">
                     {completedMs}/{totalMs} ({msPct}%)
                   </span>
                 </div>
                 {totalMs > 0 && (
-                  <div className="h-1.5 rounded-sm bg-[#ECEEEC] overflow-hidden">
+                  <div className="h-1.5 rounded-sm bg-link-border-subtle overflow-hidden">
                     <div
-                      className="h-full bg-[#2E7D32] transition-[width] duration-300"
+                      className="h-full bg-link-accent-bg transition-[width] duration-300"
                       style={{ width: `${msPct}%` }}
                     />
                   </div>
                 )}
-                <div className="divide-y divide-[#ECEEEC] border border-[#E2E5E2] rounded-md">
+                <div className="divide-y divide-link-border-subtle border border-link-border rounded-md">
                   {detail.milestones.length === 0 ? (
-                    <p className="p-3.5 text-[12px] text-[#5B635B]">No milestones defined yet.</p>
+                    <p className="p-3.5 text-[12px] text-link-text-muted">No milestones defined yet.</p>
                   ) : (
                     detail.milestones.map((m) => (
                       <div key={m.id} className="px-3.5 py-2.5 flex items-center justify-between gap-3 text-[13px]">
                         <div className="min-w-0">
-                          <p className="font-medium text-[#1E241E]">{m.title}</p>
-                          <p className="text-[12px] text-[#5B635B] font-mono tabular-nums mt-0.5">
+                          <p className="font-medium text-link-text-strong">{m.title}</p>
+                          <p className="text-[12px] text-link-text-muted font-mono tabular-nums mt-0.5">
                             Due: {formatDate(m.due_date)}
                           </p>
                         </div>
@@ -312,7 +312,7 @@ export function ProjectsManagementPage({
                           value={m.status}
                           onChange={(e) => handleUpdateMilestone(m.id, e.target.value)}
                           aria-label={`Milestone status for ${m.title}`}
-                          className="px-2.5 py-1.5 border border-[#CBD2CB] rounded-md bg-white text-[12px] text-[#1E241E] shrink-0"
+                          className="px-2.5 py-1.5 border border-link-border-strong rounded-md bg-link-surface text-[12px] text-link-text-strong shrink-0"
                         >
                           <option value="pending">Pending</option>
                           <option value="in_progress">In Progress</option>
@@ -352,19 +352,19 @@ export function ProjectsManagementPage({
               {/* Risk & Issue Register */}
               <section className="p-5 space-y-3.5">
                 <h2 className="link-section-title">Risk &amp; Issue Register</h2>
-                <div className="divide-y divide-[#ECEEEC] border border-[#E2E5E2] rounded-md">
+                <div className="divide-y divide-link-border-subtle border border-link-border rounded-md">
                   {detail.risksAndIssues.length === 0 ? (
-                    <p className="p-3.5 text-[12px] text-[#5B635B]">No risks or issues logged.</p>
+                    <p className="p-3.5 text-[12px] text-link-text-muted">No risks or issues logged.</p>
                   ) : (
                     detail.risksAndIssues.map((ri) => (
                       <div key={ri.id} className="px-3.5 py-2.5 flex items-start justify-between gap-3 text-[13px]">
                         <div className="min-w-0">
-                          <p className="font-medium text-[#1E241E]">
-                            <span className="link-code text-[#5B635B] uppercase mr-1.5">[{ri.entry_type}]</span>
+                          <p className="font-medium text-link-text-strong">
+                            <span className="link-code text-link-text-muted uppercase mr-1.5">[{ri.entry_type}]</span>
                             {ri.title}
                           </p>
                           {ri.mitigation_plan && (
-                            <p className="text-[12px] text-[#5B635B] mt-0.5 leading-snug">
+                            <p className="text-[12px] text-link-text-muted mt-0.5 leading-snug">
                               Mitigation: {ri.mitigation_plan}
                             </p>
                           )}
@@ -408,20 +408,20 @@ export function ProjectsManagementPage({
             </div>
           }
           secondary={
-            <div className="divide-y divide-[#E2E5E2] text-[12px]">
+            <div className="divide-y divide-link-border text-[12px]">
               <section className="p-4 space-y-2.5">
                 <h2 className="link-section-title">Project Team</h2>
                 {detail.members.length === 0 ? (
-                  <p className="text-[#5B635B]">No additional team members listed.</p>
+                  <p className="text-link-text-muted">No additional team members listed.</p>
                 ) : (
-                  <div className="divide-y divide-[#ECEEEC]">
+                  <div className="divide-y divide-link-border-subtle">
                     {detail.members.map((m) => (
                       <div key={m.id} className="py-2 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 font-medium text-[#1E241E]">
-                          <Users className="w-3.5 h-3.5 text-[#5B635B]" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1.5 font-medium text-link-text-strong">
+                          <Users className="w-3.5 h-3.5 text-link-text-muted" aria-hidden="true" />
                           {m.full_name}
                         </span>
-                        <span className="text-[#5B635B]">{m.role_label}</span>
+                        <span className="text-link-text-muted">{m.role_label}</span>
                       </div>
                     ))}
                   </div>
@@ -480,7 +480,7 @@ export function ProjectsManagementPage({
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <h1 className="link-page-title">Projects &amp; Programs</h1>
           <p className="link-meta mt-0.5">
@@ -532,7 +532,7 @@ export function ProjectsManagementPage({
         ]}
       />
 
-      <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
+      <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
         {projects.length === 0 ? (
           <div className="p-6">
             <EmptyState
@@ -551,7 +551,7 @@ export function ProjectsManagementPage({
           <div className="overflow-x-auto">
             <table className="w-full text-left text-[13px] border-collapse">
               <thead>
-                <tr className="border-b border-[#E2E5E2] bg-[#FAFAFA] text-[12px] text-[#5B635B]">
+                <tr className="border-b border-link-border bg-link-surface-alt text-[12px] text-link-text-muted">
                   <th className="py-2.5 pl-4 pr-3 font-medium">Code</th>
                   <th className="py-2.5 px-3 font-medium">Project Title</th>
                   <th className="py-2.5 px-3 font-medium">Department</th>
@@ -561,45 +561,45 @@ export function ProjectsManagementPage({
                   <th className="py-2.5 pl-3 pr-4 font-medium">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEEC]">
+              <tbody className="divide-y divide-link-border-subtle">
                 {projects.map((p) => {
                   const pct =
                     p.total_milestones > 0
                       ? Math.round((p.completed_milestones / p.total_milestones) * 100)
                       : 0;
                   return (
-                    <tr key={p.id} className="hover:bg-[#F7F9F7] transition-colors">
-                      <td className="py-2.5 pl-4 pr-3 link-code text-[#5B635B] whitespace-nowrap">
+                    <tr key={p.id} className="hover:bg-link-surface-hover transition-colors">
+                      <td className="py-2.5 pl-4 pr-3 link-code text-link-text-muted whitespace-nowrap">
                         {p.project_code}
                       </td>
                       <td className="py-2.5 px-3">
                         <button
                           type="button"
                           onClick={() => onNavigate(`/projects/${p.id}`)}
-                          className="font-medium text-[#1E241E] hover:text-[#2E7D32] hover:underline text-left"
+                          className="font-medium text-link-text-strong hover:text-link-deep hover:underline text-left"
                         >
                           {p.title}
                         </button>
                       </td>
-                      <td className="py-2.5 px-3 text-[12px] text-[#424242] whitespace-nowrap">
+                      <td className="py-2.5 px-3 text-[12px] text-link-text whitespace-nowrap">
                         {p.department_name}
                       </td>
-                      <td className="py-2.5 px-3 text-[12px] text-[#424242] whitespace-nowrap">
+                      <td className="py-2.5 px-3 text-[12px] text-link-text whitespace-nowrap">
                         {p.manager_name}
                       </td>
                       <td className="py-2.5 px-3 whitespace-nowrap">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-20 h-1.5 rounded-sm bg-[#ECEEEC] overflow-hidden shrink-0">
-                            <div className="h-full bg-[#2E7D32]" style={{ width: `${pct}%` }} />
+                          <div className="w-20 h-1.5 rounded-sm bg-link-border-subtle overflow-hidden shrink-0">
+                            <div className="h-full bg-link-accent-bg" style={{ width: `${pct}%` }} />
                           </div>
-                          <span className="link-code text-[#424242]">
+                          <span className="link-code text-link-text">
                             {p.completed_milestones}/{p.total_milestones}
                           </span>
                         </div>
                       </td>
                       <td
                         className={`py-2.5 px-3 text-right link-code ${
-                          p.open_risks_count > 0 ? 'text-[#A16207] font-semibold' : 'text-[#5B635B]'
+                          p.open_risks_count > 0 ? 'text-link-warning font-semibold' : 'text-link-text-muted'
                         }`}
                       >
                         {p.open_risks_count}

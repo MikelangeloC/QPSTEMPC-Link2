@@ -234,7 +234,7 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <h1 className="link-page-title">Interdepartmental Requests</h1>
           <p className="link-meta mt-0.5">
@@ -294,7 +294,7 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
         ]}
       />
 
-      <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
+      <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
         <div className="px-4 pt-1">
           <UnderlineTabs
             ariaLabel="Request routing direction"
@@ -313,9 +313,9 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
         </div>
 
         {/* Inline filter strip */}
-        <div className="px-4 py-2.5 bg-[#FAFAFA] border-b border-[#E2E5E2] flex flex-wrap items-center gap-2">
+        <div className="px-4 py-2.5 bg-link-surface-alt border-b border-link-border flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[220px] max-w-sm">
-            <Search className="w-3.5 h-3.5 text-[#5B635B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-link-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={search}
@@ -357,7 +357,7 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
                 setStatusFilter('');
                 setPage(0);
               }}
-              className="text-[12px] font-medium text-[#2E7D32] hover:underline px-1.5 whitespace-nowrap"
+              className="text-[12px] font-medium text-link-deep hover:underline px-1.5 whitespace-nowrap"
             >
               Reset filters
             </button>
@@ -365,8 +365,8 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
         </div>
 
         {canWriteRequests && selectedIds.length > 0 && (
-          <div className="no-print px-4 py-2.5 bg-[#F1F7EE] border-b border-[#C5E1B8] flex flex-wrap items-center justify-between gap-2 text-[12px]">
-            <span className="font-semibold text-[#1E241E] font-mono tabular-nums">
+          <div className="no-print px-4 py-2.5 bg-link-tint border-b border-link-tint-border flex flex-wrap items-center justify-between gap-2 text-[12px]">
+            <span className="font-semibold text-link-text-strong font-mono tabular-nums">
               {selectedIds.length} request{selectedIds.length === 1 ? '' : 's'} selected
             </span>
             <div className="flex flex-wrap items-center gap-2">
@@ -374,7 +374,7 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
                 value={bulkAction}
                 onChange={(e) => setBulkAction(e.target.value)}
                 aria-label="Bulk request workflow action"
-                className="bg-white border border-[#CBD2CB] rounded-md px-2.5 py-1.5 text-[12px] text-[#1E241E]"
+                className="bg-link-surface border border-link-border-strong rounded-md px-2.5 py-1.5 text-[12px] text-link-text-strong"
               >
                 <option value="">Choose action...</option>
                 <option value="review">Mark Under Review</option>
@@ -394,7 +394,7 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
               <button
                 type="button"
                 onClick={() => setSelectedIds([])}
-                className="text-[12px] font-medium text-[#5B635B] hover:text-[#1E241E] px-1.5"
+                className="text-[12px] font-medium text-link-text-muted hover:text-link-text-strong px-1.5"
               >
                 Clear
               </button>
@@ -423,7 +423,7 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
         ) : (
           <>
             {/* Mobile stacked hairline list */}
-            <div className="md:hidden divide-y divide-[#E2E5E2]">
+            <div className="md:hidden divide-y divide-link-border">
               {sortedRequests.map((r) => (
                 <div key={r.id} className="px-4 py-3 space-y-1.5 text-[12px]">
                   <div className="flex items-center justify-between gap-2">
@@ -436,19 +436,19 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
                           aria-label={`Select request ${r.request_code}`}
                         />
                       )}
-                      <span className="link-code text-[#5B635B]">{r.request_code}</span>
+                      <span className="link-code text-link-text-muted">{r.request_code}</span>
                     </div>
                     <StatusDot status={r.status} />
                   </div>
                   <button
                     type="button"
                     onClick={() => onNavigate(`/requests/${r.id}`)}
-                    className="font-semibold text-[13px] text-[#1E241E] hover:text-[#2E7D32] text-left block"
+                    className="font-semibold text-[13px] text-link-text-strong hover:text-link-deep text-left block"
                   >
                     {r.title}
                   </button>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#5B635B]">
-                    <span className="font-mono text-[#1E241E]">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-link-text-muted">
+                    <span className="font-mono text-link-text-strong">
                       {r.originating_department_code} → {r.receiving_department_code}
                     </span>
                     <span>· {r.category}</span>
@@ -463,7 +463,7 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-[13px] border-collapse">
                 <thead>
-                  <tr className="border-b border-[#E2E5E2] bg-[#FAFAFA] text-[12px] text-[#5B635B]">
+                  <tr className="border-b border-link-border bg-link-surface-alt text-[12px] text-link-text-muted">
                     {canWriteRequests && (
                       <th className="py-2.5 pl-4 pr-2 w-9 no-print">
                         <input
@@ -521,14 +521,14 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEEEC]">
+                <tbody className="divide-y divide-link-border-subtle">
                   {sortedRequests.map((r) => {
                     const selected = selectedIds.includes(r.id);
                     return (
                       <tr
                         key={r.id}
                         className={`transition-colors ${
-                          selected ? 'bg-[#F1F7EE]' : 'hover:bg-[#F7F9F7]'
+                          selected ? 'bg-link-tint' : 'hover:bg-link-surface-hover'
                         }`}
                       >
                         {canWriteRequests && (
@@ -541,26 +541,26 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
                             />
                           </td>
                         )}
-                        <td className={`py-2.5 pr-3 link-code text-[#5B635B] whitespace-nowrap ${canWriteRequests ? '' : 'pl-4'}`}>
+                        <td className={`py-2.5 pr-3 link-code text-link-text-muted whitespace-nowrap ${canWriteRequests ? '' : 'pl-4'}`}>
                           {r.request_code}
                         </td>
                         <td className="py-2.5 px-3 max-w-[320px]">
                           <button
                             type="button"
                             onClick={() => onNavigate(`/requests/${r.id}`)}
-                            className="font-medium text-[#1E241E] hover:text-[#2E7D32] hover:underline text-left block truncate max-w-full"
+                            className="font-medium text-link-text-strong hover:text-link-deep hover:underline text-left block truncate max-w-full"
                           >
                             {r.title}
                           </button>
-                          <span className="text-[11px] text-[#5B635B]">{r.category}</span>
+                          <span className="text-[11px] text-link-text-muted">{r.category}</span>
                         </td>
                         <td className="py-2.5 px-3 link-code whitespace-nowrap">
-                          <span className="text-[#424242] font-medium">{r.originating_department_code}</span>{' '}
-                          <span className="text-[#2E7D32] font-semibold">→</span>{' '}
-                          <span className="text-[#1E241E] font-semibold">{r.receiving_department_code}</span>
+                          <span className="text-link-text font-medium">{r.originating_department_code}</span>{' '}
+                          <span className="text-link-deep font-semibold">→</span>{' '}
+                          <span className="text-link-text-strong font-semibold">{r.receiving_department_code}</span>
                         </td>
-                        <td className="py-2.5 px-3 text-[12px] text-[#424242] whitespace-nowrap">
-                          {r.assigned_to_name || <span className="text-[#5B635B]">Pending Assignment</span>}
+                        <td className="py-2.5 px-3 text-[12px] text-link-text whitespace-nowrap">
+                          {r.assigned_to_name || <span className="text-link-text-muted">Pending Assignment</span>}
                         </td>
                         <td className="py-2.5 px-3">
                           <PriorityText priority={r.priority} />
@@ -577,7 +577,7 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
                             onClick={() => setInspectedRequest(r)}
                             aria-label={`Quick inspect ${r.request_code}`}
                             title="Quick inspect"
-                            className="inline-flex items-center justify-center w-7 h-7 rounded-md text-[#5B635B] hover:text-[#2E7D32] hover:bg-[#F1F7EE] transition-colors"
+                            className="inline-flex items-center justify-center w-7 h-7 rounded-md text-link-text-muted hover:text-link-deep hover:bg-link-tint transition-colors"
                           >
                             <Eye className="w-3.5 h-3.5" />
                           </button>
@@ -589,7 +589,7 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
               </table>
             </div>
 
-            <div className="px-4 py-2 border-t border-[#E2E5E2] bg-[#FAFAFA]">
+            <div className="px-4 py-2 border-t border-link-border bg-link-surface-alt">
               <PaginationBar
                 page={page}
                 pageSize={PAGE_SIZE}
@@ -635,33 +635,33 @@ export function RequestsManagementPage({ onNavigate }: { onNavigate: (path: stri
       >
         {inspectedRequest && (
           <div className="space-y-4 text-[13px]">
-            <dl className="divide-y divide-[#ECEEEC] border border-[#E2E5E2] rounded-md bg-[#FAFAFA] px-3.5 text-[12px]">
+            <dl className="divide-y divide-link-border-subtle border border-link-border rounded-md bg-link-surface-alt px-3.5 text-[12px]">
               <div className="py-2 flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Status</dt>
+                <dt className="text-link-text-muted">Status</dt>
                 <dd><StatusDot status={inspectedRequest.status} /></dd>
               </div>
               <div className="py-2 flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Priority</dt>
+                <dt className="text-link-text-muted">Priority</dt>
                 <dd><PriorityText priority={inspectedRequest.priority} /></dd>
               </div>
               <div className="py-2 flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Deadline</dt>
+                <dt className="text-link-text-muted">Deadline</dt>
                 <dd><DeadlineLabel date={inspectedRequest.deadline} status={inspectedRequest.status} /></dd>
               </div>
               <div className="py-2 flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Requester</dt>
-                <dd className="font-medium text-[#1E241E]">{inspectedRequest.requester_name}</dd>
+                <dt className="text-link-text-muted">Requester</dt>
+                <dd className="font-medium text-link-text-strong">{inspectedRequest.requester_name}</dd>
               </div>
               <div className="py-2 flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Assigned Handler</dt>
-                <dd className="font-medium text-[#1E241E]">
+                <dt className="text-link-text-muted">Assigned Handler</dt>
+                <dd className="font-medium text-link-text-strong">
                   {inspectedRequest.assigned_to_name || 'Pending Assignment'}
                 </dd>
               </div>
             </dl>
             <div>
-              <p className="text-[12px] font-semibold text-[#1E241E] mb-1">Request Details</p>
-              <p className="text-[13px] text-[#424242] whitespace-pre-line leading-relaxed">
+              <p className="text-[12px] font-semibold text-link-text-strong mb-1">Request Details</p>
+              <p className="text-[13px] text-link-text whitespace-pre-line leading-relaxed">
                 {inspectedRequest.description}
               </p>
             </div>
@@ -848,21 +848,21 @@ export function RequestDetailPage({ requestId, onNavigate }: { requestId: number
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#5B635B] mb-1">
+          <div className="flex flex-wrap items-center gap-2 text-[12px] text-link-text-muted mb-1">
             <button
               type="button"
               onClick={() => onNavigate('/requests')}
-              className="inline-flex items-center gap-1 hover:text-[#2E7D32] font-medium"
+              className="inline-flex items-center gap-1 hover:text-link-deep font-medium"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Requests</span>
             </button>
             <span>/</span>
-            <span className="link-code text-[#2E7D32] font-semibold">{r.request_code}</span>
+            <span className="link-code text-link-deep font-semibold">{r.request_code}</span>
             <span>·</span>
-            <span className="font-mono text-[#1E241E]">
+            <span className="font-mono text-link-text-strong">
               {r.originating_department_name} → {r.receiving_department_name}
             </span>
           </div>
@@ -878,7 +878,7 @@ export function RequestDetailPage({ requestId, onNavigate }: { requestId: number
 
       {error && <ErrorBanner message={error} />}
 
-      <div className="bg-white border border-[#E2E5E2] rounded-md px-5 py-3">
+      <div className="bg-link-surface border border-link-border rounded-md px-5 py-3">
         <WorkflowStepper
           steps={requestSteps}
           currentIndex={currentStepIdx}
@@ -889,13 +889,13 @@ export function RequestDetailPage({ requestId, onNavigate }: { requestId: number
       <SplitWorkspace
         ratio="65-35"
         primary={
-          <div className="divide-y divide-[#E2E5E2]">
+          <div className="divide-y divide-link-border">
             <section className="p-5 space-y-3">
               <h2 className="link-section-title">Request Details</h2>
-              <p className="text-[13px] text-[#424242] whitespace-pre-line leading-relaxed">{r.description}</p>
+              <p className="text-[13px] text-link-text whitespace-pre-line leading-relaxed">{r.description}</p>
               {r.resolution_notes && (
-                <div className="p-3.5 rounded-md bg-[#F1F7EE] border border-[#C5E1B8] text-[13px] text-[#1E241E]">
-                  <p className="text-[12px] font-semibold text-[#2E7D32] mb-1">Resolution Documentation</p>
+                <div className="p-3.5 rounded-md bg-link-tint border border-link-tint-border text-[13px] text-link-text-strong">
+                  <p className="text-[12px] font-semibold text-link-deep mb-1">Resolution Documentation</p>
                   <p className="whitespace-pre-line leading-relaxed">{r.resolution_notes}</p>
                 </div>
               )}
@@ -904,21 +904,21 @@ export function RequestDetailPage({ requestId, onNavigate }: { requestId: number
             <section className="p-5 space-y-3.5">
               <h2 className="link-section-title">Comments &amp; Clarifications</h2>
               {data.comments.length === 0 ? (
-                <p className="text-[12px] text-[#5B635B]">No comments recorded yet.</p>
+                <p className="text-[12px] text-link-text-muted">No comments recorded yet.</p>
               ) : (
-                <div className="divide-y divide-[#ECEEEC] border border-[#E2E5E2] rounded-md bg-[#FAFAFA]">
+                <div className="divide-y divide-link-border-subtle border border-link-border rounded-md bg-link-surface-alt">
                   {data.comments.map((c) => (
                     <div key={c.id} className="p-3 text-[13px]">
-                      <div className="flex items-center justify-between gap-2 text-[12px] text-[#5B635B] mb-1">
-                        <span className="font-semibold text-[#1E241E]">
+                      <div className="flex items-center justify-between gap-2 text-[12px] text-link-text-muted mb-1">
+                        <span className="font-semibold text-link-text-strong">
                           {c.author_name}{' '}
-                          <span className="font-normal text-[#5B635B] capitalize">
+                          <span className="font-normal text-link-text-muted capitalize">
                             · {c.comment_type.replace('_', ' ')}
                           </span>
                         </span>
                         <span className="link-code">{formatDateTime(c.created_at)}</span>
                       </div>
-                      <p className="text-[#424242] leading-relaxed">{c.body}</p>
+                      <p className="text-link-text leading-relaxed">{c.body}</p>
                     </div>
                   ))}
                 </div>
@@ -962,23 +962,23 @@ export function RequestDetailPage({ requestId, onNavigate }: { requestId: number
           </div>
         }
         secondary={
-          <div className="divide-y divide-[#E2E5E2] text-[12px]">
+          <div className="divide-y divide-link-border text-[12px]">
             <section className="p-4 space-y-2.5">
               <div>
                 <h2 className="link-section-title">Workflow &amp; SLA Controls</h2>
                 <p className="link-meta mt-0.5">Routing, assignment &amp; resolution</p>
               </div>
-              <dl className="divide-y divide-[#ECEEEC] pt-1">
+              <dl className="divide-y divide-link-border-subtle pt-1">
                 <div className="py-2 flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B]">Status</dt>
+                  <dt className="text-link-text-muted">Status</dt>
                   <dd><StatusDot status={r.status} /></dd>
                 </div>
                 <div className="py-2 flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B]">Priority</dt>
+                  <dt className="text-link-text-muted">Priority</dt>
                   <dd><PriorityText priority={r.priority} /></dd>
                 </div>
                 <div className="py-2 flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B]">Deadline</dt>
+                  <dt className="text-link-text-muted">Deadline</dt>
                   <dd><DeadlineLabel date={r.deadline} status={r.status} /></dd>
                 </div>
               </dl>
@@ -1016,7 +1016,7 @@ export function RequestDetailPage({ requestId, onNavigate }: { requestId: number
                 <button
                   type="button"
                   onClick={() => runTransition('reject')}
-                  className={`${secondaryBtnClass} text-[#B91C1C] hover:border-[#FECACA] hover:bg-[#FEF2F2]`}
+                  className={`${secondaryBtnClass} text-link-danger hover:border-link-danger-border hover:bg-link-danger-bg`}
                 >
                   Reject
                 </button>

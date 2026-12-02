@@ -3,6 +3,8 @@ import { KeyRound, ShieldCheck, Smartphone } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useFeedback } from '../context/FeedbackContext.tsx';
 import { ApiError, apiDelete, apiGet, apiPatch, apiPost, apiPut } from '../lib/api.ts';
+import { getStaffTheme, type StaffThemeId } from '../lib/staffThemes.ts';
+import { StaffThemeGallery } from '../components/layout/StaffThemePicker.tsx';
 import {
   ErrorBanner,
   formatDateTime,
@@ -20,7 +22,7 @@ import {
 /* -------------------------------------------------------------------------- */
 
 export function ProfilePreferencesPage() {
-  const { user, preferences, refreshProfile } = useAuth();
+  const { user, preferences, staffTheme, setStaffTheme, refreshProfile } = useAuth();
   const feedback = useFeedback();
 
   const [fullName, setFullName] = useState(user?.fullName || '');
@@ -39,6 +41,7 @@ export function ProfilePreferencesPage() {
   const [inAppNotif, setInAppNotif] = useState(Boolean(preferences?.in_app_notifications ?? 1));
   const [digestFreq, setDigestFreq] = useState(preferences?.digest_frequency || 'daily');
   const [compactTables, setCompactTables] = useState(Boolean(preferences?.compact_tables ?? 0));
+  const [savingTheme, setSavingTheme] = useState(false);
 
   const [sessions, setSessions] = useState<Array<{ id: number; device_label: string; ip_address: string; last_active_at: string; isCurrent: boolean }>>([]);
   const [loginHistory, setLoginHistory] = useState<Array<{ id: number; success: number; failure_reason: string; ip_address: string; mfa_used: number; created_at: string }>>([]);
@@ -76,6 +79,20 @@ export function ProfilePreferencesPage() {
       setCompactTables(Boolean(preferences.compact_tables));
     }
   }, [user, preferences]);
+
+  const handleThemeChange = async (themeId: StaffThemeId) => {
+    setError('');
+    setSavingTheme(true);
+    try {
+      await setStaffTheme(themeId);
+      const chosen = getStaffTheme(themeId);
+      feedback.success(`Workspace theme updated to ${chosen.name}.`);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Unable to save workspace theme.');
+    } finally {
+      setSavingTheme(false);
+    }
+  };
 
   const saveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -151,6 +168,7 @@ export function ProfilePreferencesPage() {
       inAppNotifications: inAppNotif,
       digestFrequency: digestFreq,
       compactTables,
+      theme: staffTheme,
     });
     await refreshProfile();
     setNotice('Notification and workspace preferences saved.');
@@ -173,26 +191,39 @@ export function ProfilePreferencesPage() {
     }
   };
 
+  const currentThemeDef = getStaffTheme(staffTheme);
+
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Profile, Security & Preferences"
-        subtitle="Manage your contact details, password rotation, TOTP authenticator MFA, active sessions, and notification preferences."
+        title="Profile, Theme & Security"
+        subtitle="Personalize your staff workspace theme, contact details, password rotation, TOTP authenticator MFA, active sessions, and notification preferences."
       />
 
       {error && <ErrorBanner message={error} />}
       {notice && (
-        <div className="px-4 py-2.5 rounded-md bg-[#EEF7EA] border border-[#C5E1B8] text-sm text-[#2E7D32]">
+        <div className="px-4 py-2.5 rounded-md bg-link-success-bg border border-link-success-border text-sm text-link-success">
           {notice}
         </div>
       )}
 
+      <Panel
+        title="Workspace Theme"
+        subtitle={`Currently using ${currentThemeDef.name} (${currentThemeDef.mode === 'dark' ? 'Dark' : 'Light'}). Themes apply to your internal staff workspace and sync across sessions without changing the public Member Portal.`}
+      >
+        <StaffThemeGallery
+          activeTheme={staffTheme}
+          saving={savingTheme}
+          onSelectTheme={(id) => void handleThemeChange(id)}
+        />
+      </Panel>
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Panel title="Profile Details">
           <form onSubmit={saveProfile} className="space-y-4">
-            <div className="text-xs text-[#6B726B]">
-              Employee Code: <span className="font-mono text-[#1E241E]">{user?.employeeCode}</span> · Role:{' '}
-              <span className="font-medium text-[#1E241E]">{user?.roleName}</span>
+            <div className="text-xs text-link-text-muted">
+              Employee Code: <span className="font-mono text-link-text-strong">{user?.employeeCode}</span> · Role:{' '}
+              <span className="font-medium text-link-text-strong">{user?.roleName}</span>
             </div>
             <div>
               <label className={labelClass}>Full Name</label>
@@ -233,8 +264,8 @@ export function ProfilePreferencesPage() {
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm">
-                <Smartphone className="w-4 h-4 text-[#2E7D32]" />
-                <span className="font-medium text-[#1E241E]">Authenticator App Status</span>
+                <Smartphone className="w-4 h-4 text-link-deep" />
+                <span className="font-medium text-link-text-strong">Authenticator App Status</span>
               </div>
               <StatusIndicator status={user?.mfaEnabled ? 'active' : 'pending'} />
             </div>
@@ -247,15 +278,15 @@ export function ProfilePreferencesPage() {
             )}
 
             {mfaSetup && (
-              <form onSubmit={enableMfa} className="space-y-3 border-t border-[#ECEEEC] pt-3">
-                <p className="text-xs text-[#424242]">
+              <form onSubmit={enableMfa} className="space-y-3 border-t border-link-border-subtle pt-3">
+                <p className="text-xs text-link-text">
                   Scan this QR code in Google Authenticator, Microsoft Authenticator, or 1Password, then enter the 6-digit code.
                 </p>
                 <div className="flex items-center gap-4">
-                  <img src={mfaSetup.qrDataUrl} alt="MFA Setup QR Code" className="w-32 h-32 border border-[#DCDCDC] rounded" />
+                  <img src={mfaSetup.qrDataUrl} alt="MFA Setup QR Code" className="w-32 h-32 border border-link-border-strong rounded bg-white p-1" />
                   <div className="text-xs space-y-1">
-                    <p className="text-[#6B726B]">Manual Setup Secret:</p>
-                    <p className="font-mono bg-[#F5F5F5] px-2 py-1 rounded break-all">{mfaSetup.secret}</p>
+                    <p className="text-link-text-muted">Manual Setup Secret:</p>
+                    <p className="font-mono bg-link-canvas px-2 py-1 rounded break-all text-link-text-strong">{mfaSetup.secret}</p>
                   </div>
                 </div>
                 <div className="flex gap-2">
@@ -274,20 +305,20 @@ export function ProfilePreferencesPage() {
             )}
 
             {backupCodes.length > 0 && (
-              <div className="p-3.5 rounded bg-[#FFFBEB] border border-[#FDE68A] space-y-2">
-                <p className="text-xs font-semibold text-[#B45309]">
+              <div className="p-3.5 rounded bg-link-warning-bg border border-link-warning-border space-y-2">
+                <p className="text-xs font-semibold text-link-warning">
                   Save these single-use backup codes securely (shown once):
                 </p>
-                <div className="grid grid-cols-2 gap-1.5 font-mono text-xs text-[#1E241E]">
+                <div className="grid grid-cols-2 gap-1.5 font-mono text-xs text-link-text-strong">
                   {backupCodes.map((c) => (
-                    <span key={c} className="bg-white px-2 py-1 rounded border border-[#FDE68A]">{c}</span>
+                    <span key={c} className="bg-link-surface px-2 py-1 rounded border border-link-warning-border">{c}</span>
                   ))}
                 </div>
               </div>
             )}
 
             {user?.mfaEnabled && (
-              <form onSubmit={disableMfa} className="space-y-3 border-t border-[#ECEEEC] pt-3">
+              <form onSubmit={disableMfa} className="space-y-3 border-t border-link-border-subtle pt-3">
                 <label className={labelClass}>Confirm Password to Disable MFA</label>
                 <div className="flex gap-2">
                   <input
@@ -306,15 +337,15 @@ export function ProfilePreferencesPage() {
 
         <Panel title="Workspace & Notification Preferences">
           <form onSubmit={savePreferences} className="space-y-4">
-            <label className="flex items-center gap-2.5 text-sm text-[#424242]">
+            <label className="flex items-center gap-2.5 text-sm text-link-text">
               <input type="checkbox" checked={inAppNotif} onChange={(e) => setInAppNotif(e.target.checked)} />
               <span>Enable in-app operational notifications</span>
             </label>
-            <label className="flex items-center gap-2.5 text-sm text-[#424242]">
+            <label className="flex items-center gap-2.5 text-sm text-link-text">
               <input type="checkbox" checked={emailNotif} onChange={(e) => setEmailNotif(e.target.checked)} />
               <span>Enable email notifications (when SMTP relay is configured)</span>
             </label>
-            <label className="flex items-center gap-2.5 text-sm text-[#424242]">
+            <label className="flex items-center gap-2.5 text-sm text-link-text">
               <input type="checkbox" checked={compactTables} onChange={(e) => setCompactTables(e.target.checked)} />
               <span>Use compact operational table density</span>
             </label>
@@ -333,14 +364,14 @@ export function ProfilePreferencesPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Panel title="Your Active Sessions">
-          <div className="divide-y divide-[#ECEEEC]">
+          <div className="divide-y divide-link-border-subtle">
             {sessions.map((s) => (
               <div key={s.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                 <div>
-                  <div className="font-medium text-[#1E241E]">
-                    {s.device_label} {s.isCurrent && <span className="text-[#2E7D32]">(Current)</span>}
+                  <div className="font-medium text-link-text-strong">
+                    {s.device_label} {s.isCurrent && <span className="text-link-deep">(Current)</span>}
                   </div>
-                  <div className="text-[#6B726B]">
+                  <div className="text-link-text-muted">
                     IP {s.ip_address} · Last active {formatDateTime(s.last_active_at)}
                   </div>
                 </div>
@@ -348,7 +379,7 @@ export function ProfilePreferencesPage() {
                   <button
                     type="button"
                     onClick={() => void revokeSession(s.id, s.device_label)}
-                    className="text-[#B91C1C] hover:underline font-medium"
+                    className="text-link-danger hover:underline font-medium"
                   >
                     Sign Out Session
                   </button>
@@ -359,18 +390,18 @@ export function ProfilePreferencesPage() {
         </Panel>
 
         <Panel title="Recent Login History">
-          <div className="divide-y divide-[#ECEEEC] max-h-60 overflow-y-auto">
+          <div className="divide-y divide-link-border-subtle max-h-60 overflow-y-auto">
             {loginHistory.map((h) => (
               <div key={h.id} className="py-2 flex items-center justify-between gap-3 text-xs">
                 <div>
-                  <span className={h.success ? 'text-[#2E7D32] font-medium' : 'text-[#B91C1C] font-medium'}>
+                  <span className={h.success ? 'text-link-success font-medium' : 'text-link-danger font-medium'}>
                     {h.success ? 'Successful Sign-In' : `Failed: ${h.failure_reason}`}
                   </span>
-                  <div className="text-[#6B726B]">
+                  <div className="text-link-text-muted">
                     IP {h.ip_address} {h.mfa_used ? '· MFA Verified' : ''}
                   </div>
                 </div>
-                <span className="text-[#6B726B] shrink-0">{formatDateTime(h.created_at)}</span>
+                <span className="text-link-text-muted shrink-0">{formatDateTime(h.created_at)}</span>
               </div>
             ))}
           </div>
