@@ -522,7 +522,7 @@ export function WebContentManagerPanel({
     <div className="space-y-5">
       {error && <ErrorBanner message={error} onRetry={loadContent} />}
       {notice && (
-        <div className="rounded-xl bg-[#EEF7EA] border border-[#C5E1B8] px-4 py-3 text-xs text-[#2E7D32] flex items-center justify-between gap-3">
+        <div className="rounded-xl bg-link-tint border border-link-tint-border px-4 py-3 text-xs text-link-deep flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 font-medium">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{notice}</span>
@@ -530,7 +530,7 @@ export function WebContentManagerPanel({
           <button
             type="button"
             onClick={() => setNotice('')}
-            className="text-[#2E7D32] hover:underline whitespace-nowrap"
+            className="text-link-deep hover:underline whitespace-nowrap"
           >
             Dismiss
           </button>
@@ -539,14 +539,14 @@ export function WebContentManagerPanel({
 
       {/* Sub-navigation inside Web Content Manager */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-white border border-[#E2E5E2]">
+        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-link-surface border border-link-border">
           <button
             type="button"
             onClick={() => setSubTab('homepage')}
             className={`min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
               subTab === 'homepage'
-                ? 'bg-[#2E7D32] text-white'
-                : 'text-[#424242] hover:bg-[#F5F7F5]'
+                ? 'bg-link-accent-bg text-white'
+                : 'text-link-text hover:bg-link-surface-hover'
             }`}
           >
             <LayoutTemplate className="w-3.5 h-3.5" />
@@ -557,8 +557,8 @@ export function WebContentManagerPanel({
             onClick={() => setSubTab('media')}
             className={`min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
               subTab === 'media'
-                ? 'bg-[#2E7D32] text-white'
-                : 'text-[#424242] hover:bg-[#F5F7F5]'
+                ? 'bg-link-accent-bg text-white'
+                : 'text-link-text hover:bg-link-surface-hover'
             }`}
           >
             <ImageIcon className="w-3.5 h-3.5" />
@@ -570,8 +570,8 @@ export function WebContentManagerPanel({
             onClick={() => setSubTab('announcements')}
             className={`min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
               subTab === 'announcements'
-                ? 'bg-[#2E7D32] text-white'
-                : 'text-[#424242] hover:bg-[#F5F7F5]'
+                ? 'bg-link-accent-bg text-white'
+                : 'text-link-text hover:bg-link-surface-hover'
             }`}
           >
             <Megaphone className="w-3.5 h-3.5" />
@@ -583,8 +583,8 @@ export function WebContentManagerPanel({
             onClick={() => setSubTab('help')}
             className={`min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
               subTab === 'help'
-                ? 'bg-[#2E7D32] text-white'
-                : 'text-[#424242] hover:bg-[#F5F7F5]'
+                ? 'bg-link-accent-bg text-white'
+                : 'text-link-text hover:bg-link-surface-hover'
             }`}
           >
             <BookOpen className="w-3.5 h-3.5" />
@@ -596,8 +596,8 @@ export function WebContentManagerPanel({
             onClick={() => setSubTab('seo')}
             className={`min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
               subTab === 'seo'
-                ? 'bg-[#2E7D32] text-white'
-                : 'text-[#424242] hover:bg-[#F5F7F5]'
+                ? 'bg-link-accent-bg text-white'
+                : 'text-link-text hover:bg-link-surface-hover'
             }`}
           >
             <Globe className="w-3.5 h-3.5" />
@@ -628,9 +628,9 @@ export function WebContentManagerPanel({
       {/* SUB-TAB 1: HOMEPAGE VISUAL CONTENT EDITOR */}
       {subTab === 'homepage' && (
         <form onSubmit={handleSaveSiteContent} className="space-y-5">
-          <div className="rounded-xl bg-white border border-[#E2E5E2] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="text-xs text-[#616961]">
-              <p className="font-semibold text-[#1E241E]">Public Portal Homepage Content</p>
+          <div className="rounded-xl bg-link-surface border border-link-border px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-xs text-link-text-muted">
+              <p className="font-semibold text-link-text-strong">Public Portal Homepage Content</p>
               <p className="mt-0.5">
                 {siteUpdatedAt
                   ? `Last published ${formatDateTime(siteUpdatedAt)}`
@@ -648,8 +648,8 @@ export function WebContentManagerPanel({
                   <span>Reset Defaults</span>
                 </button>
               ) : (
-                <div className="inline-flex items-center gap-1.5 bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-2.5 py-1 text-xs">
-                  <span className="text-[#991B1B] font-medium">Restore defaults?</span>
+                <div className="inline-flex items-center gap-1.5 bg-link-danger-bg border border-link-danger-border rounded-lg px-2.5 py-1 text-xs">
+                  <span className="text-link-danger font-medium">Restore defaults?</span>
                   <button
                     type="button"
                     disabled={savingSite}
@@ -661,7 +661,7 @@ export function WebContentManagerPanel({
                   <button
                     type="button"
                     onClick={() => setConfirmResetSite(false)}
-                    className="px-2 py-1 rounded text-[#424242] hover:bg-white"
+                    className="px-2 py-1 rounded text-link-text hover:bg-link-surface"
                   >
                     Cancel
                   </button>
@@ -804,10 +804,10 @@ export function WebContentManagerPanel({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-3 border-t border-[#ECEEEC]">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 pt-3 border-t border-link-border-subtle">
                 {/* Loans Card */}
-                <div className="space-y-3 rounded-xl bg-[#FAFAFA] border border-[#ECEEEC] p-4">
-                  <p className="text-xs font-semibold text-[#2E7D32]">Card 01 · Credit &amp; Loans</p>
+                <div className="space-y-3 rounded-xl bg-link-surface-alt border border-link-border-subtle p-4">
+                  <p className="text-xs font-semibold text-link-deep">Card 01 · Credit &amp; Loans</p>
                   <div>
                     <label className={labelClass}>Title</label>
                     <input
@@ -855,8 +855,8 @@ export function WebContentManagerPanel({
                 </div>
 
                 {/* Savings Card */}
-                <div className="space-y-3 rounded-xl bg-[#FAFAFA] border border-[#ECEEEC] p-4">
-                  <p className="text-xs font-semibold text-[#2E7D32]">Card 02 · Savings &amp; Equity</p>
+                <div className="space-y-3 rounded-xl bg-link-surface-alt border border-link-border-subtle p-4">
+                  <p className="text-xs font-semibold text-link-deep">Card 02 · Savings &amp; Equity</p>
                   <div>
                     <label className={labelClass}>Title</label>
                     <input
@@ -904,8 +904,8 @@ export function WebContentManagerPanel({
                 </div>
 
                 {/* Dormitel Card */}
-                <div className="space-y-3 rounded-xl bg-[#FAFAFA] border border-[#ECEEEC] p-4">
-                  <p className="text-xs font-semibold text-[#2E7D32]">Card 03 · Dormitel Hospitality</p>
+                <div className="space-y-3 rounded-xl bg-link-surface-alt border border-link-border-subtle p-4">
+                  <p className="text-xs font-semibold text-link-deep">Card 03 · Dormitel Hospitality</p>
                   <div>
                     <label className={labelClass}>Title</label>
                     <input
@@ -954,9 +954,9 @@ export function WebContentManagerPanel({
               </div>
 
               {/* Card 04: Membership Requirements Checklist */}
-              <div className="pt-4 border-t border-[#ECEEEC] space-y-3">
+              <div className="pt-4 border-t border-link-border-subtle space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="text-xs font-semibold text-[#2E7D32]">Card 04 · PMES &amp; Membership Requirements Checklist</p>
+                  <p className="text-xs font-semibold text-link-deep">Card 04 · PMES &amp; Membership Requirements Checklist</p>
                   <button
                     type="button"
                     disabled={siteContent.services.membershipRequirements.length >= 12}
@@ -1014,7 +1014,7 @@ export function WebContentManagerPanel({
                   {siteContent.services.membershipRequirements.map((req, idx) => (
                     <div
                       key={idx}
-                      className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center rounded-lg bg-[#FAFAFA] border border-[#ECEEEC] p-2.5"
+                      className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center rounded-lg bg-link-surface-alt border border-link-border-subtle p-2.5"
                     >
                       <div className="sm:col-span-5">
                         <input
@@ -1063,7 +1063,7 @@ export function WebContentManagerPanel({
                             }))
                           }
                           aria-label="Remove requirement"
-                          className="p-2 rounded-lg text-[#991B1B] hover:bg-[#FEF2F2] disabled:opacity-35"
+                          className="p-2 rounded-lg text-link-danger hover:bg-link-danger-bg disabled:opacity-35"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1132,7 +1132,7 @@ export function WebContentManagerPanel({
                           about: { ...prev.about, mission: [...prev.about.mission, ''] },
                         }))
                       }
-                      className="text-xs font-semibold text-[#2E7D32] hover:underline inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-link-deep hover:underline inline-flex items-center gap-1"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Mission Line</span>
@@ -1166,7 +1166,7 @@ export function WebContentManagerPanel({
                           }))
                         }
                         aria-label="Remove mission statement"
-                        className="p-2 rounded-lg text-[#991B1B] hover:bg-[#FEF2F2] disabled:opacity-35 shrink-0"
+                        className="p-2 rounded-lg text-link-danger hover:bg-link-danger-bg disabled:opacity-35 shrink-0"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -1243,7 +1243,7 @@ export function WebContentManagerPanel({
                     className={inputClass}
                   />
                 </div>
-                <div className="space-y-2 pt-2 border-t border-[#ECEEEC]">
+                <div className="space-y-2 pt-2 border-t border-link-border-subtle">
                   <div className="flex items-center justify-between">
                     <label className={labelClass}>Satellite Offices</label>
                     <button
@@ -1258,7 +1258,7 @@ export function WebContentManagerPanel({
                           },
                         }))
                       }
-                      className="text-xs font-semibold text-[#2E7D32] hover:underline inline-flex items-center gap-1"
+                      className="text-xs font-semibold text-link-deep hover:underline inline-flex items-center gap-1"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Satellite Office</span>
@@ -1310,7 +1310,7 @@ export function WebContentManagerPanel({
                             }))
                           }
                           aria-label="Remove satellite office"
-                          className="p-2 rounded-lg text-[#991B1B] hover:bg-[#FEF2F2]"
+                          className="p-2 rounded-lg text-link-danger hover:bg-link-danger-bg"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1350,9 +1350,9 @@ export function WebContentManagerPanel({
                   return (
                     <div
                       key={slot.key}
-                      className="rounded-xl border border-[#E2E5E2] bg-[#FAFBF9] overflow-hidden flex flex-col justify-between"
+                      className="rounded-xl border border-link-border bg-[#FAFBF9] overflow-hidden flex flex-col justify-between"
                     >
-                      <div className="aspect-[16/10] w-full bg-[#ECEEEC] relative overflow-hidden">
+                      <div className="aspect-[16/10] w-full bg-link-border-subtle relative overflow-hidden">
                         <img
                           src={previewSrc}
                           alt={slot.title}
@@ -1363,24 +1363,24 @@ export function WebContentManagerPanel({
                       <div className="p-3.5 space-y-3 flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <p className="text-xs font-bold text-[#1E241E]">{slot.title}</p>
+                            <p className="text-xs font-bold text-link-text-strong">{slot.title}</p>
                             <span
                               className={`text-[11px] font-medium ${
-                                currentUrl ? 'text-[#2E7D32]' : 'text-[#6B726B]'
+                                currentUrl ? 'text-link-deep' : 'text-link-text-muted'
                               }`}
                             >
                               {currentUrl ? 'Custom Photo' : 'Default'}
                             </span>
                           </div>
-                          <p className="text-[11px] text-[#616961] mt-1 leading-relaxed">
+                          <p className="text-[11px] text-link-text-muted mt-1 leading-relaxed">
                             {slot.description}
                           </p>
                         </div>
 
-                        <div className="space-y-2 pt-2 border-t border-[#ECEEEC]">
+                        <div className="space-y-2 pt-2 border-t border-link-border-subtle">
                           <div className="flex flex-wrap items-center gap-2">
                             <label
-                              className={`min-h-[34px] px-3 py-1.5 rounded-lg bg-[#2E7D32] hover:bg-[#246628] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                              className={`min-h-[34px] px-3 py-1.5 rounded-lg bg-link-accent-bg hover:bg-link-accent-hover text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                                 isUploading ? 'opacity-60 pointer-events-none' : ''
                               }`}
                             >
@@ -1403,7 +1403,7 @@ export function WebContentManagerPanel({
                                 type="button"
                                 disabled={savingSite}
                                 onClick={() => void handleAssignMediaToSlot('', slot.key, slot.title)}
-                                className="min-h-[34px] px-2.5 py-1.5 rounded-lg border border-[#DCDCDC] bg-white text-xs font-medium text-[#424242] hover:bg-[#F5F7F5]"
+                                className="min-h-[34px] px-2.5 py-1.5 rounded-lg border border-link-border-strong bg-link-surface text-xs font-medium text-link-text hover:bg-link-surface-hover"
                               >
                                 Use Default
                               </button>
@@ -1418,7 +1418,7 @@ export function WebContentManagerPanel({
                               onChange={(e) =>
                                 void handleAssignMediaToSlot(e.target.value, slot.key, slot.title)
                               }
-                              className="w-full rounded-lg border border-[#DCDCDC] bg-white px-2.5 py-1.5 text-[11px] text-[#1E241E] focus:outline-none focus:ring-2 focus:ring-[#2E7D32]"
+                              className="w-full rounded-lg border border-link-border-strong bg-link-surface px-2.5 py-1.5 text-[11px] text-link-text-strong focus:outline-none focus:ring-2 focus:ring-link-deep"
                             >
                               <option value="">Official Default Photo</option>
                               {mediaItems.map((m) => (
@@ -1446,7 +1446,7 @@ export function WebContentManagerPanel({
             title="CMS Media Library"
             subtitle="Upload verified JPG, PNG, or WebP photos (max 5 MB) for the QPSTEMPC public homepage and Dormitel showcase."
           >
-            <div className="flex flex-col sm:flex-row sm:items-end gap-3 pb-4 mb-4 border-b border-[#ECEEEC]">
+            <div className="flex flex-col sm:flex-row sm:items-end gap-3 pb-4 mb-4 border-b border-link-border-subtle">
               <div className="flex-1">
                 <label className={labelClass}>Image Description / Alt Text (Optional)</label>
                 <input
@@ -1494,9 +1494,9 @@ export function WebContentManagerPanel({
                   return (
                     <div
                       key={asset.id}
-                      className="rounded-xl border border-[#E2E5E2] bg-white overflow-hidden flex flex-col justify-between"
+                      className="rounded-xl border border-link-border bg-link-surface overflow-hidden flex flex-col justify-between"
                     >
-                      <div className="aspect-[16/10] w-full bg-[#ECEEEC] relative overflow-hidden">
+                      <div className="aspect-[16/10] w-full bg-link-border-subtle relative overflow-hidden">
                         <img
                           src={asset.url}
                           alt={asset.altText || asset.originalFilename}
@@ -1506,23 +1506,23 @@ export function WebContentManagerPanel({
                       </div>
                       <div className="p-3.5 space-y-2.5 text-xs flex-1 flex flex-col justify-between">
                         <div className="space-y-1">
-                          <p className="font-semibold text-[#1E241E] truncate" title={asset.originalFilename}>
+                          <p className="font-semibold text-link-text-strong truncate" title={asset.originalFilename}>
                             {asset.originalFilename}
                           </p>
                           {asset.altText && (
-                            <p className="text-[11px] text-[#424242] line-clamp-2">{asset.altText}</p>
+                            <p className="text-[11px] text-link-text line-clamp-2">{asset.altText}</p>
                           )}
-                          <p className="text-[11px] text-[#616961] font-mono tabular-nums">
+                          <p className="text-[11px] text-link-text-muted font-mono tabular-nums">
                             {formatFileSize(asset.fileSize)} · {formatDateTime(asset.createdAt)}
                           </p>
                           {activeSlots.length > 0 && (
-                            <p className="text-[11px] font-semibold text-[#2E7D32]">
+                            <p className="text-[11px] font-semibold text-link-deep">
                               Active on: {activeSlots.map((s) => s.title.replace(' Photo', '')).join(', ')}
                             </p>
                           )}
                         </div>
 
-                        <div className="pt-2.5 border-t border-[#ECEEEC] space-y-2">
+                        <div className="pt-2.5 border-t border-link-border-subtle space-y-2">
                           <div className="flex flex-wrap items-center gap-1.5">
                             {MEDIA_SLOTS.map((slot) => {
                               const assigned = siteContent.media?.[slot.key] === asset.url;
@@ -1542,8 +1542,8 @@ export function WebContentManagerPanel({
                                   }
                                   className={`px-2 py-1 rounded-md border text-[11px] font-semibold transition-colors ${
                                     assigned
-                                      ? 'bg-[#EEF7EA] border-[#C5E1B8] text-[#2E7D32]'
-                                      : 'bg-white border-[#DCDCDC] text-[#424242] hover:border-[#2E7D32] hover:text-[#2E7D32]'
+                                      ? 'bg-link-tint border-link-tint-border text-link-deep'
+                                      : 'bg-link-surface border-link-border-strong text-link-text hover:border-link-deep hover:text-link-deep'
                                   }`}
                                 >
                                   {assigned ? `Active: ${shortLabel.replace('Set ', '')}` : shortLabel}
@@ -1557,13 +1557,13 @@ export function WebContentManagerPanel({
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteMediaId(asset.id)}
-                                className="px-2.5 py-1 rounded-lg border border-[#FECACA] bg-white text-[11px] font-medium text-[#B91C1C] hover:bg-[#FEF2F2] inline-flex items-center gap-1"
+                                className="px-2.5 py-1 rounded-lg border border-link-danger-border bg-link-surface text-[11px] font-medium text-link-danger hover:bg-link-danger-bg inline-flex items-center gap-1"
                               >
                                 <Trash2 className="w-3 h-3" />
                                 <span>Delete</span>
                               </button>
                             ) : (
-                              <div className="inline-flex items-center gap-1 bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-2 py-1">
+                              <div className="inline-flex items-center gap-1 bg-link-danger-bg border border-link-danger-border rounded-lg px-2 py-1">
                                 <button
                                   type="button"
                                   disabled={busyRowKey === `media-del-${asset.id}`}
@@ -1575,7 +1575,7 @@ export function WebContentManagerPanel({
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteMediaId(null)}
-                                  className="px-1.5 py-0.5 text-[#424242]"
+                                  className="px-1.5 py-0.5 text-link-text"
                                 >
                                   Cancel
                                 </button>
@@ -1611,7 +1611,7 @@ export function WebContentManagerPanel({
               description="Publish your first cooperative bulletin to notify members and display it on the public homepage."
             />
           ) : (
-            <div className="divide-y divide-[#ECEEEC] text-xs">
+            <div className="divide-y divide-link-border-subtle text-xs">
               {announcements.map((a) => {
                 const isPublished = a.approval_status === 'published';
                 const isDeleting = confirmDeleteAnnId === a.id;
@@ -1623,13 +1623,13 @@ export function WebContentManagerPanel({
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         {Boolean(a.is_pinned) && (
-                          <Pin className="w-3.5 h-3.5 text-[#2E7D32] shrink-0" aria-label="Pinned" />
+                          <Pin className="w-3.5 h-3.5 text-link-deep shrink-0" aria-label="Pinned" />
                         )}
-                        <p className="text-sm font-semibold text-[#1E241E]">{a.title}</p>
+                        <p className="text-sm font-semibold text-link-text-strong">{a.title}</p>
                         <StatusIndicator status={a.approval_status} />
                       </div>
-                      {a.summary && <p className="text-[#424242] leading-relaxed">{a.summary}</p>}
-                      <p className="text-[11px] text-[#616961]">
+                      {a.summary && <p className="text-link-text leading-relaxed">{a.summary}</p>}
+                      <p className="text-[11px] text-link-text-muted">
                         Priority: <span className="capitalize font-medium">{a.priority}</span> · Audience:{' '}
                         <span className="font-medium">
                           {a.audience === 'verified_members' ? 'Verified Members Only' : 'All Visitors & Members'}
@@ -1643,7 +1643,7 @@ export function WebContentManagerPanel({
                         type="button"
                         disabled={busyRowKey === `ann-${a.id}`}
                         onClick={() => void handleToggleAnnouncementStatus(a)}
-                        className="px-2.5 py-1.5 rounded-lg border border-[#DCDCDC] bg-white text-[#424242] hover:bg-[#F5F7F5] inline-flex items-center gap-1 whitespace-nowrap"
+                        className="px-2.5 py-1.5 rounded-lg border border-link-border-strong bg-link-surface text-link-text hover:bg-link-surface-hover inline-flex items-center gap-1 whitespace-nowrap"
                       >
                         {isPublished ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                         <span>{isPublished ? 'Unpublish' : 'Publish'}</span>
@@ -1651,7 +1651,7 @@ export function WebContentManagerPanel({
                       <button
                         type="button"
                         onClick={() => openEditAnnouncement(a)}
-                        className="px-2.5 py-1.5 rounded-lg border border-[#DCDCDC] bg-white text-[#1E241E] hover:border-[#2E7D32] hover:text-[#2E7D32] inline-flex items-center gap-1 whitespace-nowrap"
+                        className="px-2.5 py-1.5 rounded-lg border border-link-border-strong bg-link-surface text-link-text-strong hover:border-link-deep hover:text-link-deep inline-flex items-center gap-1 whitespace-nowrap"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                         <span>Edit</span>
@@ -1660,13 +1660,13 @@ export function WebContentManagerPanel({
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteAnnId(a.id)}
-                          className="px-2.5 py-1.5 rounded-lg border border-[#FECACA] bg-white text-[#B91C1C] hover:bg-[#FEF2F2] inline-flex items-center gap-1 whitespace-nowrap"
+                          className="px-2.5 py-1.5 rounded-lg border border-link-danger-border bg-link-surface text-link-danger hover:bg-link-danger-bg inline-flex items-center gap-1 whitespace-nowrap"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>Delete</span>
                         </button>
                       ) : (
-                        <div className="inline-flex items-center gap-1 bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-2 py-1">
+                        <div className="inline-flex items-center gap-1 bg-link-danger-bg border border-link-danger-border rounded-lg px-2 py-1">
                           <button
                             type="button"
                             disabled={busyRowKey === `ann-del-${a.id}`}
@@ -1678,7 +1678,7 @@ export function WebContentManagerPanel({
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteAnnId(null)}
-                            className="px-1.5 py-0.5 text-[#424242]"
+                            className="px-1.5 py-0.5 text-link-text"
                           >
                             Cancel
                           </button>
@@ -1711,7 +1711,7 @@ export function WebContentManagerPanel({
               description="Add FAQs and member guides to answer common questions about loans, collections, membership, and Dormitel stays."
             />
           ) : (
-            <div className="divide-y divide-[#ECEEEC] text-xs">
+            <div className="divide-y divide-link-border-subtle text-xs">
               {helpArticles.map((h) => {
                 const isPublished = h.approval_status === 'published';
                 const isDeleting = confirmDeleteHelpId === h.id;
@@ -1722,12 +1722,12 @@ export function WebContentManagerPanel({
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-sm font-semibold text-[#1E241E]">{h.title}</p>
+                        <p className="text-sm font-semibold text-link-text-strong">{h.title}</p>
                         <StatusIndicator status={h.approval_status} />
                       </div>
-                      {h.summary && <p className="text-[#424242] leading-relaxed">{h.summary}</p>}
-                      <p className="text-[11px] text-[#616961]">
-                        Topic: <span className="font-medium text-[#1E241E]">{h.category}</span> · Type:{' '}
+                      {h.summary && <p className="text-link-text leading-relaxed">{h.summary}</p>}
+                      <p className="text-[11px] text-link-text-muted">
+                        Topic: <span className="font-medium text-link-text-strong">{h.category}</span> · Type:{' '}
                         <span className="uppercase font-medium">{h.article_type}</span> · Order:{' '}
                         <span className="font-mono tabular-nums">#{h.sort_order}</span> ·{' '}
                         <span>{h.is_public ? 'Public' : 'Signed-in Members Only'}</span>
@@ -1739,7 +1739,7 @@ export function WebContentManagerPanel({
                         type="button"
                         disabled={busyRowKey === `help-${h.id}`}
                         onClick={() => void handleToggleHelpStatus(h)}
-                        className="px-2.5 py-1.5 rounded-lg border border-[#DCDCDC] bg-white text-[#424242] hover:bg-[#F5F7F5] inline-flex items-center gap-1 whitespace-nowrap"
+                        className="px-2.5 py-1.5 rounded-lg border border-link-border-strong bg-link-surface text-link-text hover:bg-link-surface-hover inline-flex items-center gap-1 whitespace-nowrap"
                       >
                         {isPublished ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                         <span>{isPublished ? 'Unpublish' : 'Publish'}</span>
@@ -1747,7 +1747,7 @@ export function WebContentManagerPanel({
                       <button
                         type="button"
                         onClick={() => openEditHelp(h)}
-                        className="px-2.5 py-1.5 rounded-lg border border-[#DCDCDC] bg-white text-[#1E241E] hover:border-[#2E7D32] hover:text-[#2E7D32] inline-flex items-center gap-1 whitespace-nowrap"
+                        className="px-2.5 py-1.5 rounded-lg border border-link-border-strong bg-link-surface text-link-text-strong hover:border-link-deep hover:text-link-deep inline-flex items-center gap-1 whitespace-nowrap"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                         <span>Edit</span>
@@ -1756,13 +1756,13 @@ export function WebContentManagerPanel({
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteHelpId(h.id)}
-                          className="px-2.5 py-1.5 rounded-lg border border-[#FECACA] bg-white text-[#B91C1C] hover:bg-[#FEF2F2] inline-flex items-center gap-1 whitespace-nowrap"
+                          className="px-2.5 py-1.5 rounded-lg border border-link-danger-border bg-link-surface text-link-danger hover:bg-link-danger-bg inline-flex items-center gap-1 whitespace-nowrap"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>Delete</span>
                         </button>
                       ) : (
-                        <div className="inline-flex items-center gap-1 bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-2 py-1">
+                        <div className="inline-flex items-center gap-1 bg-link-danger-bg border border-link-danger-border rounded-lg px-2 py-1">
                           <button
                             type="button"
                             disabled={busyRowKey === `help-del-${h.id}`}
@@ -1774,7 +1774,7 @@ export function WebContentManagerPanel({
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteHelpId(null)}
-                            className="px-1.5 py-0.5 text-[#424242]"
+                            className="px-1.5 py-0.5 text-link-text"
                           >
                             Cancel
                           </button>
@@ -1796,27 +1796,27 @@ export function WebContentManagerPanel({
           subtitle="Automatically synced from published public FAQs and announcements. All private internal pages, member messages, and APIs are blocked from indexing."
         >
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4 text-xs">
-            <div className="p-3 rounded-md bg-[#EEF7EA] border border-[#C5E1B8]">
-              <p className="text-[#2E7D32] font-medium">AEO FAQ Schema</p>
-              <p className="text-lg font-semibold text-[#1E241E] tabular-nums mt-0.5">
+            <div className="p-3 rounded-md bg-link-tint border border-link-tint-border">
+              <p className="text-link-deep font-medium">AEO FAQ Schema</p>
+              <p className="text-lg font-semibold text-link-text-strong tabular-nums mt-0.5">
                 {helpArticles.filter((h) => h.approval_status === 'published').length} published
               </p>
             </div>
-            <div className="p-3 rounded-md bg-[#FAFAFA] border border-[#E5E8E5]">
-              <p className="text-[#6B726B] font-medium">GEO Announcements</p>
-              <p className="text-lg font-semibold text-[#1E241E] tabular-nums mt-0.5">
+            <div className="p-3 rounded-md bg-link-surface-alt border border-link-border">
+              <p className="text-link-text-muted font-medium">GEO Announcements</p>
+              <p className="text-lg font-semibold text-link-text-strong tabular-nums mt-0.5">
                 {announcements.filter((a) => a.approval_status === 'published').length} public
               </p>
             </div>
-            <div className="p-3 rounded-md bg-[#FAFAFA] border border-[#E5E8E5]">
-              <p className="text-[#6B726B] font-medium">AI Discovery Files</p>
-              <p className="text-sm font-semibold text-[#2E7D32] mt-1">
+            <div className="p-3 rounded-md bg-link-surface-alt border border-link-border">
+              <p className="text-link-text-muted font-medium">AI Discovery Files</p>
+              <p className="text-sm font-semibold text-link-deep mt-1">
                 /llms.txt &amp; JSON-LD Active
               </p>
             </div>
-            <div className="p-3 rounded-md bg-[#FAFAFA] border border-[#E5E8E5]">
-              <p className="text-[#6B726B] font-medium">Private Route Shield</p>
-              <p className="text-sm font-semibold text-[#2E7D32] mt-1">
+            <div className="p-3 rounded-md bg-link-surface-alt border border-link-border">
+              <p className="text-link-text-muted font-medium">Private Route Shield</p>
+              <p className="text-sm font-semibold text-link-deep mt-1">
                 noindex + robots.txt Active
               </p>
             </div>
@@ -1911,12 +1911,12 @@ export function WebContentManagerPanel({
               </select>
             </div>
           </div>
-          <label className="inline-flex items-center gap-2 text-xs text-[#1E241E] cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs text-link-text-strong cursor-pointer">
             <input
               type="checkbox"
               checked={annPinned}
               onChange={(e) => setAnnPinned(e.target.checked)}
-              className="rounded border-[#C8CEC8] text-[#2E7D32] focus:ring-[#2E7D32]"
+              className="rounded border-link-border-strong text-link-deep focus:ring-link-deep"
             />
             <span>Pin announcement to the top of the board</span>
           </label>
@@ -1930,7 +1930,7 @@ export function WebContentManagerPanel({
               className={inputClass}
             />
           </div>
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#ECEEEC]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-link-border-subtle">
             <button
               type="button"
               disabled={savingAnn}
@@ -2020,12 +2020,12 @@ export function WebContentManagerPanel({
               />
             </div>
           </div>
-          <label className="inline-flex items-center gap-2 text-xs text-[#1E241E] cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs text-link-text-strong cursor-pointer">
             <input
               type="checkbox"
               checked={helpPublic}
               onChange={(e) => setHelpPublic(e.target.checked)}
-              className="rounded border-[#C8CEC8] text-[#2E7D32] focus:ring-[#2E7D32]"
+              className="rounded border-link-border-strong text-link-deep focus:ring-link-deep"
             />
             <span>Visible to public visitors (uncheck for signed-in members only)</span>
           </label>
@@ -2039,7 +2039,7 @@ export function WebContentManagerPanel({
               className={inputClass}
             />
           </div>
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#ECEEEC]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-link-border-subtle">
             <button
               type="button"
               disabled={savingHelp}

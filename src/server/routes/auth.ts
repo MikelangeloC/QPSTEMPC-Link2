@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import { Router } from 'express';
 import QRCode from 'qrcode';
 import { z } from 'zod';
+import { DEFAULT_STAFF_THEME_ID, STAFF_THEME_IDS } from '../../lib/staffThemes.ts';
 import type { AppConfig } from '../config.ts';
 import type { AppDb } from '../db/connection.ts';
 import { withTransaction } from '../db/connection.ts';
@@ -630,11 +631,22 @@ export function createAuthRouter(db: AppDb, config: AppConfig): Router {
         )
         .get(u.id) as { phone: string; office_location: string; last_login_at: string | null; created_at: string };
 
-      const prefs = db.prepare('SELECT * FROM user_preferences WHERE user_id = ?').get(u.id) || {
-        email_notifications: 1,
-        in_app_notifications: 1,
-        digest_frequency: 'daily',
-        compact_tables: 0,
+      const rawPrefs = db.prepare('SELECT * FROM user_preferences WHERE user_id = ?').get(u.id) as
+        | {
+            email_notifications: number;
+            in_app_notifications: number;
+            digest_frequency: string;
+            compact_tables: number;
+            theme?: string;
+          }
+        | undefined;
+
+      const prefs = {
+        email_notifications: rawPrefs?.email_notifications ?? 1,
+        in_app_notifications: rawPrefs?.in_app_notifications ?? 1,
+        digest_frequency: rawPrefs?.digest_frequency ?? 'daily',
+        compact_tables: rawPrefs?.compact_tables ?? 0,
+        theme: rawPrefs?.theme ?? DEFAULT_STAFF_THEME_ID,
       };
 
       res.json({
@@ -948,28 +960,64 @@ export function createAuthRouter(db: AppDb, config: AppConfig): Router {
         inAppNotifications: z.boolean().optional(),
         digestFrequency: z.enum(['immediate', 'daily', 'weekly']).optional(),
         compactTables: z.boolean().optional(),
+        theme: z.enum(STAFF_THEME_IDS).optional(),
       });
       const input = schema.parse(req.body);
       const u = req.user!;
 
-      db.prepare(
-        `INSERT INTO user_preferences (user_id, email_notifications, in_app_notifications, digest_frequency, compact_tables)
-         VALUES (?, ?, ?, ?, ?)
-         ON CONFLICT(user_id) DO UPDATE SET
-           email_notifications = COALESCE(excluded.email_notifications, user_preferences.email_notifications),
-           in_app_notifications = COALESCE(excluded.in_app_notifications, user_preferences.in_app_notifications),
-           digest_frequency = COALESCE(excluded.digest_frequency, user_preferences.digest_frequency),
-           compact_tables = COALESCE(excluded.compact_tables, user_preferences.compact_tables),
-           updated_at = datetime('now')`
-      ).run(
-        u.id,
-        input.emailNotifications === undefined ? 1 : input.emailNotifications ? 1 : 0,
-        input.inAppNotifications === undefined ? 1 : input.inAppNotifications ? 1 : 0,
-        input.digestFrequency ?? 'daily',
-        input.compactTables === undefined ? 0 : input.compactTables ? 1 : 0
-      );
+      const existing = db.prepare('SELECT * FROM user_preferences WHERE user_id = ?').get(u.id) as
+        | {
+            email_notifications: number;
+            in_app_notifications: number;
+            digest_frequency: string;
+            compact_tables: number;
+            theme?: string;
+          }
+        | undefined;
 
-      res.json({ success: true });
+      const nextEmail =
+        input.emailNotifications === undefined
+          ? (existing?.email_notifications ?? 1)
+          : input.emailNotifications
+            ? 1
+            : 0;
+      const nextInApp =
+        input.inAppNotifications === undefined
+          ? (existing?.in_app_notifications ?? 1)
+          : input.inAppNotifications
+            ? 1
+            : 0;
+      const nextDigest = input.digestFrequency ?? existing?.digest_frequency ?? 'daily';
+      const nextCompact =
+        input.compactTables === undefined
+          ? (existing?.compact_tables ?? 0)
+          : input.compactTables
+            ? 1
+            : 0;
+      const nextTheme = input.theme ?? existing?.theme ?? DEFAULT_STAFF_THEME_ID;
+
+      db.prepare(
+        `INSERT INTO user_preferences (user_id, email_notifications, in_app_notifications, digest_frequency, compact_tables, theme)
+         VALUES (?, ?, ?, ?, ?, ?)
+         ON CONFLICT(user_id) DO UPDATE SET
+           email_notifications = excluded.email_notifications,
+           in_app_notifications = excluded.in_app_notifications,
+           digest_frequency = excluded.digest_frequency,
+           compact_tables = excluded.compact_tables,
+           theme = excluded.theme,
+           updated_at = datetime('now')`
+      ).run(u.id, nextEmail, nextInApp, nextDigest, nextCompact, nextTheme);
+
+      res.json({
+        success: true,
+        preferences: {
+          email_notifications: nextEmail,
+          in_app_notifications: nextInApp,
+          digest_frequency: nextDigest,
+          compact_tables: nextCompact,
+          theme: nextTheme,
+        },
+      });
     })
   );
 

@@ -630,7 +630,7 @@ export function DepartmentWorkspacePage({
 
   const renderRecordsLedger = (title: string, subtitle: string, showLogButton = true) => (
     <div>
-      <div className="px-4 py-3 border-b border-[#E2E5E2] flex flex-wrap md:flex-nowrap items-center justify-between gap-3 bg-[#FAFAFA]">
+      <div className="px-4 py-3 border-b border-link-border flex flex-wrap md:flex-nowrap items-center justify-between gap-3 bg-link-surface-alt">
         <div className="min-w-0 flex-1">
           <h2 className="link-section-title">{title}</h2>
           <p className="link-meta mt-0.5 truncate">{subtitle}</p>
@@ -640,7 +640,7 @@ export function DepartmentWorkspacePage({
             aria-label="Filter records by type"
             value={recordTypeFilter}
             onChange={(e) => setRecordTypeFilter(e.target.value)}
-            className="h-8 px-2.5 text-[12px] bg-white border border-[#CBD2CB] rounded-md text-[#1E241E] focus:outline-none focus:border-[#2E7D32]"
+            className="h-8 px-2.5 text-[12px] bg-link-surface border border-link-border-strong rounded-md text-link-text-strong focus:outline-none focus:border-link-deep"
           >
             <option value="all">All Types ({data.records.length})</option>
             {tmpl.recordTypes.map((rt) => (
@@ -675,7 +675,7 @@ export function DepartmentWorkspacePage({
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[12.5px]">
             <thead>
-              <tr className="border-b border-[#E2E5E2] bg-white text-[12px] text-[#5B635B]">
+              <tr className="border-b border-link-border bg-link-surface text-[12px] text-link-text-muted">
                 <th className="py-2.5 pl-4 pr-3 font-medium whitespace-nowrap">Code</th>
                 <th className="py-2.5 px-3 font-medium whitespace-nowrap">Record & Type</th>
                 <th className="py-2.5 px-3 font-medium whitespace-nowrap">Owner</th>
@@ -683,21 +683,21 @@ export function DepartmentWorkspacePage({
                 <th className="py-2.5 pl-3 pr-4 font-medium text-right whitespace-nowrap">Update</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E5E2]">
+            <tbody className="divide-y divide-link-border">
               {filteredRecords.map((r) => (
-                <tr key={r.id} className="hover:bg-[#F7F9F7] transition-colors">
-                  <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-[#5B635B] whitespace-nowrap align-top">
+                <tr key={r.id} className="hover:bg-link-surface-hover transition-colors">
+                  <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-link-text-muted whitespace-nowrap align-top">
                     {r.record_code}
                   </td>
                   <td className="py-2.5 px-3 align-top min-w-[220px]">
                     <button
                       type="button"
                       onClick={() => setInspectedRecord(r)}
-                      className="font-medium text-[#1E241E] hover:text-[#2E7D32] text-left transition-colors"
+                      className="font-medium text-link-text-strong hover:text-link-deep text-left transition-colors"
                     >
                       {r.title}
                     </button>
-                    <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12px] text-[#5B635B]">
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12px] text-link-text-muted">
                       <span>{r.record_type}</span>
                       {r.reference_code && (
                         <>
@@ -707,7 +707,7 @@ export function DepartmentWorkspacePage({
                       )}
                     </div>
                   </td>
-                  <td className="py-2.5 px-3 whitespace-nowrap text-[#424242] align-top">
+                  <td className="py-2.5 px-3 whitespace-nowrap text-link-text align-top">
                     {r.owner_name}
                   </td>
                   <td className="py-2.5 px-3 whitespace-nowrap align-top">
@@ -718,7 +718,7 @@ export function DepartmentWorkspacePage({
                       aria-label={`Change status for ${r.record_code}`}
                       value={r.status}
                       onChange={(e) => handleUpdateRecordStatus(r.id, e.target.value)}
-                      className="h-7 px-2 text-[12px] border border-[#CBD2CB] rounded-md bg-white text-[#1E241E] focus:border-[#2E7D32] focus:outline-none"
+                      className="h-7 px-2 text-[12px] border border-link-border-strong rounded-md bg-link-surface text-link-text-strong focus:border-link-deep focus:outline-none"
                     >
                       <option value="open">Open</option>
                       <option value="in_progress">In Progress</option>
@@ -739,10 +739,10 @@ export function DepartmentWorkspacePage({
   const renderPrimaryOperations = () => {
     if (dept.code === 'SUP') {
       return (
-        <div className="divide-y divide-[#E2E5E2]">
+        <div className="divide-y divide-link-border">
           {/* Supplies Stock Inventory Ledger */}
           <div>
-            <div className="px-4 py-3 border-b border-[#E2E5E2] flex flex-wrap items-center justify-between gap-2 bg-[#FAFAFA]">
+            <div className="px-4 py-3 border-b border-link-border flex flex-wrap items-center justify-between gap-2 bg-link-surface-alt">
               <div className="min-w-0">
                 <h2 className="link-section-title">Supplies Stock Ledger</h2>
                 <p className="link-meta mt-0.5">
@@ -773,7 +773,7 @@ export function DepartmentWorkspacePage({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-[12.5px]">
                   <thead>
-                    <tr className="border-b border-[#E2E5E2] bg-white text-[12px] text-[#5B635B]">
+                    <tr className="border-b border-link-border bg-link-surface text-[12px] text-link-text-muted">
                       <th className="py-2.5 pl-4 pr-3 font-medium">SKU</th>
                       <th className="py-2.5 px-3 font-medium">Item Name</th>
                       <th className="py-2.5 px-3 font-medium">Category</th>
@@ -782,18 +782,18 @@ export function DepartmentWorkspacePage({
                       <th className="py-2.5 pl-3 pr-4 font-medium">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E5E2]">
+                  <tbody className="divide-y divide-link-border">
                     {data.specialized.suppliesItems.map((it) => (
-                      <tr key={it.id} className="hover:bg-[#F7F9F7] transition-colors">
-                        <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-[#5B635B] whitespace-nowrap">
+                      <tr key={it.id} className="hover:bg-link-surface-hover transition-colors">
+                        <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-link-text-muted whitespace-nowrap">
                           {it.sku}
                         </td>
-                        <td className="py-2.5 px-3 font-medium text-[#1E241E]">{it.name}</td>
-                        <td className="py-2.5 px-3 text-[#424242]">{it.category}</td>
-                        <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-[#1E241E] whitespace-nowrap">
+                        <td className="py-2.5 px-3 font-medium text-link-text-strong">{it.name}</td>
+                        <td className="py-2.5 px-3 text-link-text">{it.category}</td>
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-link-text-strong whitespace-nowrap">
                           {it.current_stock} {it.unit}
                         </td>
-                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-[#5B635B] whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-right font-mono tabular-nums text-link-text-muted whitespace-nowrap">
                           {it.reorder_level}
                         </td>
                         <td className="py-2.5 pl-3 pr-4 whitespace-nowrap">
@@ -810,37 +810,37 @@ export function DepartmentWorkspacePage({
           {/* Recent Stock Movements */}
           {data.specialized.suppliesMovements.length > 0 && (
             <div>
-              <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex items-center justify-between">
-                <h3 className="text-[13px] font-semibold text-[#1E241E]">Recent Stock Movements</h3>
+              <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex items-center justify-between">
+                <h3 className="text-[13px] font-semibold text-link-text-strong">Recent Stock Movements</h3>
                 <span className="link-meta font-mono tabular-nums">
                   {data.specialized.suppliesMovements.length} logged
                 </span>
               </div>
-              <div className="divide-y divide-[#E2E5E2]">
+              <div className="divide-y divide-link-border">
                 {data.specialized.suppliesMovements.slice(0, 6).map((mv) => (
                   <div
                     key={mv.id}
                     className="px-4 py-2.5 flex items-center justify-between gap-3 text-[12.5px]"
                   >
                     <div className="min-w-0">
-                      <span className="font-mono text-[11.5px] text-[#5B635B] mr-2">{mv.sku}</span>
-                      <span className="font-medium text-[#1E241E]">{mv.item_name}</span>
+                      <span className="font-mono text-[11.5px] text-link-text-muted mr-2">{mv.sku}</span>
+                      <span className="font-medium text-link-text-strong">{mv.item_name}</span>
                       {mv.department_name && (
-                        <span className="text-[#5B635B]"> · {mv.department_name}</span>
+                        <span className="text-link-text-muted"> · {mv.department_name}</span>
                       )}
                     </div>
                     <div className="flex items-center gap-3 shrink-0 font-mono text-[12px] tabular-nums">
                       <span
                         className={
                           mv.movement_type === 'replenishment'
-                            ? 'text-[#2E7D32] font-semibold'
-                            : 'text-[#A16207] font-semibold'
+                            ? 'text-link-deep font-semibold'
+                            : 'text-link-warning font-semibold'
                         }
                       >
                         {mv.movement_type === 'replenishment' ? '+' : '-'}
                         {mv.quantity}
                       </span>
-                      <span className="text-[#5B635B]">{formatDate(mv.created_at)}</span>
+                      <span className="text-link-text-muted">{formatDate(mv.created_at)}</span>
                     </div>
                   </div>
                 ))}
@@ -859,9 +859,9 @@ export function DepartmentWorkspacePage({
 
     if (dept.code === 'MIS') {
       return (
-        <div className="divide-y divide-[#E2E5E2]">
+        <div className="divide-y divide-link-border">
           <div>
-            <div className="px-4 py-3 border-b border-[#E2E5E2] flex flex-wrap items-center justify-between gap-2 bg-[#FAFAFA]">
+            <div className="px-4 py-3 border-b border-link-border flex flex-wrap items-center justify-between gap-2 bg-link-surface-alt">
               <div className="min-w-0">
                 <h2 className="link-section-title">IT Infrastructure & Service Availability</h2>
                 <p className="link-meta mt-0.5">
@@ -890,7 +890,7 @@ export function DepartmentWorkspacePage({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-[12.5px]">
                   <thead>
-                    <tr className="border-b border-[#E2E5E2] bg-white text-[12px] text-[#5B635B]">
+                    <tr className="border-b border-link-border bg-link-surface text-[12px] text-link-text-muted">
                       <th className="py-2.5 pl-4 pr-3 font-medium">Asset Tag</th>
                       <th className="py-2.5 px-3 font-medium">Asset / Service</th>
                       <th className="py-2.5 px-3 font-medium">Type</th>
@@ -898,25 +898,25 @@ export function DepartmentWorkspacePage({
                       <th className="py-2.5 pl-3 pr-4 font-medium">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E5E2]">
+                  <tbody className="divide-y divide-link-border">
                     {data.specialized.misAssets.map((a) => (
-                      <tr key={a.id} className="hover:bg-[#F7F9F7] transition-colors">
-                        <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-[#5B635B] whitespace-nowrap">
+                      <tr key={a.id} className="hover:bg-link-surface-hover transition-colors">
+                        <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-link-text-muted whitespace-nowrap">
                           {a.asset_tag}
                         </td>
-                        <td className="py-2.5 px-3 font-medium text-[#1E241E]">{a.name}</td>
-                        <td className="py-2.5 px-3 capitalize text-[#424242]">{a.asset_type}</td>
+                        <td className="py-2.5 px-3 font-medium text-link-text-strong">{a.name}</td>
+                        <td className="py-2.5 px-3 capitalize text-link-text">{a.asset_type}</td>
                         <td className="py-2.5 px-3 text-right font-mono tabular-nums whitespace-nowrap">
                           <div className="inline-flex items-center gap-2 justify-end">
-                            <div className="w-16 h-1.5 rounded-full bg-[#E2E5E2] overflow-hidden hidden sm:block">
+                            <div className="w-16 h-1.5 rounded-full bg-link-border overflow-hidden hidden sm:block">
                               <div
                                 className={`h-full rounded-full ${
-                                  a.uptime_pct < 98 ? 'bg-[#B91C1C]' : 'bg-[#2E7D32]'
+                                  a.uptime_pct < 98 ? 'bg-[#B91C1C]' : 'bg-link-accent-bg'
                                 }`}
                                 style={{ width: `${Math.min(100, Math.max(0, a.uptime_pct))}%` }}
                               />
                             </div>
-                            <span className="text-[#1E241E] font-medium">{a.uptime_pct}%</span>
+                            <span className="text-link-text-strong font-medium">{a.uptime_pct}%</span>
                           </div>
                         </td>
                         <td className="py-2.5 pl-3 pr-4 whitespace-nowrap">
@@ -940,9 +940,9 @@ export function DepartmentWorkspacePage({
 
     if (dept.code === 'MNT') {
       return (
-        <div className="divide-y divide-[#E2E5E2]">
+        <div className="divide-y divide-link-border">
           <div>
-            <div className="px-4 py-3 border-b border-[#E2E5E2] flex flex-wrap items-center justify-between gap-2 bg-[#FAFAFA]">
+            <div className="px-4 py-3 border-b border-link-border flex flex-wrap items-center justify-between gap-2 bg-link-surface-alt">
               <div className="min-w-0">
                 <h2 className="link-section-title">Facility Equipment & Preventive Schedule</h2>
                 <p className="link-meta mt-0.5">
@@ -971,7 +971,7 @@ export function DepartmentWorkspacePage({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-[12.5px]">
                   <thead>
-                    <tr className="border-b border-[#E2E5E2] bg-white text-[12px] text-[#5B635B]">
+                    <tr className="border-b border-link-border bg-link-surface text-[12px] text-link-text-muted">
                       <th className="py-2.5 pl-4 pr-3 font-medium">Code</th>
                       <th className="py-2.5 px-3 font-medium">Equipment</th>
                       <th className="py-2.5 px-3 font-medium">Location</th>
@@ -979,14 +979,14 @@ export function DepartmentWorkspacePage({
                       <th className="py-2.5 pl-3 pr-4 font-medium">Condition</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E5E2]">
+                  <tbody className="divide-y divide-link-border">
                     {data.specialized.maintenanceEquipment.map((eq) => (
-                      <tr key={eq.id} className="hover:bg-[#F7F9F7] transition-colors">
-                        <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-[#5B635B] whitespace-nowrap">
+                      <tr key={eq.id} className="hover:bg-link-surface-hover transition-colors">
+                        <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-link-text-muted whitespace-nowrap">
                           {eq.equipment_code}
                         </td>
-                        <td className="py-2.5 px-3 font-medium text-[#1E241E]">{eq.name}</td>
-                        <td className="py-2.5 px-3 text-[#424242]">{eq.location}</td>
+                        <td className="py-2.5 px-3 font-medium text-link-text-strong">{eq.name}</td>
+                        <td className="py-2.5 px-3 text-link-text">{eq.location}</td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           <DeadlineLabel date={eq.next_service_date} />
                         </td>
@@ -1010,14 +1010,14 @@ export function DepartmentWorkspacePage({
     }
 
     return (
-      <div className="divide-y divide-[#E2E5E2]">
+      <div className="divide-y divide-link-border">
         {dept.code === 'RNI' && (
-          <div className="px-4 py-3.5 bg-[#F1F7EE] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-4 py-3.5 bg-link-tint flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[13px] font-semibold text-[#1E241E]">
+              <p className="text-[13px] font-semibold text-link-text-strong">
                 Research &amp; Innovation Center Integration
               </p>
-              <p className="text-[12px] text-[#424242] mt-0.5">
+              <p className="text-[12px] text-link-text mt-0.5">
                 Access formal research registrations, survey questionnaires, dataset imports, and statistical summaries.
               </p>
             </div>
@@ -1041,42 +1041,42 @@ export function DepartmentWorkspacePage({
 
         {/* Compact Active Unit Tasks Preview */}
         <div>
-          <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex items-center justify-between gap-2">
-            <h3 className="text-[13px] font-semibold text-[#1E241E]">
+          <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex items-center justify-between gap-2">
+            <h3 className="text-[13px] font-semibold text-link-text-strong">
               Active Unit Tasks{' '}
-              <span className="font-mono text-[12px] font-normal text-[#5B635B] tabular-nums">
+              <span className="font-mono text-[12px] font-normal text-link-text-muted tabular-nums">
                 ({data.tasks.length})
               </span>
             </h3>
             <button
               type="button"
               onClick={() => setTab('tasks')}
-              className="text-[12px] font-medium text-[#2E7D32] hover:underline whitespace-nowrap"
+              className="text-[12px] font-medium text-link-deep hover:underline whitespace-nowrap"
             >
               View all tasks
             </button>
           </div>
 
           {data.tasks.length === 0 ? (
-            <div className="px-4 py-5 text-[12.5px] text-[#5B635B]">
+            <div className="px-4 py-5 text-[12.5px] text-link-text-muted">
               No active tasks currently assigned within {dept.name}.
             </div>
           ) : (
-            <div className="divide-y divide-[#E2E5E2]">
+            <div className="divide-y divide-link-border">
               {data.tasks.slice(0, 6).map((t) => (
                 <div
                   key={t.id}
-                  className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-[#F7F9F7] transition-colors"
+                  className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-link-surface-hover transition-colors"
                 >
                   <div className="min-w-0">
                     <button
                       type="button"
                       onClick={() => onNavigate(`/tasks/${t.id}`)}
-                      className="text-[13px] font-medium text-[#1E241E] hover:text-[#2E7D32] truncate block text-left"
+                      className="text-[13px] font-medium text-link-text-strong hover:text-link-deep truncate block text-left"
                     >
                       {t.title}
                     </button>
-                    <div className="flex flex-wrap items-center gap-x-2 text-[12px] text-[#5B635B] mt-0.5">
+                    <div className="flex flex-wrap items-center gap-x-2 text-[12px] text-link-text-muted mt-0.5">
                       <span className="font-mono text-[11.5px]">{t.task_code}</span>
                       <span aria-hidden="true">·</span>
                       <span>{t.assignee_name || 'Unassigned'}</span>
@@ -1099,13 +1099,13 @@ export function DepartmentWorkspacePage({
 
   // Contextual Right Rail (Right 30% of SplitWorkspace)
   const renderContextualRail = () => (
-    <div className="divide-y divide-[#E2E5E2]">
+    <div className="divide-y divide-link-border">
       {/* Section 1: Team Roster & Active Task Load */}
       <div className="p-4">
         <div className="flex items-center justify-between gap-2 mb-2.5">
-          <h3 className="text-[13px] font-semibold text-[#1E241E]">
+          <h3 className="text-[13px] font-semibold text-link-text-strong">
             Unit Personnel{' '}
-            <span className="font-mono text-[12px] font-normal text-[#5B635B] tabular-nums">
+            <span className="font-mono text-[12px] font-normal text-link-text-muted tabular-nums">
               ({data.members.length})
             </span>
           </h3>
@@ -1113,7 +1113,7 @@ export function DepartmentWorkspacePage({
             <button
               type="button"
               onClick={() => setTab('team')}
-              className="text-[12px] font-medium text-[#2E7D32] hover:underline"
+              className="text-[12px] font-medium text-link-deep hover:underline"
             >
               All
             </button>
@@ -1122,7 +1122,7 @@ export function DepartmentWorkspacePage({
         {data.members.length === 0 ? (
           <p className="link-meta">No active staff assigned.</p>
         ) : (
-          <div className="divide-y divide-[#E2E5E2]">
+          <div className="divide-y divide-link-border">
             {data.members.slice(0, 6).map((m) => {
               const openLoad = openTaskCountByEmployee.get(m.id) || 0;
               return (
@@ -1133,14 +1133,14 @@ export function DepartmentWorkspacePage({
                   className="w-full text-left py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-2 group"
                 >
                   <div className="min-w-0">
-                    <p className="text-[12.5px] font-medium text-[#1E241E] group-hover:text-[#2E7D32] truncate transition-colors">
+                    <p className="text-[12.5px] font-medium text-link-text-strong group-hover:text-link-deep truncate transition-colors">
                       {m.full_name}
                     </p>
-                    <p className="text-[11.5px] text-[#5B635B] truncate">
+                    <p className="text-[11.5px] text-link-text-muted truncate">
                       {m.position_title || m.role_name}
                     </p>
                   </div>
-                  <span className="font-mono text-[11.5px] text-[#5B635B] tabular-nums shrink-0">
+                  <span className="font-mono text-[11.5px] text-link-text-muted tabular-nums shrink-0">
                     {openLoad > 0 ? `${openLoad} open` : m.employee_code}
                   </span>
                 </button>
@@ -1153,16 +1153,16 @@ export function DepartmentWorkspacePage({
       {/* Section 2: Controlled Documents & SOPs */}
       <div className="p-4">
         <div className="flex items-center justify-between gap-2 mb-2.5">
-          <h3 className="text-[13px] font-semibold text-[#1E241E]">
+          <h3 className="text-[13px] font-semibold text-link-text-strong">
             Controlled Documents{' '}
-            <span className="font-mono text-[12px] font-normal text-[#5B635B] tabular-nums">
+            <span className="font-mono text-[12px] font-normal text-link-text-muted tabular-nums">
               ({data.documents.length})
             </span>
           </h3>
           <button
             type="button"
             onClick={() => setTab('docs_channel')}
-            className="text-[12px] font-medium text-[#2E7D32] hover:underline"
+            className="text-[12px] font-medium text-link-deep hover:underline"
           >
             Browse
           </button>
@@ -1170,7 +1170,7 @@ export function DepartmentWorkspacePage({
         {data.documents.length === 0 ? (
           <p className="link-meta">No controlled documents linked to this unit.</p>
         ) : (
-          <div className="divide-y divide-[#E2E5E2]">
+          <div className="divide-y divide-link-border">
             {data.documents.slice(0, 5).map((doc) => (
               <button
                 key={doc.id}
@@ -1178,10 +1178,10 @@ export function DepartmentWorkspacePage({
                 onClick={() => onNavigate(`/documents/${doc.id}`)}
                 className="w-full text-left py-2 first:pt-0 last:pb-0 group"
               >
-                <p className="text-[12.5px] font-medium text-[#1E241E] group-hover:text-[#2E7D32] truncate">
+                <p className="text-[12.5px] font-medium text-link-text-strong group-hover:text-link-deep truncate">
                   {doc.title}
                 </p>
-                <p className="text-[11.5px] text-[#5B635B] mt-0.5 truncate">
+                <p className="text-[11.5px] text-link-text-muted mt-0.5 truncate">
                   <span className="font-mono">{doc.doc_code}</span> · {doc.category}
                 </p>
               </button>
@@ -1193,26 +1193,26 @@ export function DepartmentWorkspacePage({
       {/* Section 3: Scheduled Meetings & Recent Handoff Notes */}
       <div className="p-4 space-y-4">
         <div>
-          <h3 className="text-[13px] font-semibold text-[#1E241E] mb-2">
+          <h3 className="text-[13px] font-semibold text-link-text-strong mb-2">
             Scheduled Meetings{' '}
-            <span className="font-mono text-[12px] font-normal text-[#5B635B] tabular-nums">
+            <span className="font-mono text-[12px] font-normal text-link-text-muted tabular-nums">
               ({data.meetings.length})
             </span>
           </h3>
           {data.meetings.length === 0 ? (
             <p className="link-meta">No upcoming unit meetings.</p>
           ) : (
-            <div className="divide-y divide-[#E2E5E2]">
+            <div className="divide-y divide-link-border">
               {data.meetings.slice(0, 4).map((m) => (
                 <div
                   key={m.id}
                   className="py-1.5 first:pt-0 last:pb-0 flex items-center justify-between gap-2 text-[12px]"
                 >
-                  <span className="truncate text-[#1E241E] inline-flex items-center gap-1.5 min-w-0">
-                    <Calendar className="w-3.5 h-3.5 text-[#2E7D32] shrink-0" />
+                  <span className="truncate text-link-text-strong inline-flex items-center gap-1.5 min-w-0">
+                    <Calendar className="w-3.5 h-3.5 text-link-deep shrink-0" />
                     <span className="truncate">{m.title}</span>
                   </span>
-                  <span className="font-mono text-[11.5px] text-[#5B635B] shrink-0 tabular-nums">
+                  <span className="font-mono text-[11.5px] text-link-text-muted shrink-0 tabular-nums">
                     {formatDate(m.scheduled_start)}
                   </span>
                 </div>
@@ -1221,13 +1221,13 @@ export function DepartmentWorkspacePage({
           )}
         </div>
 
-        <div className="pt-3 border-t border-[#E2E5E2]">
+        <div className="pt-3 border-t border-link-border">
           <div className="flex items-center justify-between gap-2 mb-2">
-            <h3 className="text-[13px] font-semibold text-[#1E241E]">Unit Handoff Channel</h3>
+            <h3 className="text-[13px] font-semibold text-link-text-strong">Unit Handoff Channel</h3>
             <button
               type="button"
               onClick={() => setTab('docs_channel')}
-              className="text-[12px] font-medium text-[#2E7D32] hover:underline"
+              className="text-[12px] font-medium text-link-deep hover:underline"
             >
               Open
             </button>
@@ -1239,12 +1239,12 @@ export function DepartmentWorkspacePage({
               {data.discussions.slice(-3).map((d) => (
                 <div key={d.id} className="text-[12px] leading-snug">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-semibold text-[#1E241E] truncate">{d.sender_name}</span>
-                    <span className="font-mono text-[11px] text-[#5B635B] shrink-0 tabular-nums">
+                    <span className="font-semibold text-link-text-strong truncate">{d.sender_name}</span>
+                    <span className="font-mono text-[11px] text-link-text-muted shrink-0 tabular-nums">
                       {formatDate(d.created_at)}
                     </span>
                   </div>
-                  <p className="text-[#424242] line-clamp-2 mt-0.5">{d.body}</p>
+                  <p className="text-link-text line-clamp-2 mt-0.5">{d.body}</p>
                 </div>
               ))}
             </div>
@@ -1257,19 +1257,19 @@ export function DepartmentWorkspacePage({
   return (
     <div className="space-y-5">
       {/* Compact Institutional Unit Header + Inline Unit Switcher */}
-      <header className="pb-4 border-b border-[#E2E5E2] flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+      <header className="pb-4 border-b border-link-border flex flex-col lg:flex-row lg:items-end justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#5B635B]">
+          <div className="flex flex-wrap items-center gap-2 text-[12px] text-link-text-muted">
             <button
               type="button"
               onClick={() => onNavigate('/departments')}
-              className="inline-flex items-center gap-1 text-[#5B635B] hover:text-[#1E241E] transition-colors"
+              className="inline-flex items-center gap-1 text-link-text-muted hover:text-link-text-strong transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Departments</span>
             </button>
             <span aria-hidden="true">/</span>
-            <span className="font-mono font-semibold text-[#2E7D32]">{dept.code}</span>
+            <span className="font-mono font-semibold text-link-deep">{dept.code}</span>
             <span aria-hidden="true">·</span>
             <span className="truncate">{tmpl.focusLabel}</span>
           </div>
@@ -1281,7 +1281,7 @@ export function DepartmentWorkspacePage({
                 aria-label="Switch department workspace"
                 value={dept.id}
                 onChange={(e) => onNavigate(`/departments/${e.target.value}`)}
-                className="h-8 px-2.5 text-[12px] font-medium bg-white border border-[#CBD2CB] rounded-md text-[#1E241E] hover:border-[#A6B0A6] focus:outline-none focus:border-[#2E7D32]"
+                className="h-8 px-2.5 text-[12px] font-medium bg-link-surface border border-link-border-strong rounded-md text-link-text-strong hover:border-link-border-strong focus:outline-none focus:border-link-deep"
               >
                 {allDepartments.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -1293,7 +1293,7 @@ export function DepartmentWorkspacePage({
           </div>
 
           <p className="link-meta">
-            Unit Head: <span className="text-[#1E241E] font-medium">{dept.head_name || 'Unassigned'}</span>
+            Unit Head: <span className="text-link-text-strong font-medium">{dept.head_name || 'Unassigned'}</span>
             {dept.responsibilities ? ` · ${dept.responsibilities}` : ''}
           </p>
         </div>
@@ -1359,15 +1359,15 @@ export function DepartmentWorkspacePage({
       {error && <ErrorBanner message={error} onRetry={load} />}
 
       {tmpl.boundaryNote && (
-        <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-md bg-[#F7F9F7] border border-[#CBD2CB] text-[12.5px] text-[#424242]">
-          <Info className="w-4 h-4 text-[#2E7D32] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-md bg-link-surface-alt border border-link-border-strong text-[12.5px] text-link-text">
+          <Info className="w-4 h-4 text-link-deep shrink-0 mt-0.5" />
           <span className="leading-relaxed">{tmpl.boundaryNote}</span>
         </div>
       )}
 
       {data.isScopedOverview && (
-        <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-md bg-[#FAFAFA] border border-[#E2E5E2] text-[12.5px] text-[#5B635B]">
-          <Info className="w-4 h-4 text-[#5B635B] shrink-0 mt-0.5" />
+        <div className="flex items-start gap-2.5 px-3.5 py-2.5 rounded-md bg-link-surface-alt border border-link-border text-[12.5px] text-link-text-muted">
+          <Info className="w-4 h-4 text-link-text-muted shrink-0 mt-0.5" />
           <span>
             Scoped overview: showing unit profile and records authorized for your current role.
           </span>
@@ -1416,8 +1416,8 @@ export function DepartmentWorkspacePage({
 
       {/* TAB 2: Full Unit Tasks Table */}
       {tab === 'tasks' && (
-        <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#E2E5E2] bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-2">
+        <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
+          <div className="px-4 py-3 border-b border-link-border bg-link-surface-alt flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="link-section-title">{dept.name} Tasks</h2>
               <p className="link-meta mt-0.5">
@@ -1446,7 +1446,7 @@ export function DepartmentWorkspacePage({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-[12.5px]">
                 <thead>
-                  <tr className="border-b border-[#E2E5E2] bg-white text-[12px] text-[#5B635B]">
+                  <tr className="border-b border-link-border bg-link-surface text-[12px] text-link-text-muted">
                     <th className="py-2.5 pl-4 pr-3 font-medium">Code</th>
                     <th className="py-2.5 px-3 font-medium">Task</th>
                     <th className="py-2.5 px-3 font-medium">Assignee</th>
@@ -1455,22 +1455,22 @@ export function DepartmentWorkspacePage({
                     <th className="py-2.5 pl-3 pr-4 font-medium">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E5E2]">
+                <tbody className="divide-y divide-link-border">
                   {data.tasks.map((t) => (
-                    <tr key={t.id} className="hover:bg-[#F7F9F7] transition-colors">
-                      <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-[#5B635B] whitespace-nowrap">
+                    <tr key={t.id} className="hover:bg-link-surface-hover transition-colors">
+                      <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-link-text-muted whitespace-nowrap">
                         {t.task_code}
                       </td>
                       <td className="py-2.5 px-3">
                         <button
                           type="button"
                           onClick={() => onNavigate(`/tasks/${t.id}`)}
-                          className="font-medium text-[#1E241E] hover:text-[#2E7D32] text-left"
+                          className="font-medium text-link-text-strong hover:text-link-deep text-left"
                         >
                           {t.title}
                         </button>
                       </td>
-                      <td className="py-2.5 px-3 text-[#424242] whitespace-nowrap">
+                      <td className="py-2.5 px-3 text-link-text whitespace-nowrap">
                         {t.assignee_name || 'Unassigned'}
                       </td>
                       <td className="py-2.5 px-3 whitespace-nowrap">
@@ -1493,14 +1493,14 @@ export function DepartmentWorkspacePage({
 
       {/* TAB 3: Interdepartmental Requests (Incoming / Outgoing Split) */}
       {tab === 'requests' && (
-        <div className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E5E2]">
+        <div className="bg-link-surface border border-link-border rounded-md overflow-hidden grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-link-border">
           <div>
-            <div className="px-4 py-3 border-b border-[#E2E5E2] bg-[#FAFAFA] flex items-center justify-between">
+            <div className="px-4 py-3 border-b border-link-border bg-link-surface-alt flex items-center justify-between">
               <div>
                 <h2 className="link-section-title">Incoming Requests</h2>
                 <p className="link-meta mt-0.5">Routed to {dept.name} for fulfillment</p>
               </div>
-              <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">
+              <span className="font-mono text-[12px] text-link-text-muted tabular-nums">
                 {data.incomingRequests.length}
               </span>
             </div>
@@ -1513,21 +1513,21 @@ export function DepartmentWorkspacePage({
                 />
               </div>
             ) : (
-              <div className="divide-y divide-[#E2E5E2]">
+              <div className="divide-y divide-link-border">
                 {data.incomingRequests.map((r) => (
                   <div
                     key={r.id}
-                    className="px-4 py-3 flex items-center justify-between gap-3 hover:bg-[#F7F9F7] transition-colors"
+                    className="px-4 py-3 flex items-center justify-between gap-3 hover:bg-link-surface-hover transition-colors"
                   >
                     <div className="min-w-0">
                       <button
                         type="button"
                         onClick={() => onNavigate(`/requests/${r.id}`)}
-                        className="text-[13px] font-medium text-[#1E241E] hover:text-[#2E7D32] truncate block text-left"
+                        className="text-[13px] font-medium text-link-text-strong hover:text-link-deep truncate block text-left"
                       >
                         {r.title}
                       </button>
-                      <p className="text-[12px] text-[#5B635B] mt-0.5">
+                      <p className="text-[12px] text-link-text-muted mt-0.5">
                         <span className="font-mono">{r.request_code}</span> · From{' '}
                         {r.originating_department_name}
                       </p>
@@ -1540,12 +1540,12 @@ export function DepartmentWorkspacePage({
           </div>
 
           <div>
-            <div className="px-4 py-3 border-b border-[#E2E5E2] bg-[#FAFAFA] flex items-center justify-between">
+            <div className="px-4 py-3 border-b border-link-border bg-link-surface-alt flex items-center justify-between">
               <div>
                 <h2 className="link-section-title">Outgoing Requests</h2>
                 <p className="link-meta mt-0.5">Submitted by {dept.name} to peer units</p>
               </div>
-              <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">
+              <span className="font-mono text-[12px] text-link-text-muted tabular-nums">
                 {data.outgoingRequests.length}
               </span>
             </div>
@@ -1558,21 +1558,21 @@ export function DepartmentWorkspacePage({
                 />
               </div>
             ) : (
-              <div className="divide-y divide-[#E2E5E2]">
+              <div className="divide-y divide-link-border">
                 {data.outgoingRequests.map((r) => (
                   <div
                     key={r.id}
-                    className="px-4 py-3 flex items-center justify-between gap-3 hover:bg-[#F7F9F7] transition-colors"
+                    className="px-4 py-3 flex items-center justify-between gap-3 hover:bg-link-surface-hover transition-colors"
                   >
                     <div className="min-w-0">
                       <button
                         type="button"
                         onClick={() => onNavigate(`/requests/${r.id}`)}
-                        className="text-[13px] font-medium text-[#1E241E] hover:text-[#2E7D32] truncate block text-left"
+                        className="text-[13px] font-medium text-link-text-strong hover:text-link-deep truncate block text-left"
                       >
                         {r.title}
                       </button>
-                      <p className="text-[12px] text-[#5B635B] mt-0.5">
+                      <p className="text-[12px] text-link-text-muted mt-0.5">
                         <span className="font-mono">{r.request_code}</span> · To{' '}
                         {r.receiving_department_name}
                       </p>
@@ -1592,7 +1592,7 @@ export function DepartmentWorkspacePage({
           ratio="65-35"
           primary={
             <div className="flex flex-col h-full">
-              <div className="px-4 py-3 border-b border-[#E2E5E2] bg-[#FAFAFA]">
+              <div className="px-4 py-3 border-b border-link-border bg-link-surface-alt">
                 <h2 className="link-section-title">{dept.name} Internal Channel</h2>
                 <p className="link-meta mt-0.5">
                   Departmental coordination notes preserved with timestamps
@@ -1609,22 +1609,22 @@ export function DepartmentWorkspacePage({
                   data.discussions.map((m) => (
                     <div
                       key={m.id}
-                      className="p-3 rounded-md border border-[#E2E5E2] bg-[#FAFAFA] text-[12.5px]"
+                      className="p-3 rounded-md border border-link-border bg-link-surface-alt text-[12.5px]"
                     >
-                      <div className="flex justify-between gap-2 text-[#5B635B] mb-1">
-                        <span className="font-semibold text-[#1E241E]">{m.sender_name}</span>
+                      <div className="flex justify-between gap-2 text-link-text-muted mb-1">
+                        <span className="font-semibold text-link-text-strong">{m.sender_name}</span>
                         <span className="font-mono text-[11px] tabular-nums">
                           {formatDateTime(m.created_at)}
                         </span>
                       </div>
-                      <p className="text-[#424242] whitespace-pre-line leading-relaxed">{m.body}</p>
+                      <p className="text-link-text whitespace-pre-line leading-relaxed">{m.body}</p>
                     </div>
                   ))
                 )}
               </div>
               <form
                 onSubmit={handleSendDiscussion}
-                className="p-3.5 border-t border-[#E2E5E2] bg-white flex gap-2"
+                className="p-3.5 border-t border-link-border bg-link-surface flex gap-2"
               >
                 <input
                   type="text"
@@ -1642,13 +1642,13 @@ export function DepartmentWorkspacePage({
           secondary={
             <div className="p-4">
               <div className="flex items-center justify-between gap-2 mb-3">
-                <h3 className="text-[13px] font-semibold text-[#1E241E]">
+                <h3 className="text-[13px] font-semibold text-link-text-strong">
                   Controlled Documents ({data.documents.length})
                 </h3>
                 <button
                   type="button"
                   onClick={() => onNavigate('/documents')}
-                  className="text-[12px] font-medium text-[#2E7D32] hover:underline"
+                  className="text-[12px] font-medium text-link-deep hover:underline"
                 >
                   Repository
                 </button>
@@ -1660,7 +1660,7 @@ export function DepartmentWorkspacePage({
                   icon={FileText}
                 />
               ) : (
-                <div className="divide-y divide-[#E2E5E2]">
+                <div className="divide-y divide-link-border">
                   {data.documents.map((doc) => (
                     <button
                       key={doc.id}
@@ -1668,10 +1668,10 @@ export function DepartmentWorkspacePage({
                       onClick={() => onNavigate(`/documents/${doc.id}`)}
                       className="w-full text-left py-2.5 first:pt-0 last:pb-0 group"
                     >
-                      <p className="text-[12.5px] font-medium text-[#1E241E] group-hover:text-[#2E7D32] truncate">
+                      <p className="text-[12.5px] font-medium text-link-text-strong group-hover:text-link-deep truncate">
                         {doc.title}
                       </p>
-                      <p className="text-[11.5px] text-[#5B635B] mt-0.5">
+                      <p className="text-[11.5px] text-link-text-muted mt-0.5">
                         <span className="font-mono">{doc.doc_code}</span> · {doc.category} ·{' '}
                         {doc.owner_name}
                       </p>
@@ -1686,8 +1686,8 @@ export function DepartmentWorkspacePage({
 
       {/* TAB 5: Full Unit Team Roster */}
       {tab === 'team' && (
-        <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
-          <div className="px-4 py-3 border-b border-[#E2E5E2] bg-[#FAFAFA] flex items-center justify-between">
+        <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
+          <div className="px-4 py-3 border-b border-link-border bg-link-surface-alt flex items-center justify-between">
             <div>
               <h2 className="link-section-title">{dept.name} Personnel</h2>
               <p className="link-meta mt-0.5">
@@ -1707,32 +1707,32 @@ export function DepartmentWorkspacePage({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-[12.5px]">
                 <thead>
-                  <tr className="border-b border-[#E2E5E2] bg-white text-[12px] text-[#5B635B]">
+                  <tr className="border-b border-link-border bg-link-surface text-[12px] text-link-text-muted">
                     <th className="py-2.5 pl-4 pr-3 font-medium">Employee Code</th>
                     <th className="py-2.5 px-3 font-medium">Full Name</th>
                     <th className="py-2.5 px-3 font-medium">Position / Role</th>
                     <th className="py-2.5 pl-3 pr-4 font-medium text-right">Open Tasks</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E2E5E2]">
+                <tbody className="divide-y divide-link-border">
                   {data.members.map((m) => (
-                    <tr key={m.id} className="hover:bg-[#F7F9F7] transition-colors">
-                      <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-[#5B635B] whitespace-nowrap">
+                    <tr key={m.id} className="hover:bg-link-surface-hover transition-colors">
+                      <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-link-text-muted whitespace-nowrap">
                         {m.employee_code}
                       </td>
                       <td className="py-2.5 px-3">
                         <button
                           type="button"
                           onClick={() => onNavigate(`/employees/${m.id}`)}
-                          className="font-medium text-[#1E241E] hover:text-[#2E7D32] text-left"
+                          className="font-medium text-link-text-strong hover:text-link-deep text-left"
                         >
                           {m.full_name}
                         </button>
                       </td>
-                      <td className="py-2.5 px-3 text-[#424242]">
+                      <td className="py-2.5 px-3 text-link-text">
                         {m.position_title || m.role_name}
                       </td>
-                      <td className="py-2.5 pl-3 pr-4 text-right font-mono tabular-nums font-medium text-[#1E241E]">
+                      <td className="py-2.5 pl-3 pr-4 text-right font-mono tabular-nums font-medium text-link-text-strong">
                         {openTaskCountByEmployee.get(m.id) || 0}
                       </td>
                     </tr>
@@ -1763,7 +1763,7 @@ export function DepartmentWorkspacePage({
       >
         {inspectedRecord && (
           <div className="space-y-4 text-[13px]">
-            <div className="grid grid-cols-2 gap-3 pb-4 border-b border-[#E2E5E2]">
+            <div className="grid grid-cols-2 gap-3 pb-4 border-b border-link-border">
               <div>
                 <p className="link-meta">Status</p>
                 <div className="mt-1">
@@ -1778,18 +1778,18 @@ export function DepartmentWorkspacePage({
               </div>
               <div>
                 <p className="link-meta">Owner</p>
-                <p className="mt-1 font-medium text-[#1E241E]">{inspectedRecord.owner_name}</p>
+                <p className="mt-1 font-medium text-link-text-strong">{inspectedRecord.owner_name}</p>
               </div>
               <div>
                 <p className="link-meta">Updated</p>
-                <p className="mt-1 font-mono text-[12px] text-[#424242] tabular-nums">
+                <p className="mt-1 font-mono text-[12px] text-link-text tabular-nums">
                   {formatDateTime(inspectedRecord.updated_at)}
                 </p>
               </div>
               {inspectedRecord.reference_code && (
                 <div className="col-span-2">
                   <p className="link-meta">External / System Reference</p>
-                  <p className="mt-1 font-mono text-[12.5px] text-[#1E241E]">
+                  <p className="mt-1 font-mono text-[12.5px] text-link-text-strong">
                     {inspectedRecord.reference_code}
                   </p>
                 </div>
@@ -1806,12 +1806,12 @@ export function DepartmentWorkspacePage({
 
             <div>
               <p className="link-meta mb-1.5">Summary &amp; Notes</p>
-              <p className="text-[#424242] leading-relaxed whitespace-pre-line">
+              <p className="text-link-text leading-relaxed whitespace-pre-line">
                 {inspectedRecord.summary || 'No summary details logged for this record.'}
               </p>
             </div>
 
-            <div className="pt-3 border-t border-[#E2E5E2]">
+            <div className="pt-3 border-t border-link-border">
               <label htmlFor="inspector-record-status" className={labelClass}>
                 Update Record Status
               </label>
@@ -1890,7 +1890,7 @@ export function DepartmentWorkspacePage({
               className={inputClass}
             />
           </div>
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E5E2]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-link-border">
             <button type="button" onClick={() => setRecOpen(false)} className={secondaryBtnClass}>
               Cancel
             </button>
@@ -1947,7 +1947,7 @@ export function DepartmentWorkspacePage({
               />
             </div>
           </div>
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E5E2]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-link-border">
             <button
               type="button"
               onClick={() => setSupplyItemOpen(false)}
@@ -2002,7 +2002,7 @@ export function DepartmentWorkspacePage({
               />
             </div>
           </div>
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E5E2]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-link-border">
             <button type="button" onClick={() => setMoveOpen(false)} className={secondaryBtnClass}>
               Cancel
             </button>
@@ -2051,7 +2051,7 @@ export function DepartmentWorkspacePage({
               <option value="service">Service</option>
             </select>
           </div>
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E5E2]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-link-border">
             <button
               type="button"
               onClick={() => setMisAssetOpen(false)}
@@ -2103,7 +2103,7 @@ export function DepartmentWorkspacePage({
               className={inputClass}
             />
           </div>
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E5E2]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-link-border">
             <button type="button" onClick={() => setEquipOpen(false)} className={secondaryBtnClass}>
               Cancel
             </button>

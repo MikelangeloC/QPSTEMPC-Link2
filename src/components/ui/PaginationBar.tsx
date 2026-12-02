@@ -23,7 +23,7 @@ export function PaginationBar({
   return (
     <nav
       aria-label={`${itemLabel} pagination`}
-      className="mt-3 pt-3 border-t border-[#ECEEEC] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B726B]"
+      className="mt-3 pt-3 border-t border-link-border-subtle flex flex-wrap items-center justify-between gap-2 text-xs text-link-text-muted"
     >
       <span className="tabular-nums" aria-live="polite" aria-atomic="true">
         Showing {start.toLocaleString()}–{end.toLocaleString()} of {total.toLocaleString()} {itemLabel}

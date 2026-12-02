@@ -13,6 +13,13 @@ import {
   subscribeRealtime,
 } from '../lib/realtimeClient.ts';
 import type { NavFavorite, NavRecentPage, UserSessionProfile } from '../types/domain.ts';
+import {
+  DEFAULT_STAFF_THEME_ID,
+  getCachedStaffTheme,
+  normalizeStaffThemeId,
+  setCachedStaffTheme,
+  type StaffThemeId,
+} from '../lib/staffThemes.ts';
 
 interface BootstrapStatus {
   needsInitialSetup: boolean;
@@ -28,7 +35,10 @@ interface AuthContextValue {
     in_app_notifications: number;
     digest_frequency: string;
     compact_tables: number;
+    theme?: StaffThemeId;
   } | null;
+  staffTheme: StaffThemeId;
+  setStaffTheme: (themeId: StaffThemeId) => Promise<void>;
   bootstrapStatus: BootstrapStatus | null;
   loading: boolean;
   unreadNotifications: number;
@@ -50,11 +60,24 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<UserSessionProfile | null>(null);
   const [preferences, setPreferences] = useState<AuthContextValue['preferences']>(null);
+  const [staffTheme, setStaffThemeState] = useState<StaffThemeId>(DEFAULT_STAFF_THEME_ID);
   const [bootstrapStatus, setBootstrapStatus] = useState<BootstrapStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
   const [favorites, setFavorites] = useState<NavFavorite[]>([]);
   const [recentPages, setRecentPages] = useState<NavRecentPage[]>([]);
+
+  const applyLoadedPreferences = useCallback(
+    (loadedUser: UserSessionProfile, loadedPrefs: AuthContextValue['preferences']) => {
+      const resolvedTheme = normalizeStaffThemeId(
+        loadedPrefs?.theme ?? getCachedStaffTheme(loadedUser.id) ?? DEFAULT_STAFF_THEME_ID
+      );
+      setPreferences(loadedPrefs ? { ...loadedPrefs, theme: resolvedTheme } : null);
+      setStaffThemeState(resolvedTheme);
+      setCachedStaffTheme(loadedUser.id, resolvedTheme);
+    },
+    []
+  );
 
   const refreshBootstrapStatus = useCallback(async () => {
     const status = await apiGet<BootstrapStatus>('/api/auth/bootstrap-status');
@@ -88,8 +111,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       preferences: AuthContextValue['preferences'];
     }>('/api/auth/me');
     setUser(data.user);
-    setPreferences(data.preferences);
-  }, []);
+    applyLoadedPreferences(data.user, data.preferences);
+  }, [applyLoadedPreferences]);
+
+  const setStaffTheme = useCallback(
+    async (themeId: StaffThemeId) => {
+      const normalized = normalizeStaffThemeId(themeId);
+      setStaffThemeState(normalized);
+      setPreferences((prev) =>
+        prev
+          ? { ...prev, theme: normalized }
+          : {
+              email_notifications: 1,
+              in_app_notifications: 1,
+              digest_frequency: 'daily',
+              compact_tables: 0,
+              theme: normalized,
+            }
+      );
+      if (user?.id) {
+        setCachedStaffTheme(user.id, normalized);
+        await apiPut('/api/auth/preferences', { theme: normalized });
+      }
+    },
+    [user?.id]
+  );
 
   const completeLoginWithToken = useCallback(
     async (token: string) => {
@@ -126,6 +172,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setAuthToken(null);
     setUser(null);
     setPreferences(null);
+    setStaffThemeState(DEFAULT_STAFF_THEME_ID);
     setFavorites([]);
     setRecentPages([]);
     setUnreadNotifications(0);
@@ -190,7 +237,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             }>('/api/auth/me');
             if (!active) return;
             setUser(data.user);
-            setPreferences(data.preferences);
+            applyLoadedPreferences(data.user, data.preferences);
             await Promise.all([refreshNavigationState(), refreshUnreadCount()]);
           } catch {
             // No active staff cookie session
@@ -202,7 +249,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => {
       active = false;
     };
-  }, [refreshBootstrapStatus, refreshNavigationState, refreshUnreadCount]);
+  }, [applyLoadedPreferences, refreshBootstrapStatus, refreshNavigationState, refreshUnreadCount]);
 
   // Apply user table density preference globally across all operational views
   useEffect(() => {
@@ -295,6 +342,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     () => ({
       user,
       preferences,
+      staffTheme,
+      setStaffTheme,
       bootstrapStatus,
       loading,
       unreadNotifications,
@@ -313,6 +362,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     [
       user,
       preferences,
+      staffTheme,
+      setStaffTheme,
       bootstrapStatus,
       loading,
       unreadNotifications,

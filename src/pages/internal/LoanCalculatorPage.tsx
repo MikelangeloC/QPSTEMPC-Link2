@@ -908,10 +908,10 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
 
   const decisionBadgeClasses =
     assessment.decisionStatus === 'eligible'
-      ? 'bg-[#EEF7EA] border-[#C5E1B8] text-[#2E7D32]'
+      ? 'bg-link-tint border-link-tint-border text-link-deep'
       : assessment.decisionStatus === 'ineligible'
-        ? 'bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]'
-        : 'bg-[#FFFBEB] border-[#FDE68A] text-[#B45309]';
+        ? 'bg-link-danger-bg border-link-danger-border text-link-danger'
+        : 'bg-link-warning-bg border-link-warning-border text-link-warning';
 
   return (
     <div className="space-y-4">
@@ -935,8 +935,8 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                 onClick={() => setShowPayslipPanel((v) => !v)}
                 className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-md border text-xs font-semibold transition-colors whitespace-nowrap ${
                   showPayslipPanel
-                    ? 'bg-[#EEF7EA] border-[#2E7D32] text-[#2E7D32]'
-                    : 'bg-white border-[#BDBDBD] text-[#1E241E] hover:bg-[#F5F5F5]'
+                    ? 'bg-link-tint border-link-deep text-link-deep'
+                    : 'bg-link-surface border-link-border-strong text-link-text-strong hover:bg-link-surface-hover'
                 }`}
               >
                 <Eye className="w-4 h-4" />
@@ -946,17 +946,17 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                 </span>
               </button>
             )}
-            <div className="inline-flex items-center gap-1 p-1 bg-[#F0F2F0] rounded-lg">
+            <div className="inline-flex items-center gap-1 p-1 bg-link-canvas rounded-lg">
               <button
                 type="button"
                 onClick={() => setActiveTab('calculator')}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap ${
                   activeTab === 'calculator'
-                    ? 'bg-white text-[#1E241E] shadow-xs font-semibold'
-                    : 'text-[#424242] hover:text-[#1E241E]'
+                    ? 'bg-link-surface text-link-text-strong shadow-xs font-semibold'
+                    : 'text-link-text hover:text-link-text-strong'
                 }`}
               >
-                <Calculator className="w-3.5 h-3.5 text-[#2E7D32]" />
+                <Calculator className="w-3.5 h-3.5 text-link-deep" />
                 <span>Calculator</span>
               </button>
               <button
@@ -964,11 +964,11 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                 onClick={() => setActiveTab('history')}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap ${
                   activeTab === 'history'
-                    ? 'bg-white text-[#1E241E] shadow-xs font-semibold'
-                    : 'text-[#424242] hover:text-[#1E241E]'
+                    ? 'bg-link-surface text-link-text-strong shadow-xs font-semibold'
+                    : 'text-link-text hover:text-link-text-strong'
                 }`}
               >
-                <History className="w-3.5 h-3.5 text-[#2E7D32]" />
+                <History className="w-3.5 h-3.5 text-link-deep" />
                 <span>Saved History</span>
               </button>
               {canAdmin && (
@@ -977,11 +977,11 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                   onClick={() => setActiveTab('admin')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap ${
                     activeTab === 'admin'
-                      ? 'bg-white text-[#1E241E] shadow-xs font-semibold'
-                      : 'text-[#424242] hover:text-[#1E241E]'
+                      ? 'bg-link-surface text-link-text-strong shadow-xs font-semibold'
+                      : 'text-link-text hover:text-link-text-strong'
                   }`}
                 >
-                  <Settings2 className="w-3.5 h-3.5 text-[#2E7D32]" />
+                  <Settings2 className="w-3.5 h-3.5 text-link-deep" />
                   <span>Product Admin</span>
                 </button>
               )}
@@ -994,7 +994,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
 
       {/* Snapshot Restored Notice */}
       {restoredSnapshot && activeTab === 'calculator' && (
-        <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#92400E]">
+        <div className="bg-link-warning-bg border border-link-warning-border rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-link-warning">
           <span>
             Viewing restored calculation <strong className="font-mono">{restoredSnapshot.assessmentCode}</strong> using its captured{' '}
             <strong>Config v{restoredSnapshot.config.version}</strong> snapshot (later rate changes do not affect this calculation).
@@ -1005,7 +1005,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
               setRestoredSnapshot(null);
               feedback.notify(`Switched back to live Config v${liveConfig.version}.`, 'info');
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white border border-[#FDE68A] font-semibold text-[#92400E] hover:bg-[#FEF3C7]"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-link-surface border border-link-warning-border font-semibold text-link-warning hover:bg-link-warning-bg"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Return to Live Config (v{liveConfig.version})</span>
@@ -1033,20 +1033,20 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
           action={
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-[#7A827A] absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-link-text-muted absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={historySearch}
                   onChange={(e) => setHistorySearch(e.target.value)}
                   placeholder="Search code, member, product..."
-                  className="pl-8 pr-3 py-1.5 text-xs bg-white border border-[#BDBDBD] rounded-md text-[#1E241E] w-52"
+                  className="pl-8 pr-3 py-1.5 text-xs bg-link-surface border border-link-border-strong rounded-md text-link-text-strong w-52"
                 />
               </div>
               <select
                 value={historyProductFilter}
                 onChange={(e) => setHistoryProductFilter(e.target.value)}
                 aria-label="Filter history by loan product"
-                className="px-2.5 py-1.5 text-xs bg-white border border-[#BDBDBD] rounded-md text-[#1E241E]"
+                className="px-2.5 py-1.5 text-xs bg-link-surface border border-link-border-strong rounded-md text-link-text-strong"
               >
                 <option value="">All Products</option>
                 {liveConfig.products.map((p) => (
@@ -1078,7 +1078,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#ECEEEC] text-[#6B726B]">
+                  <tr className="border-b border-link-border-subtle text-link-text-muted">
                     <th className="py-2 pr-3 font-medium">Code</th>
                     <th className="py-2 px-2 font-medium">Member / Category</th>
                     <th className="py-2 px-2 font-medium">Product (Snapshot)</th>
@@ -1090,29 +1090,29 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                     <th className="py-2 pl-2 font-medium text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F0F2F0]">
+                <tbody className="divide-y divide-link-border-subtle">
                   {historyRows.map((row) => (
-                    <tr key={row.id} className="hover:bg-[#FAFAFA]">
-                      <td className="py-2.5 pr-3 font-mono font-semibold text-[#2E7D32] whitespace-nowrap">
+                    <tr key={row.id} className="hover:bg-link-surface-hover">
+                      <td className="py-2.5 pr-3 font-mono font-semibold text-link-deep whitespace-nowrap">
                         {row.assessment_code}
                       </td>
                       <td className="py-2.5 px-2">
-                        <div className="font-medium text-[#1E241E]">{row.member_name}</div>
-                        <div className="text-[11px] text-[#6B726B]">{row.borrower_category}</div>
+                        <div className="font-medium text-link-text-strong">{row.member_name}</div>
+                        <div className="text-[11px] text-link-text-muted">{row.borrower_category}</div>
                       </td>
                       <td className="py-2.5 px-2">
-                        <div className="font-medium text-[#1E241E]">{row.product_name}</div>
-                        <div className="text-[11px] font-mono text-[#6B726B]">
+                        <div className="font-medium text-link-text-strong">{row.product_name}</div>
+                        <div className="text-[11px] font-mono text-link-text-muted">
                           {row.term_months}m @ {row.annual_rate_percent.toFixed(2)}% · Config v{row.config_version}
                         </div>
                       </td>
-                      <td className="py-2.5 px-2 text-right font-mono tabular-nums text-[#1E241E]">
+                      <td className="py-2.5 px-2 text-right font-mono tabular-nums text-link-text-strong">
                         {formatPhp(row.gross_amount)}
                       </td>
-                      <td className="py-2.5 px-2 text-right font-mono tabular-nums font-semibold text-[#2E7D32]">
+                      <td className="py-2.5 px-2 text-right font-mono tabular-nums font-semibold text-link-deep">
                         {formatPhp(row.net_proceeds)}
                       </td>
-                      <td className="py-2.5 px-2 text-right font-mono tabular-nums text-[#1E241E]">
+                      <td className="py-2.5 px-2 text-right font-mono tabular-nums text-link-text-strong">
                         {row.monthly_payment > 0 ? formatPhp(row.monthly_payment) : '—'}
                       </td>
                       <td className="py-2.5 px-2">
@@ -1120,10 +1120,10 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                           <span
                             className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium border ${
                               row.decision_status === 'eligible'
-                                ? 'bg-[#EEF7EA] border-[#C5E1B8] text-[#2E7D32]'
+                                ? 'bg-link-tint border-link-tint-border text-link-deep'
                                 : row.decision_status === 'ineligible'
-                                  ? 'bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]'
-                                  : 'bg-[#FFFBEB] border-[#FDE68A] text-[#B45309]'
+                                  ? 'bg-link-danger-bg border-link-danger-border text-link-danger'
+                                  : 'bg-link-warning-bg border-link-warning-border text-link-warning'
                             }`}
                           >
                             {row.decision_status === 'eligible'
@@ -1136,10 +1136,10 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                             <span
                               className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold border ${
                                 row.member_decision === 'approved'
-                                  ? 'bg-[#EEF7EA] border-[#A7D7A0] text-[#2E7D32]'
+                                  ? 'bg-link-tint border-link-tint-border text-link-deep'
                                   : row.member_decision === 'declined'
-                                    ? 'bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C]'
-                                    : 'bg-[#F5F5F5] border-[#DCDCDC] text-[#6B726B]'
+                                    ? 'bg-link-danger-bg border-link-danger-border text-link-danger'
+                                    : 'bg-link-canvas border-link-border-strong text-link-text-muted'
                               }`}
                             >
                               Member:{' '}
@@ -1152,7 +1152,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                           )}
                         </div>
                       </td>
-                      <td className="py-2.5 px-2 text-[#6B726B]">
+                      <td className="py-2.5 px-2 text-link-text-muted">
                         <div>{row.created_by_name || 'Staff'}</div>
                         <div className="text-[10px]">{formatDateTime(row.created_at)}</div>
                       </td>
@@ -1160,7 +1160,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                         <button
                           type="button"
                           onClick={() => void handleRestoreAssessment(row)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#C5E1B8] bg-[#EEF7EA] text-[#2E7D32] font-semibold hover:bg-[#DCF0D5]"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-link-tint-border bg-link-tint text-link-deep font-semibold hover:bg-link-tint"
                         >
                           <RotateCcw className="w-3 h-3" />
                           <span>Restore</span>
@@ -1184,14 +1184,14 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
         >
           {showPayslipPanel && threadContext && (
             <aside className="xl:col-span-4 xl:sticky xl:top-4 space-y-3">
-              <div className="bg-white border border-[#C5E1B8] rounded-xl shadow-xs overflow-hidden">
+              <div className="bg-link-surface border border-link-tint-border rounded-xl shadow-xs overflow-hidden">
                 <div className="px-4 py-3 bg-[#F6FBF4] border-b border-[#DCEFD4] flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-[#2E7D32]">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-link-deep">
                       <Paperclip className="w-3.5 h-3.5 shrink-0" />
                       <span>Linked Request &amp; Payslip</span>
                     </div>
-                    <p className="text-xs font-semibold text-[#1E241E] truncate mt-0.5">
+                    <p className="text-xs font-semibold text-link-text-strong truncate mt-0.5">
                       {threadContext.conversationCode} · {threadContext.subject}
                     </p>
                   </div>
@@ -1199,7 +1199,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                     type="button"
                     onClick={() => setShowPayslipPanel(false)}
                     title="Hide Payslip Panel"
-                    className="p-1 rounded text-[#6B726B] hover:text-[#1E241E] hover:bg-white"
+                    className="p-1 rounded text-link-text-muted hover:text-link-text-strong hover:bg-link-surface"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1207,17 +1207,17 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
 
                 {/* Member Intake Summary + One-Click Apply */}
                 {(threadContext.employeeNumber || Object.keys(threadContext.intakeData).length > 0) && (
-                  <div className="px-4 py-3 border-b border-[#ECEEEC] space-y-2 text-xs">
+                  <div className="px-4 py-3 border-b border-link-border-subtle space-y-2 text-xs">
                     <div className="flex flex-wrap gap-1.5">
                       {threadContext.employeeNumber && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#F5F5F5] border border-[#E0E0E0] text-[#1E241E] font-mono text-[11px]">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-link-canvas border border-[#E0E0E0] text-link-text-strong font-mono text-[11px]">
                           Emp #: {threadContext.employeeNumber}
                         </span>
                       )}
                       {(threadContext.intakeData.preferredLoanType ||
                         threadContext.intakeData.existingLoanType ||
                         threadContext.intakeData.loanType) && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EEF7EA] border border-[#C5E1B8] text-[#2E7D32] font-medium text-[11px]">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-link-tint border border-link-tint-border text-link-deep font-medium text-[11px]">
                           Product:{' '}
                           {threadContext.intakeData.preferredLoanType ||
                             threadContext.intakeData.existingLoanType ||
@@ -1225,7 +1225,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                         </span>
                       )}
                       {threadContext.intakeData.desiredAmount && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] font-medium text-[11px]">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-link-info-bg border border-link-info-border text-link-info font-medium text-[11px]">
                           Target: {threadContext.intakeData.desiredAmount}
                         </span>
                       )}
@@ -1243,7 +1243,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                               setInputs((prev) => ({ ...prev, grossAmount: numeric }));
                               feedback.notify(`Applied target amount ${formatPhp(numeric)}.`, 'info');
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#BFDBFE] bg-[#EFF6FF] text-[11px] font-semibold text-[#1D4ED8] hover:bg-[#DBEAFE]"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded border border-link-info-border bg-link-info-bg text-[11px] font-semibold text-link-info hover:bg-[#DBEAFE]"
                           >
                             Apply Target ({formatPhp(numeric)})
                           </button>
@@ -1269,7 +1269,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                               handleProductChange(matched.productId);
                               feedback.notify(`Selected ${matched.name}.`, 'info');
                             }}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#C5E1B8] bg-[#EEF7EA] text-[11px] font-semibold text-[#2E7D32] hover:bg-[#DCF0D5]"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded border border-link-tint-border bg-link-tint text-[11px] font-semibold text-link-deep hover:bg-link-tint"
                           >
                             Use {matched.name}
                           </button>
@@ -1284,7 +1284,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                   {loadingThreadContext ? (
                     <LoadingRows rows={3} />
                   ) : threadContext.attachments.length === 0 ? (
-                    <div className="p-4 rounded-lg bg-[#FAFAFA] border border-dashed border-[#DCDCDC] text-center text-xs text-[#6B726B]">
+                    <div className="p-4 rounded-lg bg-link-surface-alt border border-dashed border-link-border-strong text-center text-xs text-link-text-muted">
                       No payslip or document attachments found on this thread yet.
                     </div>
                   ) : (
@@ -1300,8 +1300,8 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                                 onClick={() => setSelectedAttId(att.id)}
                                 className={`px-2 py-1 rounded text-[11px] font-medium border truncate max-w-[180px] transition-colors ${
                                   active
-                                    ? 'bg-[#2E7D32] text-white border-[#2E7D32]'
-                                    : 'bg-white text-[#424242] border-[#DCDCDC] hover:bg-[#F5F5F5]'
+                                    ? 'bg-link-accent-bg text-white border-link-deep'
+                                    : 'bg-link-surface text-link-text border-link-border-strong hover:bg-link-surface-hover'
                                 }`}
                                 title={att.original_filename}
                               >
@@ -1312,9 +1312,9 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                         </div>
                       )}
 
-                      <div className="rounded-lg border border-[#ECEEEC] bg-[#FAFAFA] overflow-hidden">
+                      <div className="rounded-lg border border-link-border-subtle bg-link-surface-alt overflow-hidden">
                         {loadingPreview ? (
-                          <div className="p-6 text-center text-xs text-[#6B726B]">Loading payslip preview...</div>
+                          <div className="p-6 text-center text-xs text-link-text-muted">Loading payslip preview...</div>
                         ) : payslipPreview ? (
                           payslipPreview.mimeType.startsWith('image/') ? (
                             <img
@@ -1327,23 +1327,23 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                             <iframe
                               src={payslipPreview.url}
                               title={payslipPreview.filename}
-                              className="w-full h-[58vh] bg-white"
+                              className="w-full h-[58vh] bg-link-surface"
                             />
                           ) : (
-                            <div className="p-5 text-center text-xs text-[#6B726B]">
+                            <div className="p-5 text-center text-xs text-link-text-muted">
                               Preview unavailable for this file type. Use Download below to inspect.
                             </div>
                           )
                         ) : (
-                          <div className="p-5 text-center text-xs text-[#6B726B]">
+                          <div className="p-5 text-center text-xs text-link-text-muted">
                             Unable to load attachment preview.
                           </div>
                         )}
                       </div>
 
                       {payslipPreview && (
-                        <div className="flex items-center justify-between gap-2 text-[11px] text-[#6B726B]">
-                          <span className="truncate font-medium text-[#1E241E]" title={payslipPreview.filename}>
+                        <div className="flex items-center justify-between gap-2 text-[11px] text-link-text-muted">
+                          <span className="truncate font-medium text-link-text-strong" title={payslipPreview.filename}>
                             {payslipPreview.filename}
                           </span>
                           <div className="flex items-center gap-1.5 shrink-0">
@@ -1352,7 +1352,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                               <button
                                 type="button"
                                 onClick={() => setPayslipZoomOpen(true)}
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#DCDCDC] bg-white text-[#1E241E] hover:bg-[#F5F5F5] font-medium"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-link-border-strong bg-link-surface text-link-text-strong hover:bg-link-surface-hover font-medium"
                               >
                                 <Maximize2 className="w-3 h-3" />
                                 <span>Expand</span>
@@ -1361,7 +1361,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                             <a
                               href={payslipPreview.url}
                               download={payslipPreview.filename}
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#C5E1B8] bg-[#EEF7EA] text-[#2E7D32] hover:bg-[#DCF0D5] font-semibold"
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded border border-link-tint-border bg-link-tint text-link-deep hover:bg-link-tint font-semibold"
                             >
                               <Download className="w-3 h-3" />
                               <span>Download</span>
@@ -1402,7 +1402,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                         membershipNumber: '',
                       }));
                     }}
-                    className="text-xs text-[#6B726B] hover:text-[#1E241E] inline-flex items-center gap-1"
+                    className="text-xs text-link-text-muted hover:text-link-text-strong inline-flex items-center gap-1"
                   >
                     <X className="w-3.5 h-3.5" />
                     Unlink
@@ -1415,7 +1415,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                 <div className="relative">
                   <label className={labelClass}>Link Registered Member (Optional)</label>
                   <div className="relative">
-                    <Search className="w-4 h-4 text-[#7A827A] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Search className="w-4 h-4 text-link-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       value={memberSearchQuery}
@@ -1429,19 +1429,19 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                     />
                   </div>
                   {memberDropdownOpen && (
-                    <div className="absolute left-0 right-0 mt-1 bg-white border border-[#DCDCDC] rounded-lg shadow-lg z-30 max-h-56 overflow-y-auto divide-y divide-[#F0F2F0]">
-                      <div className="flex items-center justify-between px-3 py-1.5 bg-[#FAFAFA] text-[11px] text-[#6B726B]">
+                    <div className="absolute left-0 right-0 mt-1 bg-link-surface border border-link-border-strong rounded-lg shadow-lg z-30 max-h-56 overflow-y-auto divide-y divide-link-border-subtle">
+                      <div className="flex items-center justify-between px-3 py-1.5 bg-link-surface-alt text-[11px] text-link-text-muted">
                         <span>Select a member to prefill age &amp; link conversations</span>
                         <button
                           type="button"
                           onClick={() => setMemberDropdownOpen(false)}
-                          className="text-[#424242] hover:underline"
+                          className="text-link-text hover:underline"
                         >
                           Close
                         </button>
                       </div>
                       {memberSearchResults.length === 0 ? (
-                        <div className="px-3 py-3 text-xs text-[#6B726B]">
+                        <div className="px-3 py-3 text-xs text-link-text-muted">
                           No matching portal members found. You may enter walk-in borrower details below.
                         </div>
                       ) : (
@@ -1450,13 +1450,13 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                             key={m.id}
                             type="button"
                             onClick={() => handleSelectMember(m)}
-                            className="w-full text-left px-3 py-2 hover:bg-[#EEF7EA] transition-colors"
+                            className="w-full text-left px-3 py-2 hover:bg-link-tint transition-colors"
                           >
                             <div className="flex items-center justify-between gap-2 text-xs">
-                              <span className="font-semibold text-[#1E241E]">{m.full_name}</span>
-                              <span className="font-mono text-[11px] text-[#2E7D32]">{m.member_code}</span>
+                              <span className="font-semibold text-link-text-strong">{m.full_name}</span>
+                              <span className="font-mono text-[11px] text-link-deep">{m.member_code}</span>
                             </div>
-                            <p className="text-[11px] text-[#6B726B] mt-0.5">
+                            <p className="text-[11px] text-link-text-muted mt-0.5">
                               {m.membership_number || 'Pending Mem#'} · {m.branch_or_office || 'Main'} ·{' '}
                               {m.conversations.length} thread{m.conversations.length === 1 ? '' : 's'}
                             </p>
@@ -1468,17 +1468,17 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                 </div>
 
                 {linkedMember && (
-                  <div className="px-3 py-2 rounded-md bg-[#EEF7EA] border border-[#C5E1B8] text-xs flex items-center justify-between gap-2">
+                  <div className="px-3 py-2 rounded-md bg-link-tint border border-link-tint-border text-xs flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <User className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                      <User className="w-4 h-4 text-link-deep shrink-0" />
                       <div className="min-w-0">
-                        <p className="font-semibold text-[#1E241E] truncate">
+                        <p className="font-semibold text-link-text-strong truncate">
                           {linkedMember.full_name}{' '}
-                          <span className="font-mono font-normal text-[#375A39]">
+                          <span className="font-mono font-normal text-link-deep">
                             ({linkedMember.member_code})
                           </span>
                         </p>
-                        <p className="text-[11px] text-[#375A39] truncate">
+                        <p className="text-[11px] text-link-deep truncate">
                           {linkedMember.branch_or_office || 'Main Office'} ·{' '}
                           {linkedMember.conversations.length} linked chat thread
                           {linkedMember.conversations.length === 1 ? '' : 's'}
@@ -1537,11 +1537,11 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                 </div>
 
                 {/* Member Pay & Share Capital Inputs (moved into Member & Borrower Context) */}
-                <div className="pt-3 border-t border-[#ECEEEC] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="pt-3 border-t border-link-border-subtle grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className={labelClass}>
                       Monthly Net Pay (₱)
-                      {currentProduct.isApds && <span className="text-[#2E7D32]"> *</span>}
+                      {currentProduct.isApds && <span className="text-link-deep"> *</span>}
                     </label>
                     <input
                       type="number"
@@ -1606,12 +1606,12 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
               title="2. Loan Product & Terms"
               action={
                 currentProduct.isApds ? (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EEF7EA] border border-[#C5E1B8] text-[11px] font-semibold text-[#2E7D32]">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-link-tint border border-link-tint-border text-[11px] font-semibold text-link-deep">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     DepEd APDS
                   </span>
                 ) : (
-                  <span className="text-[11px] font-mono text-[#6B726B]">{currentProduct.shortCode}</span>
+                  <span className="text-[11px] font-mono text-link-text-muted">{currentProduct.shortCode}</span>
                 )
               }
             >
@@ -1634,7 +1634,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
 
                 {/* Conditional Car Loan Inputs */}
                 {currentProduct.showCarInputs && (
-                  <div className="p-3 rounded-md bg-[#F7FAF6] border border-[#DCE6DA] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="p-3 rounded-md bg-link-tint border border-link-tint-border grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className={labelClass}>Vehicle Unit Price (₱)</label>
                       <input
@@ -1672,7 +1672,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                       />
                     </div>
                     {assessment.carDownPaymentAmount !== null && (
-                      <p className="sm:col-span-2 text-[11px] text-[#375A39]">
+                      <p className="sm:col-span-2 text-[11px] text-link-deep">
                         Computed Down Payment: <strong className="font-mono">{formatPhp(assessment.carDownPaymentAmount)}</strong> · Financed Principal: <strong className="font-mono">{formatPhp(assessment.grossAmount)}</strong> · Fees: {currentProduct.carServiceFeePercent ?? currentProduct.serviceFeePercent}% product + {activeConfig.generalRules.globalCarServiceFeePercent}% global service fee, {currentProduct.carInsurancePercent ?? 0.6}% insurance, {formatPhp(currentProduct.carFilingFee ?? 1000)} filing fee.
                       </p>
                     )}
@@ -1681,10 +1681,10 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
 
                 {/* Conditional Bonus / Extra / Extreme Bonus Inputs & Guidance */}
                 {currentProduct.showExtraBonusInputs && (
-                  <div className="p-3 rounded-md bg-[#F7FAF6] border border-[#DCE6DA] space-y-2 text-[11px] text-[#375A39]">
+                  <div className="p-3 rounded-md bg-link-tint border border-link-tint-border space-y-2 text-[11px] text-link-deep">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-semibold text-[#1E241E]">{currentProduct.name} Rules</span>
-                      <span className="font-mono text-[#2E7D32]">
+                      <span className="font-semibold text-link-text-strong">{currentProduct.name} Rules</span>
+                      <span className="font-mono text-link-deep">
                         {currentProduct.allowedTermsMonths[0] ?? 6}m Lump Sum · {currentProduct.defaultAnnualRatePercent}% p.a. · +{formatPhp(currentProduct.bonusAdditionalDeduction ?? 50)} deduction
                       </span>
                     </div>
@@ -1745,10 +1745,10 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-1">
-                      <label className="text-xs font-medium text-[#424242]">
+                      <label className="text-xs font-medium text-link-text">
                         Gross Loan Amount (₱)
                         {currentProduct.grossAmountRule === 'Fixed' && (
-                          <span className="ml-1 text-[10px] font-mono text-[#2E7D32]">(Fixed)</span>
+                          <span className="ml-1 text-[10px] font-mono text-link-deep">(Fixed)</span>
                         )}
                       </label>
                       {currentProduct.grossAmountRule !== 'Fixed' &&
@@ -1761,7 +1761,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                                 grossAmount: assessment.suggestedLoanableAmount || 0,
                               })
                             }
-                            className="text-[11px] font-semibold text-[#2E7D32] hover:underline"
+                            className="text-[11px] font-semibold text-link-deep hover:underline"
                           >
                             Use Max ({formatPhp(assessment.suggestedLoanableAmount)})
                           </button>
@@ -1785,11 +1785,11 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                       }
                       placeholder="0.00"
                       className={`${inputClass} font-mono tabular-nums ${
-                        currentProduct.grossAmountRule === 'Fixed' ? 'bg-[#F5F5F5] text-[#424242]' : ''
+                        currentProduct.grossAmountRule === 'Fixed' ? 'bg-link-canvas text-link-text' : ''
                       }`}
                     />
                     {currentProduct.loanableAmountMessage && (
-                      <p className="text-[11px] text-[#6B726B] mt-1 leading-snug">
+                      <p className="text-[11px] text-link-text-muted mt-1 leading-snug">
                         {currentProduct.loanableAmountMessage}
                       </p>
                     )}
@@ -1824,7 +1824,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                         disabled={assessment.eligibleTerms.length === 0}
                         value={assessment.effectiveTermMonths}
                         onChange={(e) => handleTermChange(Number(e.target.value))}
-                        className={`${inputClass} font-mono tabular-nums disabled:bg-[#F5F5F5]`}
+                        className={`${inputClass} font-mono tabular-nums disabled:bg-link-canvas`}
                       >
                         {assessment.eligibleTerms.length === 0 ? (
                           <option value={0}>Ineligible (No Terms Available)</option>
@@ -1848,7 +1848,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                     <label className={labelClass}>
                       Annual Interest Rate (%){' '}
                       {apdsRateCeiling !== null && (
-                        <span className="font-mono text-[#2E7D32]">
+                        <span className="font-mono text-link-deep">
                           (Cap ≤ {apdsRateCeiling.toFixed(3)}%)
                         </span>
                       )}
@@ -1929,20 +1929,20 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                 </div>
 
                 {/* Structured Existing Loan Balance (Renewal Payoff by Loan Type) */}
-                <div className="pt-3 border-t border-[#ECEEEC] space-y-2.5">
+                <div className="pt-3 border-t border-link-border-subtle space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <div>
-                      <p className="text-xs font-semibold text-[#1E241E]">
+                      <p className="text-xs font-semibold text-link-text-strong">
                         Existing Loan Balance (Renewal Payoff)
                       </p>
-                      <p className="text-[11px] text-[#6B726B]">
+                      <p className="text-[11px] text-link-text-muted">
                         Select loan type and enter principal, interest, penalty, and other balances.
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={handleAddExistingLoanItem}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-[#C5E1B8] bg-[#EEF7EA] text-[#2E7D32] text-xs font-semibold hover:bg-[#DCF0D5] shrink-0"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-link-tint-border bg-link-tint text-link-deep text-xs font-semibold hover:bg-link-tint shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Loan</span>
@@ -1951,8 +1951,8 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
 
                   {existingLoanItems.length === 0 ? (
                     inputs.outstandingLoanBalance > 0 ? (
-                      <div className="p-2.5 rounded-md bg-[#FAFAFA] border border-[#E2E5E2] flex items-center justify-between gap-2 text-xs">
-                        <span className="text-[#424242]">
+                      <div className="p-2.5 rounded-md bg-link-surface-alt border border-link-border flex items-center justify-between gap-2 text-xs">
+                        <span className="text-link-text">
                           Legacy Existing Loan Balance:{' '}
                           <strong className="font-mono">{formatPhp(inputs.outstandingLoanBalance)}</strong>
                         </span>
@@ -1962,13 +1962,13 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                             setLastSaved(null);
                             setInputs((p) => ({ ...p, outstandingLoanBalance: 0 }));
                           }}
-                          className="text-[11px] text-[#B91C1C] hover:underline"
+                          className="text-[11px] text-link-danger hover:underline"
                         >
                           Clear
                         </button>
                       </div>
                     ) : (
-                      <p className="text-[11px] text-[#6B726B] italic">
+                      <p className="text-[11px] text-link-text-muted italic">
                         No existing loan payoffs added. Click &ldquo;Add Loan&rdquo; for renewals or payoffs.
                       </p>
                     )
@@ -1979,11 +1979,11 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                         return (
                           <div
                             key={item.id}
-                            className="p-2.5 rounded-md bg-[#FAFAFA] border border-[#E2E5E2] space-y-2"
+                            className="p-2.5 rounded-md bg-link-surface-alt border border-link-border space-y-2"
                           >
                             <div className="flex items-center gap-2">
                               <div className="flex-1 min-w-0">
-                                <label className="block text-[11px] font-medium text-[#424242] mb-0.5">
+                                <label className="block text-[11px] font-medium text-link-text mb-0.5">
                                   Existing Loan #{idx + 1} — Loan Type
                                 </label>
                                 <select
@@ -1996,7 +1996,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                                       loanTypeName: found ? found.name : 'Other Existing Loan',
                                     });
                                   }}
-                                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#BDBDBD] rounded-md text-[#1E241E]"
+                                  className="w-full px-2.5 py-1.5 text-xs bg-link-surface border border-link-border-strong rounded-md text-link-text-strong"
                                 >
                                   {activeConfig.products.map((p) => (
                                     <option key={p.productId} value={p.productId}>
@@ -2011,7 +2011,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                                 onClick={() => handleRemoveExistingLoanItem(item.id)}
                                 title="Remove existing loan"
                                 aria-label="Remove existing loan"
-                                className="mt-4 p-1.5 rounded-md text-[#6B726B] hover:text-[#B91C1C] hover:bg-[#FEF2F2]"
+                                className="mt-4 p-1.5 rounded-md text-link-text-muted hover:text-link-danger hover:bg-link-danger-bg"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -2019,7 +2019,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
 
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                               <div>
-                                <label className="block text-[10px] font-medium text-[#6B726B] mb-0.5">
+                                <label className="block text-[10px] font-medium text-link-text-muted mb-0.5">
                                   Principal (₱)
                                 </label>
                                 <input
@@ -2033,11 +2033,11 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                                     })
                                   }
                                   placeholder="0.00"
-                                  className="w-full px-2 py-1 text-xs font-mono tabular-nums bg-white border border-[#BDBDBD] rounded text-[#1E241E]"
+                                  className="w-full px-2 py-1 text-xs font-mono tabular-nums bg-link-surface border border-link-border-strong rounded text-link-text-strong"
                                 />
                               </div>
                               <div>
-                                <label className="block text-[10px] font-medium text-[#6B726B] mb-0.5">
+                                <label className="block text-[10px] font-medium text-link-text-muted mb-0.5">
                                   Interest (₱)
                                 </label>
                                 <input
@@ -2051,11 +2051,11 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                                     })
                                   }
                                   placeholder="0.00"
-                                  className="w-full px-2 py-1 text-xs font-mono tabular-nums bg-white border border-[#BDBDBD] rounded text-[#1E241E]"
+                                  className="w-full px-2 py-1 text-xs font-mono tabular-nums bg-link-surface border border-link-border-strong rounded text-link-text-strong"
                                 />
                               </div>
                               <div>
-                                <label className="block text-[10px] font-medium text-[#6B726B] mb-0.5">
+                                <label className="block text-[10px] font-medium text-link-text-muted mb-0.5">
                                   Penalty (₱)
                                 </label>
                                 <input
@@ -2069,11 +2069,11 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                                     })
                                   }
                                   placeholder="0.00"
-                                  className="w-full px-2 py-1 text-xs font-mono tabular-nums bg-white border border-[#BDBDBD] rounded text-[#1E241E]"
+                                  className="w-full px-2 py-1 text-xs font-mono tabular-nums bg-link-surface border border-link-border-strong rounded text-link-text-strong"
                                 />
                               </div>
                               <div>
-                                <label className="block text-[10px] font-medium text-[#6B726B] mb-0.5">
+                                <label className="block text-[10px] font-medium text-link-text-muted mb-0.5">
                                   Other (₱)
                                 </label>
                                 <input
@@ -2087,23 +2087,23 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                                     })
                                   }
                                   placeholder="0.00"
-                                  className="w-full px-2 py-1 text-xs font-mono tabular-nums bg-white border border-[#BDBDBD] rounded text-[#1E241E]"
+                                  className="w-full px-2 py-1 text-xs font-mono tabular-nums bg-link-surface border border-link-border-strong rounded text-link-text-strong"
                                 />
                               </div>
                             </div>
 
-                            <div className="flex items-center justify-between text-[11px] pt-1 border-t border-[#ECEEEC]">
-                              <span className="text-[#6B726B]">Payoff Subtotal</span>
-                              <span className="font-mono font-semibold text-[#1E241E]">
+                            <div className="flex items-center justify-between text-[11px] pt-1 border-t border-link-border-subtle">
+                              <span className="text-link-text-muted">Payoff Subtotal</span>
+                              <span className="font-mono font-semibold text-link-text-strong">
                                 {formatPhp(subtotal)}
                               </span>
                             </div>
                           </div>
                         );
                       })}
-                      <div className="flex items-center justify-between px-2.5 py-1.5 rounded bg-[#EEF7EA] border border-[#C5E1B8] text-xs">
-                        <span className="font-semibold text-[#2E7D32]">Total Existing Loan Payoff</span>
-                        <span className="font-mono font-bold text-[#2E7D32]">
+                      <div className="flex items-center justify-between px-2.5 py-1.5 rounded bg-link-tint border border-link-tint-border text-xs">
+                        <span className="font-semibold text-link-deep">Total Existing Loan Payoff</span>
+                        <span className="font-mono font-bold text-link-deep">
                           {formatPhp(computeExistingLoanItemsTotal(existingLoanItems))}
                         </span>
                       </div>
@@ -2126,7 +2126,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                     <button
                       type="button"
                       onClick={handleResetAllDeductions}
-                      className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#DCDCDC] bg-white text-[11px] font-medium text-[#424242] hover:bg-[#F5F5F5]"
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded border border-link-border-strong bg-link-surface text-[11px] font-medium text-link-text hover:bg-link-surface-hover"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>Reset All</span>
@@ -2135,7 +2135,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                   <button
                     type="button"
                     onClick={() => setAddingCustomDeduction((v) => !v)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#C5E1B8] bg-[#EEF7EA] text-[11px] font-semibold text-[#2E7D32] hover:bg-[#DCF0D5]"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-link-tint-border bg-link-tint text-[11px] font-semibold text-link-deep hover:bg-link-tint"
                   >
                     <Plus className="w-3 h-3" />
                     <span>Add Deduction</span>
@@ -2145,9 +2145,9 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
             >
               <div className="space-y-3">
                 {addingCustomDeduction && (
-                  <div className="p-2.5 rounded-md bg-[#F7FAF6] border border-[#C5E1B8] grid grid-cols-1 sm:grid-cols-12 gap-2 items-end text-xs">
+                  <div className="p-2.5 rounded-md bg-link-tint border border-link-tint-border grid grid-cols-1 sm:grid-cols-12 gap-2 items-end text-xs">
                     <div className="sm:col-span-5">
-                      <label className="block text-[10px] font-medium text-[#424242] mb-0.5">
+                      <label className="block text-[10px] font-medium text-link-text mb-0.5">
                         Deduction Label
                       </label>
                       <input
@@ -2155,11 +2155,11 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                         value={newDeductionLabel}
                         onChange={(e) => setNewDeductionLabel(e.target.value)}
                         placeholder="e.g. Notarial / Documentary Stamp"
-                        className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#BDBDBD] rounded text-[#1E241E]"
+                        className="w-full px-2.5 py-1.5 text-xs bg-link-surface border border-link-border-strong rounded text-link-text-strong"
                       />
                     </div>
                     <div className="sm:col-span-3">
-                      <label className="block text-[10px] font-medium text-[#424242] mb-0.5">
+                      <label className="block text-[10px] font-medium text-link-text mb-0.5">
                         Category
                       </label>
                       <select
@@ -2167,14 +2167,14 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                         onChange={(e) =>
                           setNewDeductionCategory(e.target.value as 'release' | 'outstanding')
                         }
-                        className="w-full px-2 py-1.5 text-xs bg-white border border-[#BDBDBD] rounded text-[#1E241E]"
+                        className="w-full px-2 py-1.5 text-xs bg-link-surface border border-link-border-strong rounded text-link-text-strong"
                       >
                         <option value="release">Release Charge</option>
                         <option value="outstanding">Outstanding Payoff</option>
                       </select>
                     </div>
                     <div className="sm:col-span-2">
-                      <label className="block text-[10px] font-medium text-[#424242] mb-0.5">
+                      <label className="block text-[10px] font-medium text-link-text mb-0.5">
                         Amount (₱)
                       </label>
                       <input
@@ -2184,7 +2184,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                         value={newDeductionAmount}
                         onChange={(e) => setNewDeductionAmount(e.target.value)}
                         placeholder="0.00"
-                        className="w-full px-2 py-1.5 text-xs font-mono tabular-nums bg-white border border-[#BDBDBD] rounded text-[#1E241E]"
+                        className="w-full px-2 py-1.5 text-xs font-mono tabular-nums bg-link-surface border border-link-border-strong rounded text-link-text-strong"
                       />
                     </div>
                     <div className="sm:col-span-2 flex items-center gap-1">
@@ -2192,14 +2192,14 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                         type="button"
                         disabled={!newDeductionLabel.trim()}
                         onClick={handleAddCustomDeduction}
-                        className="flex-1 px-2.5 py-1.5 rounded bg-[#2E7D32] text-white text-xs font-semibold hover:bg-[#256628] disabled:opacity-50"
+                        className="flex-1 px-2.5 py-1.5 rounded bg-link-accent-bg text-white text-xs font-semibold hover:bg-link-accent-hover disabled:opacity-50"
                       >
                         Add
                       </button>
                       <button
                         type="button"
                         onClick={() => setAddingCustomDeduction(false)}
-                        className="p-1.5 rounded border border-[#DCDCDC] bg-white text-[#6B726B] hover:text-[#1E241E]"
+                        className="p-1.5 rounded border border-link-border-strong bg-link-surface text-link-text-muted hover:text-link-text-strong"
                         aria-label="Cancel custom deduction"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -2211,16 +2211,16 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-[#ECEEEC] text-[#6B726B]">
+                      <tr className="border-b border-link-border-subtle text-link-text-muted">
                         <th className="py-1.5 pr-3 font-medium">Deduction Item</th>
                         <th className="py-1.5 px-2 font-medium">Category</th>
                         <th className="py-1.5 pl-2 font-medium text-right w-44">Amount (₱)</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#F0F2F0]">
+                    <tbody className="divide-y divide-link-border-subtle">
                       {assessment.deductions.length === 0 ? (
                         <tr>
-                          <td colSpan={3} className="py-3 text-[#6B726B]">
+                          <td colSpan={3} className="py-3 text-link-text-muted">
                             No release or outstanding deductions from loan proceeds for the current inputs.
                           </td>
                         </tr>
@@ -2229,20 +2229,20 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                             <tr key={d.key}>
                               <td className="py-2 pr-3">
                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span className="font-medium text-[#1E241E]">{d.label}</span>
+                                  <span className="font-medium text-link-text-strong">{d.label}</span>
                                   {d.isOverridden && (
-                                    <span className="px-1.5 py-0.5 rounded bg-[#FFFBEB] border border-[#FDE68A] text-[10px] font-semibold text-[#B45309]">
+                                    <span className="px-1.5 py-0.5 rounded bg-link-warning-bg border border-link-warning-border text-[10px] font-semibold text-link-warning">
                                       Edited (Auto: {formatPhp(d.computedAmount ?? d.amount)})
                                     </span>
                                   )}
                                   {d.isCustom && (
-                                    <span className="px-1.5 py-0.5 rounded bg-[#EEF7EA] border border-[#C5E1B8] text-[10px] font-semibold text-[#2E7D32]">
+                                    <span className="px-1.5 py-0.5 rounded bg-link-tint border border-link-tint-border text-[10px] font-semibold text-link-deep">
                                       Custom
                                     </span>
                                   )}
                                 </div>
                               </td>
-                              <td className="py-2 px-2 text-[#6B726B] whitespace-nowrap">
+                              <td className="py-2 px-2 text-link-text-muted whitespace-nowrap">
                                 {d.category === 'outstanding'
                                   ? 'Outstanding Payoff'
                                   : d.category === 'otc'
@@ -2264,10 +2264,10 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                                         d.isCustom
                                       )
                                     }
-                                    className={`w-28 px-2 py-1 text-right font-mono tabular-nums text-xs rounded border focus:outline-none focus:border-[#2E7D32] ${
+                                    className={`w-28 px-2 py-1 text-right font-mono tabular-nums text-xs rounded border focus:outline-none focus:border-link-deep ${
                                       d.isOverridden
-                                        ? 'bg-[#FFFDF5] border-[#F59E0B] text-[#92400E] font-semibold'
-                                        : 'bg-white border-[#DCDCDC] text-[#1E241E]'
+                                        ? 'bg-link-warning-bg border-link-warning text-link-warning font-semibold'
+                                        : 'bg-link-surface border-link-border-strong text-link-text-strong'
                                     }`}
                                   />
                                   {d.isOverridden && (
@@ -2276,7 +2276,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                                       onClick={() => handleResetSingleDeduction(d.key)}
                                       title="Reset to auto-calculated amount"
                                       aria-label={`Reset ${d.label}`}
-                                      className="p-1 rounded text-[#6B726B] hover:text-[#2E7D32] hover:bg-[#EEF7EA]"
+                                      className="p-1 rounded text-link-text-muted hover:text-link-deep hover:bg-link-tint"
                                     >
                                       <RotateCcw className="w-3.5 h-3.5" />
                                     </button>
@@ -2287,7 +2287,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                                       onClick={() => handleRemoveCustomDeduction(d.key)}
                                       title="Remove custom deduction"
                                       aria-label={`Remove ${d.label}`}
-                                      className="p-1 rounded text-[#6B726B] hover:text-[#B91C1C] hover:bg-[#FEF2F2]"
+                                      className="p-1 rounded text-link-text-muted hover:text-link-danger hover:bg-link-danger-bg"
                                     >
                                       <Trash2 className="w-3.5 h-3.5" />
                                     </button>
@@ -2297,21 +2297,21 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                             </tr>
                           ))
                       )}
-                      <tr className="bg-[#FAFAFA] font-semibold">
-                        <td colSpan={2} className="py-2 pr-3 text-[#424242]">
+                      <tr className="bg-link-surface-alt font-semibold">
+                        <td colSpan={2} className="py-2 pr-3 text-link-text">
                           Total Proceeds Deductions
                         </td>
-                        <td className="py-2 pl-2 text-right font-mono tabular-nums text-[#B45309]">
+                        <td className="py-2 pl-2 text-right font-mono tabular-nums text-link-warning">
                           {formatPhp(assessment.totalDeductions)}
                         </td>
                       </tr>
-                      <tr className="bg-[#EEF7EA] font-bold">
-                        <td colSpan={2} className="py-2.5 pr-3 text-[#1E241E]">
+                      <tr className="bg-link-tint font-bold">
+                        <td colSpan={2} className="py-2.5 pr-3 text-link-text-strong">
                           Estimated Net Cash Proceeds
                         </td>
                         <td
                           className={`py-2.5 pl-2 text-right font-mono tabular-nums ${
-                            assessment.netProceeds <= 0 ? 'text-[#B91C1C]' : 'text-[#2E7D32]'
+                            assessment.netProceeds <= 0 ? 'text-link-danger' : 'text-link-deep'
                           }`}
                         >
                           {formatPhp(assessment.netProceeds)}
@@ -2325,52 +2325,52 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
             </Panel>
 
             {/* Hero Financial Summary Strip + Action Bar */}
-            <section className="bg-white border border-[#E2E5E2] rounded-lg overflow-hidden">
-              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#ECEEEC]">
+            <section className="bg-link-surface border border-link-border rounded-lg overflow-hidden">
+              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-link-border-subtle">
                 <div className="p-4">
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-[#6B726B]">
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-link-text-muted">
                     Gross Loan
                   </p>
-                  <p className="text-lg font-bold font-mono tabular-nums text-[#1E241E] mt-1">
+                  <p className="text-lg font-bold font-mono tabular-nums text-link-text-strong mt-1">
                     {formatPhp(assessment.grossAmount)}
                   </p>
-                  <p className="text-[11px] text-[#6B726B] mt-0.5 font-mono">
+                  <p className="text-[11px] text-link-text-muted mt-0.5 font-mono">
                     {assessment.effectiveTermMonths}m @ {assessment.effectiveAnnualRatePercent.toFixed(2)}%
                   </p>
                 </div>
                 <div className="p-4">
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-[#6B726B]">
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-link-text-muted">
                     Proceeds Deductions
                   </p>
-                  <p className="text-lg font-bold font-mono tabular-nums text-[#B45309] mt-1">
+                  <p className="text-lg font-bold font-mono tabular-nums text-link-warning mt-1">
                     {formatPhp(assessment.totalDeductions)}
                   </p>
-                  <p className="text-[11px] text-[#6B726B] mt-0.5">
+                  <p className="text-[11px] text-link-text-muted mt-0.5">
                     {assessment.deductions.length} line item{assessment.deductions.length === 1 ? '' : 's'}
                   </p>
                 </div>
-                <div className="p-4 bg-[#EEF7EA]/60">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-[#2E7D32]">
+                <div className="p-4 bg-link-tint/60">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-link-deep">
                     Est. Net Proceeds
                   </p>
                   <p
                     className={`text-lg font-bold font-mono tabular-nums mt-1 ${
-                      assessment.netProceeds <= 0 ? 'text-[#B91C1C]' : 'text-[#2E7D32]'
+                      assessment.netProceeds <= 0 ? 'text-link-danger' : 'text-link-deep'
                     }`}
                   >
                     {formatPhp(assessment.netProceeds)}
                   </p>
-                  <p className="text-[11px] text-[#375A39] mt-0.5">Cash release estimate</p>
+                  <p className="text-[11px] text-link-deep mt-0.5">Cash release estimate</p>
                 </div>
                 <div className="p-4">
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-[#6B726B]">
+                  <p className="text-[11px] font-medium uppercase tracking-wide text-link-text-muted">
                     {assessment.calculationMethod === 'LumpSum'
                       ? 'Total Due at End'
                       : assessment.calculationMethod === 'NoAmortization'
                         ? 'Settlement Total'
                         : 'Monthly Payment'}
                   </p>
-                  <p className="text-lg font-bold font-mono tabular-nums text-[#1E241E] mt-1">
+                  <p className="text-lg font-bold font-mono tabular-nums text-link-text-strong mt-1">
                     {assessment.calculationMethod === 'LumpSum' ||
                     assessment.calculationMethod === 'NoAmortization'
                       ? formatPhp(assessment.totalScheduledPayments)
@@ -2380,8 +2380,8 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                     <p
                       className={`text-[11px] font-mono mt-0.5 ${
                         assessment.postDeductionNetPay < DEPED_APDS_CEILINGS.minNetTakeHomePay
-                          ? 'text-[#B91C1C] font-semibold'
-                          : 'text-[#2E7D32]'
+                          ? 'text-link-danger font-semibold'
+                          : 'text-link-deep'
                       }`}
                     >
                       NTHP: {formatPhp(assessment.postDeductionNetPay)}
@@ -2390,13 +2390,13 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                         : ''}
                     </p>
                   ) : assessment.calculationMethod === 'LumpSum' ? (
-                    <p className="text-[11px] text-[#6B726B] mt-0.5 font-mono">
+                    <p className="text-[11px] text-link-text-muted mt-0.5 font-mono">
                       {assessment.lumpSumEndDate
                         ? `Due ${assessment.lumpSumEndDate}`
                         : `Int ${formatPhp(assessment.totalScheduledInterest)}${assessment.bonusAdditionalDeductionAmount > 0 ? ` + ${formatPhp(assessment.bonusAdditionalDeductionAmount)}` : ''}`}
                     </p>
                   ) : (
-                    <p className="text-[11px] text-[#6B726B] mt-0.5">
+                    <p className="text-[11px] text-link-text-muted mt-0.5">
                       {assessment.advanceInterestDeductedUpfront
                         ? 'Principal only (0% sched.)'
                         : assessment.monthlySurchargeAmount > 0
@@ -2408,7 +2408,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
               </div>
 
               {/* Action Toolbar */}
-              <div className="px-4 py-2.5 bg-[#FAFAFA] border-t border-[#ECEEEC] flex flex-wrap items-center gap-2">
+              <div className="px-4 py-2.5 bg-link-surface-alt border-t border-link-border-subtle flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   disabled={saving}
@@ -2423,7 +2423,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                     type="button"
                     disabled={saving}
                     onClick={() => void handleOpenSendToChat()}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-md bg-[#EEF7EA] text-[#2E7D32] border border-[#C5E1B8] hover:bg-[#DCF0D5] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-md bg-link-tint text-link-deep border border-link-tint-border hover:bg-link-tint transition-colors whitespace-nowrap"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>Send Summary to Chat</span>
@@ -2433,7 +2433,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                   <button
                     type="button"
                     onClick={() => setPrintOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-white text-[#424242] border border-[#BDBDBD] hover:bg-[#F5F5F5]"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-link-surface text-link-text border border-link-border-strong hover:bg-link-surface-hover"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>Print Preview</span>
@@ -2441,17 +2441,17 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                   <button
                     type="button"
                     onClick={handleExportPdf}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-white text-[#424242] border border-[#BDBDBD] hover:bg-[#F5F5F5]"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-link-surface text-link-text border border-link-border-strong hover:bg-link-surface-hover"
                   >
-                    <FileText className="w-3.5 h-3.5 text-[#2E7D32]" />
+                    <FileText className="w-3.5 h-3.5 text-link-deep" />
                     <span>Export PDF</span>
                   </button>
                   <button
                     type="button"
                     onClick={handleExportCsv}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-white text-[#424242] border border-[#BDBDBD] hover:bg-[#F5F5F5]"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md bg-link-surface text-link-text border border-link-border-strong hover:bg-link-surface-hover"
                   >
-                    <FileSpreadsheet className="w-3.5 h-3.5 text-[#2E7D32]" />
+                    <FileSpreadsheet className="w-3.5 h-3.5 text-link-deep" />
                     <span>Export CSV</span>
                   </button>
                 </div>
@@ -2478,17 +2478,17 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
             >
               <div className="space-y-3">
                 {/* Current product's loanable-amount suggestion appears FIRST */}
-                <div className="p-3 rounded-md bg-[#F7FAF6] border border-[#DCE6DA] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="p-3 rounded-md bg-link-tint border border-link-tint-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
-                    <p className="text-xs font-semibold text-[#1E241E]">
+                    <p className="text-xs font-semibold text-link-text-strong">
                       {assessment.productName} — Suggested Loanable Amount:{' '}
-                      <span className="font-mono text-[#2E7D32]">
+                      <span className="font-mono text-link-deep">
                         {assessment.suggestedLoanableAmount !== null
                           ? formatPhp(assessment.suggestedLoanableAmount)
                           : 'Manual / Cooperative Review'}
                       </span>
                     </p>
-                    <p className="text-[11px] text-[#4B584B] mt-0.5">{assessment.suggestedLoanableReason}</p>
+                    <p className="text-[11px] text-link-text-muted mt-0.5">{assessment.suggestedLoanableReason}</p>
                   </div>
                 </div>
 
@@ -2499,18 +2499,18 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                       key={check.code}
                       className={`px-3 py-2 rounded-md border text-xs flex items-start gap-2 ${
                         check.severity === 'block'
-                          ? 'bg-[#FEF2F2] border-[#FECACA] text-[#991B1B]'
+                          ? 'bg-link-danger-bg border-link-danger-border text-link-danger'
                           : check.severity === 'warning'
-                            ? 'bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]'
-                            : 'bg-[#FAFAFA] border-[#ECEEEC] text-[#334133]'
+                            ? 'bg-link-warning-bg border-link-warning-border text-link-warning'
+                            : 'bg-link-surface-alt border-link-border-subtle text-link-text'
                       }`}
                     >
                       {check.severity === 'block' ? (
-                        <XCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#B91C1C]" />
+                        <XCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-link-danger" />
                       ) : check.severity === 'warning' ? (
-                        <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#D97706]" />
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-link-warning" />
                       ) : (
-                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#2E7D32]" />
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-link-deep" />
                       )}
                       <div>
                         <span className="font-semibold">{check.title}:</span>{' '}
@@ -2521,43 +2521,43 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                 </div>
 
                 {assessment.reassessmentEstimate && (
-                  <div className="px-3 py-2 rounded-md bg-[#EFF6FF] border border-[#BFDBFE] text-xs text-[#1E40AF]">
+                  <div className="px-3 py-2 rounded-md bg-link-info-bg border border-link-info-border text-xs text-link-info">
                     <strong>Reassessment Timing Advisory:</strong> {assessment.reassessmentEstimate.note}
                   </div>
                 )}
 
                 {assessment.depedComplianceNote && (
-                  <div className="px-3 py-2 rounded-md bg-[#EEF7EA] border border-[#C5E1B8] text-[11px] text-[#2B4B2D] leading-relaxed">
+                  <div className="px-3 py-2 rounded-md bg-link-tint border border-link-tint-border text-[11px] text-link-deep leading-relaxed">
                     {assessment.depedComplianceNote}
                   </div>
                 )}
 
                 {/* Collapsed Share-Capital Offset & Alternative Products Group */}
-                <div className="border border-[#E2E5E2] rounded-md overflow-hidden">
+                <div className="border border-link-border rounded-md overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setAlternativesExpanded((v) => !v)}
-                    className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#FAFAFA] hover:bg-[#F2F4F2] text-xs font-semibold text-[#1E241E]"
+                    className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-link-surface-alt hover:bg-link-canvas text-xs font-semibold text-link-text-strong"
                   >
                     <span className="inline-flex items-center gap-1.5">
                       {alternativesExpanded ? (
-                        <ChevronDown className="w-4 h-4 text-[#2E7D32]" />
+                        <ChevronDown className="w-4 h-4 text-link-deep" />
                       ) : (
-                        <ChevronRight className="w-4 h-4 text-[#6B726B]" />
+                        <ChevronRight className="w-4 h-4 text-link-text-muted" />
                       )}
-                      <Sparkles className="w-3.5 h-3.5 text-[#2E7D32]" />
+                      <Sparkles className="w-3.5 h-3.5 text-link-deep" />
                       <span>
                         Share-Capital Offset &amp; Alternative Product Estimates (
                         {assessment.alternatives.length})
                       </span>
                     </span>
-                    <span className="text-[11px] font-normal text-[#6B726B]">Advisory estimates</span>
+                    <span className="text-[11px] font-normal text-link-text-muted">Advisory estimates</span>
                   </button>
 
                   {alternativesExpanded && (
-                    <div className="p-3 space-y-3 border-t border-[#ECEEEC] bg-white text-xs">
+                    <div className="p-3 space-y-3 border-t border-link-border-subtle bg-link-surface text-xs">
                       {assessment.alternatives.length === 0 ? (
-                        <p className="text-[#6B726B]">
+                        <p className="text-link-text-muted">
                           No additional net-pay-based alternative products qualify under the current inputs.
                         </p>
                       ) : (
@@ -2584,30 +2584,30 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                             .filter((grp) => grp.items.length > 0)
                             .map((grp) => (
                               <div key={grp.key} className="space-y-1">
-                                <p className="text-[11px] font-semibold uppercase tracking-wide text-[#5B665B]">
+                                <p className="text-[11px] font-semibold uppercase tracking-wide text-link-text-muted">
                                   {grp.label}
                                 </p>
-                                <div className="divide-y divide-[#F0F2F0] border border-[#ECEEEC] rounded-md">
+                                <div className="divide-y divide-link-border-subtle border border-link-border-subtle rounded-md">
                                   {grp.items.map((alt) => (
                                     <div
                                       key={alt.productId}
                                       className="p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                                     >
                                       <div className="min-w-0">
-                                        <p className="font-semibold text-[#1E241E]">{alt.productName}</p>
-                                        <p className="text-[11px] text-[#6B726B] mt-0.5">{alt.reason}</p>
+                                        <p className="font-semibold text-link-text-strong">{alt.productName}</p>
+                                        <p className="text-[11px] text-link-text-muted mt-0.5">{alt.reason}</p>
                                       </div>
                                       <div className="text-right shrink-0">
-                                        <p className="font-mono font-bold text-[#2E7D32] tabular-nums">
+                                        <p className="font-mono font-bold text-link-deep tabular-nums">
                                           {alt.rangeLabel ?? formatPhp(alt.estimatedMaxAmount || 0)}
                                         </p>
                                         {alt.estimatedNetProceeds !== null && (
-                                          <p className="text-[11px] font-mono text-[#375A39] tabular-nums">
+                                          <p className="text-[11px] font-mono text-link-deep tabular-nums">
                                             Est. Net: {formatPhp(alt.estimatedNetProceeds)}
                                           </p>
                                         )}
                                         {alt.estimatedMonthlyAmortization !== null && (
-                                          <p className="text-[11px] font-mono text-[#6B726B] tabular-nums">
+                                          <p className="text-[11px] font-mono text-link-text-muted tabular-nums">
                                             ~{formatPhp(alt.estimatedMonthlyAmortization)}/mo ({alt.termMonths}m)
                                           </p>
                                         )}
@@ -2621,21 +2621,21 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                       )}
 
                       {assessment.shareCapitalOffset.showNote && (
-                        <div className="p-2.5 rounded bg-[#FAFAFA] border border-[#ECEEEC]">
-                          <p className="font-semibold text-[#1E241E]">
+                        <div className="p-2.5 rounded bg-link-surface-alt border border-link-border-subtle">
+                          <p className="font-semibold text-link-text-strong">
                             Share-Capital Offset Guidance (Min {formatPhp(assessment.shareCapitalOffset.retainedMinimum)} · Max Age {assessment.shareCapitalOffset.maxEligibleAge})
                           </p>
-                          <p className="text-[#424242] mt-0.5">{assessment.shareCapitalOffset.note}</p>
+                          <p className="text-link-text mt-0.5">{assessment.shareCapitalOffset.note}</p>
                         </div>
                       )}
 
                       {assessment.shareCapitalRenewalExclusionNote && (
-                        <div className="p-2.5 rounded bg-[#FFFBEB] border border-[#FDE68A] text-[#92400E]">
+                        <div className="p-2.5 rounded bg-link-warning-bg border border-link-warning-border text-link-warning">
                           <p className="font-semibold">Share Capital Loan Renewal Note</p>
                           <p className="mt-0.5">{assessment.shareCapitalRenewalExclusionNote}</p>
                         </div>
                       )}
-                      <p className="text-[11px] text-[#6B726B] italic">
+                      <p className="text-[11px] text-link-text-muted italic">
                         Alternative figures are advisory estimates only, not loan approval decisions.
                       </p>
                     </div>
@@ -2645,36 +2645,36 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
             </Panel>
 
             {/* Collapsed-by-Default Term & Loanable Capacity Comparison Section */}
-            <section className="bg-white border border-[#E2E5E2] rounded-lg overflow-hidden">
+            <section className="bg-link-surface border border-link-border rounded-lg overflow-hidden">
               <button
                 type="button"
                 onClick={() => setComparisonExpanded((v) => !v)}
-                className="w-full flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-[#FAFAFA] transition-colors text-left"
+                className="w-full flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-link-surface-hover transition-colors text-left"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   {comparisonExpanded ? (
-                    <ChevronDown className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                    <ChevronDown className="w-4 h-4 text-link-deep shrink-0" />
                   ) : (
-                    <ChevronRight className="w-4 h-4 text-[#6B726B] shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-link-text-muted shrink-0" />
                   )}
                   <div>
-                    <h2 className="text-sm font-semibold text-[#1E241E]">
+                    <h2 className="text-sm font-semibold text-link-text-strong">
                       Term &amp; Loanable Capacity Comparison
                     </h2>
-                    <p className="text-[11px] text-[#6B726B]">
+                    <p className="text-[11px] text-link-text-muted">
                       Compares maximum suggested loanable amount and scheduled payments across every eligible term
                     </p>
                   </div>
                 </div>
-                <span className="text-xs font-medium text-[#2E7D32] shrink-0">
+                <span className="text-xs font-medium text-link-deep shrink-0">
                   {comparisonExpanded ? 'Hide' : 'Expand'}
                 </span>
               </button>
 
               {comparisonExpanded && (
-                <div className="px-5 pb-4 pt-1 border-t border-[#ECEEEC]">
+                <div className="px-5 pb-4 pt-1 border-t border-link-border-subtle">
                   {termComparison.length === 0 ? (
-                    <p className="text-xs text-[#6B726B] py-3">
+                    <p className="text-xs text-link-text-muted py-3">
                       {currentProduct.calculationMethod === 'NoAmortization' ||
                       currentProduct.calculationMethod === 'LumpSum'
                         ? 'Term & loanable capacity comparison is not applicable to Lump-Sum or NoAmortization products.'
@@ -2684,7 +2684,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                     <div className="overflow-x-auto">
                       <table className="w-full text-left text-xs">
                         <thead>
-                          <tr className="border-b border-[#ECEEEC] text-[#6B726B]">
+                          <tr className="border-b border-link-border-subtle text-link-text-muted">
                             <th className="py-2 pr-2 font-medium">Term</th>
                             <th className="py-2 px-2 font-medium text-right">Rate</th>
                             <th className="py-2 px-2 font-medium text-right">Suggested Max Loanable</th>
@@ -2698,16 +2698,16 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                             )}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#F0F2F0]">
+                        <tbody className="divide-y divide-link-border-subtle">
                           {termComparison.map((row) => (
                             <tr
                               key={row.termMonths}
                               onClick={() => handleTermChange(row.termMonths)}
                               className={`cursor-pointer transition-colors ${
-                                row.isCurrentTerm ? 'bg-[#EEF7EA] font-semibold' : 'hover:bg-[#FAFAFA]'
+                                row.isCurrentTerm ? 'bg-link-tint font-semibold' : 'hover:bg-link-surface-hover'
                               }`}
                             >
-                              <td className="py-2 pr-2 font-mono text-[#1E241E] whitespace-nowrap">
+                              <td className="py-2 pr-2 font-mono text-link-text-strong whitespace-nowrap">
                                 {row.termMonths} mos{row.isCurrentTerm ? ' ✓' : ''}
                               </td>
                               <td className="py-2 px-2 text-right font-mono tabular-nums whitespace-nowrap">
@@ -2716,7 +2716,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                               <td className="py-2 px-2 text-right font-mono tabular-nums whitespace-nowrap">
                                 {row.suggestedLoanableAmount !== null ? (
                                   <div className="inline-flex items-center justify-end gap-1.5">
-                                    <span className="font-semibold text-[#2E7D32]">
+                                    <span className="font-semibold text-link-deep">
                                       {formatPhp(row.suggestedLoanableAmount)}
                                     </span>
                                     {currentProduct.grossAmountRule !== 'Fixed' &&
@@ -2735,17 +2735,17 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                                                 : prev.annualInterestRatePercent,
                                             }));
                                           }}
-                                          className="px-1.5 py-0.5 rounded bg-white border border-[#C5E1B8] text-[10px] font-sans font-semibold text-[#2E7D32] hover:bg-[#DCF0D5]"
+                                          className="px-1.5 py-0.5 rounded bg-link-surface border border-link-tint-border text-[10px] font-sans font-semibold text-link-deep hover:bg-link-tint"
                                         >
                                           Apply
                                         </button>
                                       )}
                                   </div>
                                 ) : (
-                                  <span className="text-[#6B726B]">—</span>
+                                  <span className="text-link-text-muted">—</span>
                                 )}
                               </td>
-                              <td className="py-2 px-2 text-right font-mono tabular-nums text-[#1E241E] whitespace-nowrap">
+                              <td className="py-2 px-2 text-right font-mono tabular-nums text-link-text-strong whitespace-nowrap">
                                 {formatPhp(row.monthlyPayment)}
                               </td>
                               <td className="py-2 px-2 text-right font-mono tabular-nums whitespace-nowrap">
@@ -2757,7 +2757,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                               {assessment.isApds && (
                                 <td
                                   className={`py-2 pl-2 text-right font-mono tabular-nums whitespace-nowrap ${
-                                    row.meetsNthpFloor ? 'text-[#2E7D32]' : 'text-[#B91C1C]'
+                                    row.meetsNthpFloor ? 'text-link-deep' : 'text-link-danger'
                                   }`}
                                 >
                                   {row.postDeductionNetPay !== null
@@ -2776,34 +2776,34 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
             </section>
 
             {/* Collapsed-by-Default Detailed Repayment Schedule Section */}
-            <section className="bg-white border border-[#E2E5E2] rounded-lg overflow-hidden">
+            <section className="bg-link-surface border border-link-border rounded-lg overflow-hidden">
               <button
                 type="button"
                 onClick={() => setScheduleExpanded((v) => !v)}
-                className="w-full flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-[#FAFAFA] transition-colors text-left"
+                className="w-full flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-link-surface-hover transition-colors text-left"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   {scheduleExpanded ? (
-                    <ChevronDown className="w-4 h-4 text-[#2E7D32] shrink-0" />
+                    <ChevronDown className="w-4 h-4 text-link-deep shrink-0" />
                   ) : (
-                    <ChevronRight className="w-4 h-4 text-[#6B726B] shrink-0" />
+                    <ChevronRight className="w-4 h-4 text-link-text-muted shrink-0" />
                   )}
                   <div>
-                    <h2 className="text-sm font-semibold text-[#1E241E]">Repayment Schedule</h2>
-                    <p className="text-[11px] text-[#6B726B]">
+                    <h2 className="text-sm font-semibold text-link-text-strong">Repayment Schedule</h2>
+                    <p className="text-[11px] text-link-text-muted">
                       Installment-by-installment breakdown with final-installment rounding adjustment
                     </p>
                   </div>
                 </div>
-                <span className="text-xs font-medium text-[#2E7D32] shrink-0">
+                <span className="text-xs font-medium text-link-deep shrink-0">
                   {scheduleExpanded ? 'Hide' : 'Expand'}
                 </span>
               </button>
 
               {scheduleExpanded && (
-                <div className="px-5 pb-4 pt-1 border-t border-[#ECEEEC]">
+                <div className="px-5 pb-4 pt-1 border-t border-link-border-subtle">
                   {repaymentSchedule.length === 0 ? (
-                    <p className="text-xs text-[#6B726B] py-3">
+                    <p className="text-xs text-link-text-muted py-3">
                       {currentProduct.calculationMethod === 'NoAmortization' ||
                       currentProduct.calculationMethod === 'LumpSum'
                         ? `This product uses ${currentProduct.calculationMethod} (single settlement) and does not generate a monthly installment schedule.`
@@ -2812,8 +2812,8 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                   ) : (
                     <div className="overflow-x-auto max-h-96 overflow-y-auto">
                       <table className="w-full text-left text-xs">
-                        <thead className="sticky top-0 bg-white z-10">
-                          <tr className="border-b border-[#ECEEEC] text-[#6B726B]">
+                        <thead className="sticky top-0 bg-link-surface z-10">
+                          <tr className="border-b border-link-border-subtle text-link-text-muted">
                             <th className="py-2 pr-2 font-medium">#</th>
                             <th className="py-2 px-2 font-medium">Due Date</th>
                             <th className="py-2 px-2 font-medium text-right">Beginning</th>
@@ -2823,18 +2823,18 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                             <th className="py-2 pl-2 font-medium text-right">Ending</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#F0F2F0] font-mono tabular-nums">
+                        <tbody className="divide-y divide-link-border-subtle font-mono tabular-nums">
                           {repaymentSchedule.map((row) => (
-                            <tr key={row.installmentNumber} className="hover:bg-[#FAFAFA]">
-                              <td className="py-1.5 pr-2 text-[#6B726B]">{row.installmentNumber}</td>
-                              <td className="py-1.5 px-2 text-[#424242]">{row.dueDate}</td>
+                            <tr key={row.installmentNumber} className="hover:bg-link-surface-hover">
+                              <td className="py-1.5 pr-2 text-link-text-muted">{row.installmentNumber}</td>
+                              <td className="py-1.5 px-2 text-link-text">{row.dueDate}</td>
                               <td className="py-1.5 px-2 text-right">{formatPhp(row.beginningBalance)}</td>
                               <td className="py-1.5 px-2 text-right">{formatPhp(row.principalPayment)}</td>
                               <td className="py-1.5 px-2 text-right">{formatPhp(row.interestPayment)}</td>
-                              <td className="py-1.5 px-2 text-right font-semibold text-[#1E241E]">
+                              <td className="py-1.5 px-2 text-right font-semibold text-link-text-strong">
                                 {formatPhp(row.totalPayment)}
                               </td>
-                              <td className="py-1.5 pl-2 text-right text-[#2E7D32]">
+                              <td className="py-1.5 pl-2 text-right text-link-deep">
                                 {formatPhp(row.endingBalance)}
                               </td>
                             </tr>
@@ -2858,13 +2858,13 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
         title="Assessment Print Preview (Term Comparison Included; Schedule Omitted)"
         maxWidth="max-w-4xl"
       >
-        <div className="space-y-4 text-xs text-[#1E241E]">
-          <div className="flex items-center justify-between pb-3 border-b-2 border-[#2E7D32]">
+        <div className="space-y-4 text-xs text-link-text-strong">
+          <div className="flex items-center justify-between pb-3 border-b-2 border-link-deep">
             <div>
-              <h3 className="text-base font-bold text-[#1E241E]">
+              <h3 className="text-base font-bold text-link-text-strong">
                 QPSTEMPC — Member Loan Assessment Sheet
               </h3>
-              <p className="text-[11px] text-[#6B726B]">
+              <p className="text-[11px] text-link-text-muted">
                 Prepared by {user?.fullName || 'QPSTEMPC Staff'} · Config v{activeConfig.version}
                 {lastSaved ? ` · Ref ${lastSaved.code}` : ''}
               </p>
@@ -2885,46 +2885,46 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-[#FAFAFA] p-3 rounded border border-[#E2E5E2]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-link-surface-alt p-3 rounded border border-link-border">
             <div>
-              <span className="text-[#6B726B] block">Member</span>
+              <span className="text-link-text-muted block">Member</span>
               <span className="font-semibold">{inputs.memberName || 'Walk-in Member'}</span>
             </div>
             <div>
-              <span className="text-[#6B726B] block">Category / Age</span>
+              <span className="text-link-text-muted block">Category / Age</span>
               <span className="font-semibold">
                 {assessment.borrowerCategory}
                 {inputs.borrowerAge !== null ? ` · Age ${inputs.borrowerAge}` : ''}
               </span>
             </div>
             <div>
-              <span className="text-[#6B726B] block">Loan Product</span>
+              <span className="text-link-text-muted block">Loan Product</span>
               <span className="font-semibold">{assessment.productName}</span>
             </div>
             <div>
-              <span className="text-[#6B726B] block">Term &amp; Rate</span>
+              <span className="text-link-text-muted block">Term &amp; Rate</span>
               <span className="font-mono font-semibold">
                 {assessment.effectiveTermMonths}m @ {assessment.effectiveAnnualRatePercent.toFixed(3)}%
               </span>
             </div>
             <div>
-              <span className="text-[#6B726B] block">Gross Loan</span>
+              <span className="text-link-text-muted block">Gross Loan</span>
               <span className="font-mono font-bold">{formatPhp(assessment.grossAmount)}</span>
             </div>
             <div>
-              <span className="text-[#6B726B] block">Total Deductions</span>
-              <span className="font-mono font-bold text-[#B45309]">
+              <span className="text-link-text-muted block">Total Deductions</span>
+              <span className="font-mono font-bold text-link-warning">
                 {formatPhp(assessment.totalDeductions)}
               </span>
             </div>
             <div>
-              <span className="text-[#6B726B] block">Estimated Net Proceeds</span>
-              <span className="font-mono font-bold text-[#2E7D32]">
+              <span className="text-link-text-muted block">Estimated Net Proceeds</span>
+              <span className="font-mono font-bold text-link-deep">
                 {formatPhp(assessment.netProceeds)}
               </span>
             </div>
             <div>
-              <span className="text-[#6B726B] block">
+              <span className="text-link-text-muted block">
                 {assessment.calculationMethod === 'LumpSum'
                   ? 'Total Due at Term End'
                   : assessment.calculationMethod === 'NoAmortization'
@@ -2945,23 +2945,23 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
               <p className="font-semibold mb-1.5">
                 Term &amp; Loanable Capacity Comparison (Scheduled Payments Only — Excludes Release Deductions)
               </p>
-              <table className="w-full text-left border border-[#E2E5E2]">
-                <thead className="bg-[#F5F7F5]">
+              <table className="w-full text-left border border-link-border">
+                <thead className="bg-link-surface-alt">
                   <tr>
-                    <th className="p-2 border-b border-[#E2E5E2]">Term</th>
-                    <th className="p-2 border-b border-[#E2E5E2] text-right">Rate</th>
-                    <th className="p-2 border-b border-[#E2E5E2] text-right">Suggested Max</th>
-                    <th className="p-2 border-b border-[#E2E5E2] text-right">Monthly Payment</th>
-                    <th className="p-2 border-b border-[#E2E5E2] text-right">Total Interest</th>
-                    <th className="p-2 border-b border-[#E2E5E2] text-right">Total Scheduled</th>
+                    <th className="p-2 border-b border-link-border">Term</th>
+                    <th className="p-2 border-b border-link-border text-right">Rate</th>
+                    <th className="p-2 border-b border-link-border text-right">Suggested Max</th>
+                    <th className="p-2 border-b border-link-border text-right">Monthly Payment</th>
+                    <th className="p-2 border-b border-link-border text-right">Total Interest</th>
+                    <th className="p-2 border-b border-link-border text-right">Total Scheduled</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEEEC] font-mono tabular-nums">
+                <tbody className="divide-y divide-link-border-subtle font-mono tabular-nums">
                   {termComparison.map((row) => (
-                    <tr key={row.termMonths} className={row.isCurrentTerm ? 'bg-[#EEF7EA] font-semibold' : ''}>
+                    <tr key={row.termMonths} className={row.isCurrentTerm ? 'bg-link-tint font-semibold' : ''}>
                       <td className="p-2">{row.termMonths} mos</td>
                       <td className="p-2 text-right">{row.annualRatePercent.toFixed(3)}%</td>
-                      <td className="p-2 text-right text-[#2E7D32]">
+                      <td className="p-2 text-right text-link-deep">
                         {row.suggestedLoanableAmount !== null ? formatPhp(row.suggestedLoanableAmount) : '—'}
                       </td>
                       <td className="p-2 text-right">{formatPhp(row.monthlyPayment)}</td>
@@ -2974,7 +2974,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
             </div>
           )}
 
-          <p className="text-[11px] text-[#6B726B] pt-2 border-t border-[#ECEEEC]">
+          <p className="text-[11px] text-link-text-muted pt-2 border-t border-link-border-subtle">
             Advisory Estimate Only: Final loan eligibility, deduction verification, and approval remain subject
             to formal QPSTEMPC credit evaluation{assessment.isApds ? ' and DepEd APDS NTHP compliance verification' : ''}.
           </p>
@@ -3026,8 +3026,8 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                   onClick={() => setChatVisibility('public')}
                   className={`flex-1 px-3 py-2 rounded-md text-xs font-semibold border inline-flex items-center justify-center gap-1.5 ${
                     chatVisibility === 'public'
-                      ? 'bg-[#2E7D32] text-white border-[#2E7D32]'
-                      : 'bg-white text-[#424242] border-[#DCDCDC]'
+                      ? 'bg-link-accent-bg text-white border-link-deep'
+                      : 'bg-link-surface text-link-text border-link-border-strong'
                   }`}
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
@@ -3039,7 +3039,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
                   className={`flex-1 px-3 py-2 rounded-md text-xs font-semibold border inline-flex items-center justify-center gap-1.5 ${
                     chatVisibility === 'internal_note'
                       ? 'bg-[#B45309] text-white border-[#B45309]'
-                      : 'bg-white text-[#424242] border-[#DCDCDC]'
+                      : 'bg-link-surface text-link-text border-link-border-strong'
                   }`}
                 >
                   <Lock className="w-3.5 h-3.5" />
@@ -3060,7 +3060,7 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
             />
           </div>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#ECEEEC]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-link-border-subtle">
             <button type="button" onClick={() => setChatModalOpen(false)} className={secondaryBtnClass}>
               Cancel
             </button>
@@ -3095,16 +3095,16 @@ export function LoanCalculatorPage({ onNavigate }: LoanCalculatorPageProps) {
               <img
                 src={payslipPreview.url}
                 alt={payslipPreview.filename}
-                className="max-h-[75vh] mx-auto rounded border border-[#ECEEEC]"
+                className="max-h-[75vh] mx-auto rounded border border-link-border-subtle"
               />
             ) : payslipPreview.mimeType === 'application/pdf' ? (
               <iframe
                 src={payslipPreview.url}
                 title={payslipPreview.filename}
-                className="w-full h-[75vh] rounded border border-[#ECEEEC]"
+                className="w-full h-[75vh] rounded border border-link-border-subtle"
               />
             ) : (
-              <p className="text-xs text-[#6B726B]">Download to inspect this attachment.</p>
+              <p className="text-xs text-link-text-muted">Download to inspect this attachment.</p>
             )}
             <div className="flex justify-end gap-2">
               <a

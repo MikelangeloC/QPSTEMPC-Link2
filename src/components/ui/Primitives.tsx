@@ -26,18 +26,18 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-3.5 sm:flex-row sm:items-end sm:justify-between pb-4 border-b border-[#E2E5E2]">
+    <div className="flex flex-col gap-3.5 sm:flex-row sm:items-end sm:justify-between pb-4 border-b border-link-border">
       <div className="min-w-0 space-y-1">
         {eyebrow && (
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2E7D32]">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-link-deep">
             {eyebrow}
           </p>
         )}
-        <h1 className="text-xl sm:text-2xl font-semibold text-[#1E241E] tracking-tight text-balance leading-tight">
+        <h1 className="text-xl sm:text-2xl font-semibold text-link-text-strong tracking-tight text-balance leading-tight">
           {title}
         </h1>
         {subtitle && (
-          <p className="text-xs sm:text-[13px] text-[#616961] leading-relaxed max-w-3xl">
+          <p className="text-xs sm:text-[13px] text-link-text-muted leading-relaxed max-w-3xl">
             {subtitle}
           </p>
         )}
@@ -68,18 +68,18 @@ export function Panel({
 }) {
   return (
     <section
-      className={`bg-white border border-[#E2E5E2] rounded-xl shadow-[0_1px_2px_rgba(30,36,30,0.03)] overflow-hidden ${className}`}
+      className={`bg-link-surface border border-link-border rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.04)] overflow-hidden ${className}`}
     >
       {(title || action) && (
-        <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-[#ECEEEC] bg-[#FCFCFC]">
+        <div className="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-link-border-subtle bg-link-surface-alt">
           <div className="min-w-0">
             {title && (
-              <h2 className="text-sm font-semibold text-[#1E241E] tracking-tight truncate">
+              <h2 className="text-sm font-semibold text-link-text-strong tracking-tight truncate">
                 {title}
               </h2>
             )}
             {subtitle && (
-              <p className="text-xs text-[#616961] mt-0.5 leading-snug">{subtitle}</p>
+              <p className="text-xs text-link-text-muted mt-0.5 leading-snug">{subtitle}</p>
             )}
           </div>
           {action && <div className="shrink-0 flex items-center gap-2">{action}</div>}
@@ -87,7 +87,7 @@ export function Panel({
       )}
       <div className={noPadding ? '' : 'p-5'}>{children}</div>
       {footer && (
-        <div className="px-5 py-3 border-t border-[#ECEEEC] bg-[#FAFAFA] text-xs text-[#616961]">
+        <div className="px-5 py-3 border-t border-link-border-subtle bg-link-surface-alt text-xs text-link-text-muted">
           {footer}
         </div>
       )}
@@ -98,8 +98,8 @@ export function Panel({
 export function StatusIndicator({ status }: { status: string }) {
   const s = (status || '').toLowerCase();
   let Icon = Clock;
-  let textCls = 'text-[#424242]';
-  let bgCls = 'bg-[#F5F5F5] border-[#E2E5E2]';
+  let textCls = 'text-link-text';
+  let bgCls = 'bg-link-surface-alt border-link-border';
 
   if (
     [
@@ -124,8 +124,8 @@ export function StatusIndicator({ status }: { status: string }) {
     ].includes(s)
   ) {
     Icon = CheckCircle2;
-    textCls = 'text-[#2E7D32]';
-    bgCls = 'bg-[#EEF7EA] border-[#C5E1B8]';
+    textCls = 'text-link-success';
+    bgCls = 'bg-link-success-bg border-link-success-border';
   } else if (
     [
       'in_progress',
@@ -147,8 +147,8 @@ export function StatusIndicator({ status }: { status: string }) {
     ].includes(s)
   ) {
     Icon = Clock;
-    textCls = 'text-[#1D4ED8]';
-    bgCls = 'bg-[#EFF6FF] border-[#BFDBFE]';
+    textCls = 'text-link-info';
+    bgCls = 'bg-link-info-bg border-link-info-border';
   } else if (
     [
       'pending',
@@ -170,8 +170,8 @@ export function StatusIndicator({ status }: { status: string }) {
     ].includes(s)
   ) {
     Icon = AlertTriangle;
-    textCls = 'text-[#B45309]';
-    bgCls = 'bg-[#FFFBEB] border-[#FDE68A]';
+    textCls = 'text-link-warning';
+    bgCls = 'bg-link-warning-bg border-link-warning-border';
   } else if (
     [
       'blocked',
@@ -192,8 +192,8 @@ export function StatusIndicator({ status }: { status: string }) {
     ].includes(s)
   ) {
     Icon = XCircle;
-    textCls = 'text-[#B91C1C]';
-    bgCls = 'bg-[#FEF2F2] border-[#FECACA]';
+    textCls = 'text-link-danger';
+    bgCls = 'bg-link-danger-bg border-link-danger-border';
   }
 
   const label = s.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
@@ -212,12 +212,12 @@ export function PriorityText({ priority }: { priority: string }) {
   const p = (priority || 'medium').toLowerCase();
   const cfg =
     p === 'critical' || p === 'urgent'
-      ? { text: 'text-[#B91C1C] font-semibold', dot: 'bg-[#B91C1C]' }
+      ? { text: 'text-link-danger font-semibold', dot: 'bg-link-danger' }
       : p === 'high'
-        ? { text: 'text-[#B45309] font-medium', dot: 'bg-[#D97706]' }
+        ? { text: 'text-link-warning font-medium', dot: 'bg-link-warning' }
         : p === 'low'
-          ? { text: 'text-[#616961]', dot: 'bg-[#BDBDBD]' }
-          : { text: 'text-[#424242] font-medium', dot: 'bg-[#6DBE45]' };
+          ? { text: 'text-link-text-muted', dot: 'bg-link-border-strong' }
+          : { text: 'text-link-text font-medium', dot: 'bg-link-green' };
   return (
     <span className={`inline-flex items-center gap-1.5 text-xs capitalize whitespace-nowrap ${cfg.text}`}>
       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${cfg.dot}`} aria-hidden="true" />
@@ -234,7 +234,7 @@ export function DeadlineLabel({
   status?: string;
 }) {
   if (!date) {
-    return <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">—</span>;
+    return <span className="font-mono text-[12px] text-link-text-muted tabular-nums">—</span>;
   }
 
   const normalized = (status || '').toLowerCase();
@@ -250,16 +250,16 @@ export function DeadlineLabel({
     <span
       className={`inline-flex items-center gap-1 font-mono text-[12px] tabular-nums whitespace-nowrap ${
         isOverdue
-          ? 'text-[#B91C1C] font-semibold'
+          ? 'text-link-danger font-semibold'
           : isDueSoon
-            ? 'text-[#A16207] font-medium'
-            : 'text-[#424242]'
+            ? 'text-link-warning font-medium'
+            : 'text-link-text'
       }`}
     >
       {(isOverdue || isDueSoon) && <CalendarClock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
       <span>{formatDate(date)}</span>
       {isOverdue && (
-        <span className="font-sans text-[11px] font-semibold text-[#B91C1C]">
+        <span className="font-sans text-[11px] font-semibold text-link-danger">
           (Overdue)
         </span>
       )}
@@ -280,12 +280,12 @@ export function EmptyState({
 }) {
   const Icon = CustomIcon || Inbox;
   return (
-    <div className="flex flex-col items-center justify-center py-9 px-6 text-center border border-[#E2E5E2] rounded-lg bg-[#FAFAFA]">
-      <div className="w-9 h-9 rounded-md bg-white border border-[#E2E5E2] flex items-center justify-center mb-2.5">
-        <Icon className="w-4 h-4 text-[#5B635B]" aria-hidden="true" />
+    <div className="flex flex-col items-center justify-center py-9 px-6 text-center border border-link-border rounded-lg bg-link-surface-alt">
+      <div className="w-9 h-9 rounded-md bg-link-surface border border-link-border flex items-center justify-center mb-2.5">
+        <Icon className="w-4 h-4 text-link-text-muted" aria-hidden="true" />
       </div>
-      <p className="text-[13px] font-semibold text-[#1E241E]">{title}</p>
-      <p className="text-[12px] text-[#5B635B] mt-1 max-w-md leading-relaxed">{description}</p>
+      <p className="text-[13px] font-semibold text-link-text-strong">{title}</p>
+      <p className="text-[12px] text-link-text-muted mt-1 max-w-md leading-relaxed">{description}</p>
       {action && <div className="mt-3.5">{action}</div>}
     </div>
   );
@@ -301,7 +301,7 @@ export function LoadingRows({
   if (variant === 'dashboard') {
     return (
       <div className="space-y-4" aria-busy="true" aria-label="Loading workspace">
-        <div className="flex items-center justify-between gap-4 pb-3 border-b border-[#E2E5E2]">
+        <div className="flex items-center justify-between gap-4 pb-3 border-b border-link-border">
           <div className="space-y-1.5">
             <div className="h-6 w-52 rounded qp-skeleton" />
             <div className="h-3.5 w-72 max-w-full rounded qp-skeleton" />
@@ -311,7 +311,7 @@ export function LoadingRows({
             <div className="h-8 w-24 rounded-md qp-skeleton" />
           </div>
         </div>
-        <div className="bg-white border border-[#E2E5E2] rounded-md grid grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E5E2]">
+        <div className="bg-link-surface border border-link-border rounded-md grid grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-link-border">
           {Array.from({ length: 5 }).map((_, i) => (
             <div key={i} className="p-3.5 space-y-2">
               <div className="h-3 w-24 rounded qp-skeleton" />
@@ -319,7 +319,7 @@ export function LoadingRows({
             </div>
           ))}
         </div>
-        <div className="bg-white border border-[#E2E5E2] rounded-md grid grid-cols-1 lg:grid-cols-[minmax(0,1.85fr)_minmax(300px,1fr)] divide-y lg:divide-y-0 lg:divide-x divide-[#E2E5E2]">
+        <div className="bg-link-surface border border-link-border rounded-md grid grid-cols-1 lg:grid-cols-[minmax(0,1.85fr)_minmax(300px,1fr)] divide-y lg:divide-y-0 lg:divide-x divide-link-border">
           <div className="p-4 space-y-2.5">
             <div className="h-8 w-72 rounded qp-skeleton" />
             <div className="h-10 w-full rounded qp-skeleton" />
@@ -327,7 +327,7 @@ export function LoadingRows({
             <div className="h-10 w-full rounded qp-skeleton" />
             <div className="h-10 w-full rounded qp-skeleton" />
           </div>
-          <div className="p-4 space-y-3 bg-[#FAFAFA]">
+          <div className="p-4 space-y-3 bg-link-surface-alt">
             <div className="h-4 w-36 rounded qp-skeleton" />
             <div className="h-11 w-full rounded qp-skeleton" />
             <div className="h-11 w-full rounded qp-skeleton" />
@@ -342,7 +342,7 @@ export function LoadingRows({
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" aria-busy="true" aria-label="Loading cards">
         {Array.from({ length: rows }).map((_, i) => (
-          <div key={i} className="bg-white border border-[#E2E5E2] rounded-xl p-5 space-y-3">
+          <div key={i} className="bg-link-surface border border-link-border rounded-xl p-5 space-y-3">
             <div className="flex justify-between gap-3">
               <div className="h-4 w-16 rounded qp-skeleton" />
               <div className="h-5 w-20 rounded qp-skeleton" />
@@ -361,7 +361,7 @@ export function LoadingRows({
       {Array.from({ length: rows }).map((_, i) => (
         <div
           key={i}
-          className="h-11 rounded-lg border border-[#E5E8E5] qp-skeleton"
+          className="h-11 rounded-lg border border-link-border qp-skeleton"
         />
       ))}
     </div>
@@ -378,7 +378,7 @@ export function ErrorBanner({
   return (
     <div
       role="alert"
-      className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-sm text-[#991B1B]"
+      className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-link-danger-bg border border-link-danger-border text-sm text-link-danger"
     >
       <div className="flex items-center gap-2.5 min-w-0">
         <AlertCircle className="w-4 h-4 shrink-0" />
@@ -388,7 +388,7 @@ export function ErrorBanner({
         <button
           type="button"
           onClick={onRetry}
-          className="px-3 py-1.5 text-xs font-medium rounded-md border border-[#FCA5A5] bg-white hover:bg-[#FEF2F2] transition-colors whitespace-nowrap shrink-0"
+          className="px-3 py-1.5 text-xs font-medium rounded-md border border-link-danger-border bg-link-surface hover:bg-link-danger-bg transition-colors whitespace-nowrap shrink-0"
         >
           Retry
         </button>
@@ -509,7 +509,7 @@ export function Modal({
   if (!open) return null;
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#1E241E]/45 backdrop-blur-[1px] p-3 sm:p-4 overflow-y-auto overscroll-contain"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 backdrop-blur-[1px] p-3 sm:p-4 overflow-y-auto overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -520,10 +520,10 @@ export function Modal({
       <div
         ref={dialogRef}
         tabIndex={-1}
-        className={`qp-modal-enter w-full ${maxWidth} bg-white border border-[#DCDCDC] rounded-xl shadow-xl overflow-visible my-3 sm:my-4 focus:outline-none`}
+        className={`qp-modal-enter w-full ${maxWidth} bg-link-surface border border-link-border-strong rounded-xl shadow-xl overflow-visible my-3 sm:my-4 focus:outline-none`}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 border-b border-[#ECEEEC] bg-[#FCFCFC]">
-          <h3 id={titleId} className="text-base font-semibold text-[#1E241E] tracking-tight">
+        <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 border-b border-link-border-subtle bg-link-surface-alt rounded-t-xl">
+          <h3 id={titleId} className="text-base font-semibold text-link-text-strong tracking-tight">
             {title}
           </h3>
           <button
@@ -531,7 +531,7 @@ export function Modal({
             type="button"
             onClick={requestClose}
             aria-label="Close modal"
-            className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-md text-[#616961] hover:text-[#1E241E] hover:bg-[#F0F2F0] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6DBE45]"
+            className="min-h-[36px] min-w-[36px] inline-flex items-center justify-center rounded-md text-link-text-muted hover:text-link-text-strong hover:bg-link-surface-hover transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-deep"
           >
             <X className="w-4 h-4" />
           </button>
@@ -539,7 +539,7 @@ export function Modal({
         {confirmDiscard && (
           <div
             role="alert"
-            className="px-5 py-3 bg-[#FFFBEB] border-b border-[#FDE68A] flex flex-wrap items-center justify-between gap-2 text-xs text-[#92400E]"
+            className="px-5 py-3 bg-link-warning-bg border-b border-link-warning-border flex flex-wrap items-center justify-between gap-2 text-xs text-link-warning"
           >
             <span className="font-medium">
               You have unsaved changes in this form. Discard them?
@@ -548,7 +548,7 @@ export function Modal({
               <button
                 type="button"
                 onClick={() => setConfirmDiscard(false)}
-                className="px-2.5 py-1 rounded-md border border-[#D97706] bg-white text-[#92400E] font-medium hover:bg-[#FEF3C7] transition-colors"
+                className="px-2.5 py-1 rounded-md border border-link-warning-border bg-link-surface text-link-warning font-medium hover:bg-link-warning-bg transition-colors"
               >
                 Keep Editing
               </button>
@@ -599,7 +599,7 @@ export function FormField({
       <label htmlFor={id} className={labelClass}>
         {label}
         {required && (
-          <span className="text-[#B91C1C] ml-0.5" aria-hidden="true">
+          <span className="text-link-danger ml-0.5" aria-hidden="true">
             *
           </span>
         )}
@@ -610,11 +610,11 @@ export function FormField({
         'aria-describedby': describedBy,
       })}
       {error ? (
-        <p id={errorId} role="alert" className="mt-1 text-xs text-[#B91C1C]">
+        <p id={errorId} role="alert" className="mt-1 text-xs text-link-danger">
           {error}
         </p>
       ) : hint ? (
-        <p id={hintId} className="mt-1 text-[11px] text-[#616961]">
+        <p id={hintId} className="mt-1 text-[11px] text-link-text-muted">
           {hint}
         </p>
       ) : null}
@@ -646,19 +646,19 @@ export function SortableHeader<K extends string>({
       <button
         type="button"
         onClick={() => onSort(sortKey)}
-        className={`inline-flex items-center gap-1 font-medium text-left hover:text-[#1E241E] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6DBE45] rounded ${
-          isActive ? 'text-[#1E241E]' : ''
+        className={`inline-flex items-center gap-1 font-medium text-left hover:text-link-text-strong transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-deep rounded ${
+          isActive ? 'text-link-text-strong' : ''
         }`}
       >
         <span>{label}</span>
         {isActive ? (
           direction === 'asc' ? (
-            <ArrowUp className="w-3 h-3 text-[#2E7D32] shrink-0" aria-hidden="true" />
+            <ArrowUp className="w-3 h-3 text-link-deep shrink-0" aria-hidden="true" />
           ) : (
-            <ArrowDown className="w-3 h-3 text-[#2E7D32] shrink-0" aria-hidden="true" />
+            <ArrowDown className="w-3 h-3 text-link-deep shrink-0" aria-hidden="true" />
           )
         ) : (
-          <ArrowUpDown className="w-3 h-3 text-[#9CA39C] shrink-0" aria-hidden="true" />
+          <ArrowUpDown className="w-3 h-3 text-link-text-muted opacity-60 shrink-0" aria-hidden="true" />
         )}
       </button>
     </th>
@@ -711,19 +711,19 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#F5F5F5] flex items-center justify-center p-6">
-          <div className="w-full max-w-md bg-white border border-[#E2E5E2] rounded-xl p-6 shadow-sm space-y-4">
-            <div className="flex items-center gap-2.5 text-[#B91C1C]">
+        <div className="min-h-screen bg-link-canvas flex items-center justify-center p-6">
+          <div className="w-full max-w-md bg-link-surface border border-link-border rounded-xl p-6 shadow-sm space-y-4">
+            <div className="flex items-center gap-2.5 text-link-danger">
               <AlertCircle className="w-5 h-5 shrink-0" />
-              <h1 className="text-base font-semibold text-[#1E241E]">
+              <h1 className="text-base font-semibold text-link-text-strong">
                 Something went wrong in this screen
               </h1>
             </div>
-            <p className="text-sm text-[#424242] leading-relaxed">
+            <p className="text-sm text-link-text leading-relaxed">
               QPSTEMPC LINK encountered an unexpected interface error. Your saved records remain intact on the server.
             </p>
             {this.state.message && (
-              <p className="text-xs font-mono bg-[#FAFAFA] border border-[#ECEEEC] rounded p-2.5 text-[#616961] break-words">
+              <p className="text-xs font-mono bg-link-surface-alt border border-link-border-subtle rounded p-2.5 text-link-text-muted break-words">
                 {this.state.message}
               </p>
             )}
@@ -779,15 +779,15 @@ export function formatDate(iso?: string | null): string {
 }
 
 export const primaryBtnClass =
-  'inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-[13px] font-medium rounded-md bg-[#2E7D32] text-white hover:bg-[#246628] active:scale-[0.99] transition-[background-color,transform] duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E7D32] disabled:opacity-50 disabled:pointer-events-none';
+  'inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-[13px] font-medium rounded-md bg-link-accent-bg text-white hover:bg-link-accent-hover active:scale-[0.99] transition-[background-color,transform] duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-deep disabled:opacity-50 disabled:pointer-events-none';
 
 export const secondaryBtnClass =
-  'inline-flex items-center justify-center gap-1.5 px-3 py-2 text-[13px] font-medium rounded-md bg-white text-[#424242] border border-[#CBD2CB] hover:bg-[#F5F5F5] hover:border-[#A6B0A6] hover:text-[#1E241E] active:scale-[0.99] transition-[background-color,border-color,color,transform] duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E7D32] disabled:opacity-50 disabled:pointer-events-none';
+  'inline-flex items-center justify-center gap-1.5 px-3 py-2 text-[13px] font-medium rounded-md bg-link-surface text-link-text border border-link-border-strong hover:bg-link-surface-hover hover:text-link-text-strong active:scale-[0.99] transition-[background-color,border-color,color,transform] duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link-deep disabled:opacity-50 disabled:pointer-events-none';
 
 export const inputClass =
-  'w-full px-3 py-2 text-[13px] bg-white border border-[#CBD2CB] rounded-md text-[#1E241E] placeholder:text-[#5B635B] hover:border-[#A6B0A6] focus:outline-none focus:border-[#2E7D32] focus:ring-2 focus:ring-[#2E7D32]/15 transition-[border-color,box-shadow] duration-150';
+  'w-full px-3 py-2 text-[13px] bg-link-surface border border-link-border-strong rounded-md text-link-text-strong placeholder:text-link-text-muted hover:border-link-text-muted focus:outline-none focus:border-link-deep focus:ring-2 focus:ring-link-deep/20 transition-[border-color,box-shadow] duration-150';
 
-export const labelClass = 'block text-[12px] font-medium text-[#424242] mb-1.5';
+export const labelClass = 'block text-[12px] font-medium text-link-text mb-1.5';
 
 /* ============================================================================
  * QPSTEMPC LINK Design System — Phase 0 Additive Institutional Primitives
@@ -829,16 +829,16 @@ export function MetricLedger({
           : 'grid-cols-2 lg:grid-cols-5';
 
   const toneText = (tone?: MetricLedgerItem['tone']) => {
-    if (tone === 'danger') return 'text-[#B91C1C]';
-    if (tone === 'warning') return 'text-[#A16207]';
-    if (tone === 'accent') return 'text-[#2E7D32]';
-    return 'text-[#1E241E]';
+    if (tone === 'danger') return 'text-link-danger';
+    if (tone === 'warning') return 'text-link-warning';
+    if (tone === 'accent') return 'text-link-deep';
+    return 'text-link-text-strong';
   };
 
   return (
     <section
       aria-label={ariaLabel}
-      className={`bg-white border border-[#E2E5E2] rounded-md overflow-hidden grid ${colClass} divide-y lg:divide-y-0 lg:divide-x divide-[#E2E5E2] ${className}`}
+      className={`bg-link-surface border border-link-border rounded-md overflow-hidden grid ${colClass} divide-y lg:divide-y-0 lg:divide-x divide-link-border ${className}`}
     >
       {items.map((item, idx) => {
         const interactive = typeof item.onClick === 'function';
@@ -846,17 +846,17 @@ export function MetricLedger({
           items.length === 5 && idx === 4 ? 'col-span-2 lg:col-span-1' : '';
         const borderRightTablet =
           idx % 2 === 0 && !(items.length === 5 && idx === 4)
-            ? 'border-r border-[#E2E5E2] lg:border-r-0'
+            ? 'border-r border-link-border lg:border-r-0'
             : '';
         const content = (
           <>
             <div className="flex items-center justify-between gap-2 min-w-0">
-              <span className="text-[12px] font-medium text-[#5B635B] truncate">{item.label}</span>
+              <span className="text-[12px] font-medium text-link-text-muted truncate">{item.label}</span>
             </div>
             <div className="mt-1.5 flex items-baseline justify-between gap-2">
               <span className={`link-metric-figure ${toneText(item.tone)}`}>{item.value}</span>
               {item.hint && (
-                <span className="text-[12px] text-[#5B635B] truncate">{item.hint}</span>
+                <span className="text-[12px] text-link-text-muted truncate">{item.hint}</span>
               )}
             </div>
           </>
@@ -871,8 +871,8 @@ export function MetricLedger({
               aria-pressed={item.active}
               className={`relative text-left px-4 py-3 transition-colors focus-visible:z-10 ${spanClass} ${borderRightTablet} ${
                 item.active
-                  ? 'bg-[#F1F7EE] before:content-[""] before:absolute before:inset-x-0 before:bottom-0 before:h-[2px] before:bg-[#2E7D32]'
-                  : 'bg-white hover:bg-[#F7F9F7]'
+                  ? 'bg-link-tint before:content-[""] before:absolute before:inset-x-0 before:bottom-0 before:h-[2px] before:bg-link-deep'
+                  : 'bg-link-surface hover:bg-link-surface-hover'
               }`}
             >
               {content}
@@ -881,7 +881,7 @@ export function MetricLedger({
         }
 
         return (
-          <div key={item.id} className={`px-4 py-3 bg-white ${spanClass} ${borderRightTablet}`}>
+          <div key={item.id} className={`px-4 py-3 bg-link-surface ${spanClass} ${borderRightTablet}`}>
             {content}
           </div>
         );
@@ -899,7 +899,7 @@ export interface UnderlineTabItem<T extends string = string> {
 
 /**
  * Crisp bottom-underlined horizontal navigation tabs.
- * Replaces grey segmented pill tracks with clean 2px #2E7D32 active indicators.
+ * Replaces grey segmented pill tracks with clean 2px theme-accent active indicators.
  */
 export function UnderlineTabs<T extends string = string>({
   tabs,
@@ -918,7 +918,7 @@ export function UnderlineTabs<T extends string = string>({
 }) {
   return (
     <div
-      className={`flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E5E2] ${className}`}
+      className={`flex flex-wrap items-center justify-between gap-2 border-b border-link-border ${className}`}
     >
       <div
         role="tablist"
@@ -929,12 +929,12 @@ export function UnderlineTabs<T extends string = string>({
           const isActive = tab.id === activeTab;
           const countTone =
             tab.tone === 'danger' && (tab.count ?? 0) > 0
-              ? 'text-[#B91C1C] font-semibold'
+              ? 'text-link-danger font-semibold'
               : tab.tone === 'warning' && (tab.count ?? 0) > 0
-                ? 'text-[#A16207] font-semibold'
+                ? 'text-link-warning font-semibold'
                 : isActive
-                  ? 'text-[#2E7D32] font-semibold'
-                  : 'text-[#5B635B]';
+                  ? 'text-link-deep font-semibold'
+                  : 'text-link-text-muted';
 
           return (
             <button
@@ -945,8 +945,8 @@ export function UnderlineTabs<T extends string = string>({
               onClick={() => onChange(tab.id)}
               className={`relative inline-flex items-center gap-1.5 px-3 py-2.5 text-[13px] transition-colors whitespace-nowrap shrink-0 border-b-2 ${
                 isActive
-                  ? 'border-[#2E7D32] text-[#1E241E] font-semibold'
-                  : 'border-transparent text-[#5B635B] font-medium hover:text-[#1E241E] hover:border-[#CBD2CB]'
+                  ? 'border-link-deep text-link-text-strong font-semibold'
+                  : 'border-transparent text-link-text-muted font-medium hover:text-link-text-strong hover:border-link-border-strong'
               }`}
             >
               <span>{tab.label}</span>
@@ -978,8 +978,8 @@ export function StatusDot({
   highlightExceptions?: boolean;
 }) {
   const s = (status || '').toLowerCase();
-  let dotCls = 'bg-[#5B635B]';
-  let textCls = 'text-[#424242]';
+  let dotCls = 'bg-link-text-muted';
+  let textCls = 'text-link-text';
   let isException = false;
 
   if (
@@ -1002,8 +1002,8 @@ export function StatusDot({
       'confirmed',
     ].includes(s)
   ) {
-    dotCls = 'bg-[#6DBE45]';
-    textCls = 'text-[#2E7D32]';
+    dotCls = 'bg-link-green';
+    textCls = 'text-link-success';
   } else if (
     [
       'in_progress',
@@ -1017,8 +1017,8 @@ export function StatusDot({
       'todo',
     ].includes(s)
   ) {
-    dotCls = 'bg-[#2E7D32]';
-    textCls = 'text-[#1E241E]';
+    dotCls = 'bg-link-deep';
+    textCls = 'text-link-text-strong';
   } else if (
     [
       'pending',
@@ -1035,8 +1035,8 @@ export function StatusDot({
       'reopened',
     ].includes(s)
   ) {
-    dotCls = 'bg-[#A16207]';
-    textCls = 'text-[#A16207]';
+    dotCls = 'bg-link-warning';
+    textCls = 'text-link-warning';
   } else if (
     [
       'blocked',
@@ -1055,8 +1055,8 @@ export function StatusDot({
       'cancelled',
     ].includes(s)
   ) {
-    dotCls = 'bg-[#B91C1C]';
-    textCls = 'text-[#B91C1C] font-semibold';
+    dotCls = 'bg-link-danger';
+    textCls = 'text-link-danger font-semibold';
     isException = true;
   }
 
@@ -1065,8 +1065,8 @@ export function StatusDot({
 
   if (highlightExceptions && isException) {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-[#FECACA] bg-[#FEF2F2] text-[12px] font-semibold text-[#B91C1C] whitespace-nowrap shrink-0">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#B91C1C] shrink-0" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-link-danger-border bg-link-danger-bg text-[12px] font-semibold text-link-danger whitespace-nowrap shrink-0">
+        <span className="w-1.5 h-1.5 rounded-full bg-link-danger shrink-0" aria-hidden="true" />
         <span>{label}</span>
       </span>
     );
@@ -1102,10 +1102,10 @@ export function SplitWorkspace({
 
   return (
     <div
-      className={`bg-white border border-[#E2E5E2] rounded-md overflow-hidden grid grid-cols-1 ${gridCols} divide-y lg:divide-y-0 lg:divide-x divide-[#E2E5E2] ${className}`}
+      className={`bg-link-surface border border-link-border rounded-md overflow-hidden grid grid-cols-1 ${gridCols} divide-y lg:divide-y-0 lg:divide-x divide-link-border ${className}`}
     >
-      <div className="min-w-0 bg-white">{primary}</div>
-      <aside className="min-w-0 bg-[#FAFAFA]">{secondary}</aside>
+      <div className="min-w-0 bg-link-surface">{primary}</div>
+      <aside className="min-w-0 bg-link-surface-alt">{secondary}</aside>
     </div>
   );
 }
@@ -1160,14 +1160,14 @@ export function SlideOverInspector({
       className="fixed inset-0 z-50 flex justify-end"
     >
       <div
-        className="flex-1 bg-[#1E241E]/35"
+        className="flex-1 bg-black/45"
         onClick={onClose}
         aria-hidden="true"
       />
-      <div className="w-full max-w-[420px] h-full bg-white border-l border-[#E2E5E2] shadow-[0_8px_28px_rgba(30,36,30,0.12)] flex flex-col">
-        <div className="shrink-0 px-5 py-3.5 border-b border-[#E2E5E2] flex items-start justify-between gap-3">
+      <div className="w-full max-w-[420px] h-full bg-link-surface border-l border-link-border shadow-[0_8px_28px_rgba(0,0,0,0.2)] flex flex-col">
+        <div className="shrink-0 px-5 py-3.5 border-b border-link-border flex items-start justify-between gap-3">
           <div className="min-w-0">
-            {code && <p className="link-code text-[#2E7D32] font-semibold">{code}</p>}
+            {code && <p className="link-code text-link-deep font-semibold">{code}</p>}
             <h2 id={headingId} className="link-section-title mt-0.5 truncate">
               {title}
             </h2>
@@ -1178,14 +1178,14 @@ export function SlideOverInspector({
             type="button"
             onClick={onClose}
             aria-label="Close detail inspector"
-            className="inline-flex items-center justify-center min-h-[34px] min-w-[34px] rounded-md text-[#5B635B] hover:text-[#1E241E] hover:bg-[#F5F5F5] transition-colors shrink-0"
+            className="inline-flex items-center justify-center min-h-[34px] min-w-[34px] rounded-md text-link-text-muted hover:text-link-text-strong hover:bg-link-surface-hover transition-colors shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
         <div className="flex-1 min-h-0 overflow-y-auto p-5">{children}</div>
         {footer && (
-          <div className="shrink-0 px-5 py-3 border-t border-[#E2E5E2] bg-[#FAFAFA] flex items-center justify-end gap-2">
+          <div className="shrink-0 px-5 py-3 border-t border-link-border bg-link-surface-alt flex items-center justify-end gap-2">
             {footer}
           </div>
         )}

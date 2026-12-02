@@ -76,12 +76,12 @@ export function getAvatarInitials(name?: string | null, fallback = 'M'): string 
 }
 
 const AVATAR_TONES = [
-  'bg-[#E6F4EA] text-[#2E7D32]',
-  'bg-[#E8F0FE] text-[#1D4ED8]',
-  'bg-[#FEF3C7] text-[#92400E]',
-  'bg-[#F1F5F9] text-[#334155]',
-  'bg-[#ECFDF5] text-[#047857]',
-  'bg-[#EFF6FF] text-[#1E40AF]',
+  'bg-[#E6F4EA] text-link-deep',
+  'bg-[#E8F0FE] text-link-info',
+  'bg-link-warning-bg text-link-warning',
+  'bg-[#F1F5F9] text-link-text',
+  'bg-[#ECFDF5] text-link-success',
+  'bg-link-info-bg text-link-info',
 ];
 
 export function getAvatarTone(seed: string): string {
@@ -110,15 +110,15 @@ export function humanizeStaffStatus(status: string): string {
 export function humanizeMemberStatus(status: string): { label: string; toneClass: string } {
   switch (status) {
     case 'waiting_for_member':
-      return { label: 'Reply needed', toneClass: 'text-[#B45309]' };
+      return { label: 'Reply needed', toneClass: 'text-link-warning' };
     case 'resolved':
-      return { label: 'Resolved', toneClass: 'text-[#2E7D32]' };
+      return { label: 'Resolved', toneClass: 'text-link-deep' };
     case 'closed':
-      return { label: 'Closed', toneClass: 'text-[#616961]' };
+      return { label: 'Closed', toneClass: 'text-link-text-muted' };
     case 'reopened':
-      return { label: 'Reopened', toneClass: 'text-[#1D4ED8]' };
+      return { label: 'Reopened', toneClass: 'text-link-info' };
     default:
-      return { label: 'Active', toneClass: 'text-[#2E7D32]' };
+      return { label: 'Active', toneClass: 'text-link-deep' };
   }
 }
 

@@ -157,7 +157,7 @@ export function SingleRemittanceModal({
       maxWidth="max-w-xl"
     >
       <form onSubmit={handleSubmit} className="space-y-3.5">
-        <p className="text-xs text-[#616961]">
+        <p className="text-xs text-link-text-muted">
           Posts a verified Remittance Released confirmation card directly into this member&apos;s conversation thread and sends them a portal notification.
         </p>
 
@@ -176,7 +176,7 @@ export function SingleRemittanceModal({
           </div>
           <div>
             <label className={labelClass}>
-              Reference Number <span className="text-[#C62828]">*</span>
+              Reference Number <span className="text-link-danger">*</span>
             </label>
             <input
               type="text"
@@ -216,7 +216,7 @@ export function SingleRemittanceModal({
           </div>
           <div>
             <label className={labelClass}>
-              Net Amount (₱) <span className="text-[#C62828]">*</span>
+              Net Amount (₱) <span className="text-link-danger">*</span>
             </label>
             <input
               type="number"
@@ -237,7 +237,7 @@ export function SingleRemittanceModal({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label className={labelClass}>
-              Recipient Name <span className="text-[#C62828]">*</span>
+              Recipient Name <span className="text-link-danger">*</span>
             </label>
             <input
               type="text"
@@ -297,12 +297,12 @@ export function SingleRemittanceModal({
               <span>{receiptFile ? 'Change File' : 'Upload Receipt'}</span>
             </button>
             {receiptFile && (
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#EEF7EA] border border-[#C5E1B8] text-xs text-[#1E241E]">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-link-tint border border-link-tint-border text-xs text-link-text-strong">
                 <span className="truncate max-w-[220px]">{receiptFile.name}</span>
                 <button
                   type="button"
                   onClick={() => setReceiptFile(null)}
-                  className="text-[#6B726B] hover:text-[#B91C1C]"
+                  className="text-link-text-muted hover:text-link-danger"
                   aria-label="Remove receipt"
                 >
                   <X className="w-3.5 h-3.5" />
@@ -324,17 +324,17 @@ export function SingleRemittanceModal({
           />
         </div>
 
-        <label className="flex items-center gap-2 text-xs text-[#1E241E] select-none cursor-pointer">
+        <label className="flex items-center gap-2 text-xs text-link-text-strong select-none cursor-pointer">
           <input
             type="checkbox"
             checked={markResolved}
             onChange={(e) => setMarkResolved(e.target.checked)}
-            className="rounded border-[#BDBDBD] accent-[#2E7D32]"
+            className="rounded border-link-border-strong accent-[#2E7D32]"
           />
           <span>Also mark this conversation as Resolved</span>
         </label>
 
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#ECEEEC]">
+        <div className="flex items-center justify-end gap-2 pt-2 border-t border-link-border-subtle">
           <button type="button" onClick={onClose} className={secondaryBtnClass}>
             Cancel
           </button>
@@ -573,16 +573,16 @@ export function BulkRemittanceModal({
       maxWidth="max-w-5xl"
     >
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ECEEEC] pb-3">
-          <div className="inline-flex items-center gap-1 p-1 bg-[#F0F2F0] rounded-lg">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-link-border-subtle pb-3">
+          <div className="inline-flex items-center gap-1 p-1 bg-link-canvas rounded-lg">
             <button
               type="button"
               onClick={() => setTab('upload')}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md ${
-                tab === 'upload' ? 'bg-white text-[#1E241E] font-semibold shadow-xs' : 'text-[#424242]'
+                tab === 'upload' ? 'bg-link-surface text-link-text-strong font-semibold shadow-xs' : 'text-link-text'
               }`}
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-[#2E7D32]" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-link-deep" />
               <span>Upload & Dispatch</span>
             </button>
             <button
@@ -592,10 +592,10 @@ export function BulkRemittanceModal({
                 void loadBatches();
               }}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md ${
-                tab === 'history' ? 'bg-white text-[#1E241E] font-semibold shadow-xs' : 'text-[#424242]'
+                tab === 'history' ? 'bg-link-surface text-link-text-strong font-semibold shadow-xs' : 'text-link-text'
               }`}
             >
-              <History className="w-3.5 h-3.5 text-[#2E7D32]" />
+              <History className="w-3.5 h-3.5 text-link-deep" />
               <span>Recent Batches</span>
             </button>
           </div>
@@ -617,15 +617,15 @@ export function BulkRemittanceModal({
         {tab === 'history' ? (
           <div className="space-y-2">
             {loadingBatches ? (
-              <p className="text-xs text-[#6B726B] py-6 text-center">Loading batch history...</p>
+              <p className="text-xs text-link-text-muted py-6 text-center">Loading batch history...</p>
             ) : batches.length === 0 ? (
-              <p className="text-xs text-[#6B726B] py-8 text-center">
+              <p className="text-xs text-link-text-muted py-8 text-center">
                 No bulk remittance batches have been dispatched yet.
               </p>
             ) : (
-              <div className="overflow-x-auto border border-[#E2E5E2] rounded-lg">
+              <div className="overflow-x-auto border border-link-border rounded-lg">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-[#F7FAF6] text-[#424242] border-b border-[#E2E5E2]">
+                  <thead className="bg-link-tint text-link-text border-b border-link-border">
                     <tr>
                       <th className="py-2 px-3">Batch Code</th>
                       <th className="py-2 px-3">File</th>
@@ -635,15 +635,15 @@ export function BulkRemittanceModal({
                       <th className="py-2 px-3">Date</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECEEEC]">
+                  <tbody className="divide-y divide-link-border-subtle">
                     {batches.map((b) => (
                       <tr key={b.id}>
-                        <td className="py-2 px-3 font-mono font-semibold text-[#2E7D32]">{b.batch_code}</td>
-                        <td className="py-2 px-3 text-[#1E241E]">{b.filename}</td>
-                        <td className="py-2 px-3 text-right font-mono font-semibold text-[#2E7D32]">{b.sent_count}</td>
-                        <td className="py-2 px-3 text-right font-mono text-[#6B726B]">{b.skipped_count}</td>
-                        <td className="py-2 px-3 text-[#424242]">{b.uploaded_by_name || 'Staff'}</td>
-                        <td className="py-2 px-3 text-[#6B726B]">{formatDateTime(b.created_at)}</td>
+                        <td className="py-2 px-3 font-mono font-semibold text-link-deep">{b.batch_code}</td>
+                        <td className="py-2 px-3 text-link-text-strong">{b.filename}</td>
+                        <td className="py-2 px-3 text-right font-mono font-semibold text-link-deep">{b.sent_count}</td>
+                        <td className="py-2 px-3 text-right font-mono text-link-text-muted">{b.skipped_count}</td>
+                        <td className="py-2 px-3 text-link-text">{b.uploaded_by_name || 'Staff'}</td>
+                        <td className="py-2 px-3 text-link-text-muted">{formatDateTime(b.created_at)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -652,13 +652,13 @@ export function BulkRemittanceModal({
             )}
           </div>
         ) : dispatchResult ? (
-          <div className="rounded-xl bg-[#EEF7EA] border border-[#C5E1B8] p-5 space-y-3 text-center">
-            <CheckCircle2 className="w-9 h-9 text-[#2E7D32] mx-auto" />
+          <div className="rounded-xl bg-link-tint border border-link-tint-border p-5 space-y-3 text-center">
+            <CheckCircle2 className="w-9 h-9 text-link-deep mx-auto" />
             <div>
-              <h3 className="text-base font-bold text-[#1E241E]">
+              <h3 className="text-base font-bold text-link-text-strong">
                 Bulk Remittance Dispatched ({dispatchResult.batchCode})
               </h3>
-              <p className="text-xs text-[#375A39] mt-1">
+              <p className="text-xs text-link-deep mt-1">
                 Sent official remittance confirmation cards &amp; notifications to{' '}
                 <strong>{dispatchResult.sentCount}</strong> member{dispatchResult.sentCount === 1 ? '' : 's'}
                 {dispatchResult.skippedCount > 0 ? ` (${dispatchResult.skippedCount} skipped)` : ''}.
@@ -684,12 +684,12 @@ export function BulkRemittanceModal({
         ) : (
           <>
             {/* File Drop / Picker */}
-            <div className="rounded-xl border border-dashed border-[#B7D4AE] bg-[#F7FAF6] p-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="rounded-xl border border-dashed border-[#B7D4AE] bg-link-tint p-4 flex flex-wrap items-center justify-between gap-3">
               <div className="space-y-1">
-                <p className="text-xs font-semibold text-[#1E241E]">
+                <p className="text-xs font-semibold text-link-text-strong">
                   Upload CSV or Excel (.xlsx) Remittance Sheet
                 </p>
-                <p className="text-[11px] text-[#5B6B5B]">
+                <p className="text-[11px] text-link-text-muted">
                   Columns: <span className="font-mono">voucher, GROSS AMOUNT, Transaction Fee, reference number, NAME, AMOUNT, sender</span> (up to 500 rows)
                 </p>
               </div>
@@ -720,28 +720,28 @@ export function BulkRemittanceModal({
             {rows.length > 0 && (
               <div className="space-y-3">
                 {/* Summary Strip */}
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-[#FAFAFA] border border-[#E2E5E2] rounded-lg px-3.5 py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-link-surface-alt border border-link-border rounded-lg px-3.5 py-2.5">
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-semibold text-[#1E241E]">{filename}</span>
-                    <span className="text-[#6B726B]">Rows: <strong>{rows.length}</strong></span>
-                    <span className="text-[#2E7D32]">Ready to Send: <strong>{readyRows.length}</strong></span>
-                    <span className="font-mono text-[#1E241E]">Total Net: <strong>{formatPhp(totalNetToSend)}</strong></span>
+                    <span className="font-semibold text-link-text-strong">{filename}</span>
+                    <span className="text-link-text-muted">Rows: <strong>{rows.length}</strong></span>
+                    <span className="text-link-deep">Ready to Send: <strong>{readyRows.length}</strong></span>
+                    <span className="font-mono text-link-text-strong">Total Net: <strong>{formatPhp(totalNetToSend)}</strong></span>
                   </div>
-                  <label className="inline-flex items-center gap-1.5 text-[11px] text-[#424242] cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 text-[11px] text-link-text cursor-pointer">
                     <input
                       type="checkbox"
                       checked={autoResolveOpenThread}
                       onChange={(e) => setAutoResolveOpenThread(e.target.checked)}
-                      className="rounded border-[#BDBDBD] accent-[#2E7D32]"
+                      className="rounded border-link-border-strong accent-[#2E7D32]"
                     />
                     <span>Auto-mark open Collection tickets as Resolved</span>
                   </label>
                 </div>
 
                 {/* Preview & Member Matching Table */}
-                <div className="max-h-[340px] overflow-auto border border-[#E2E5E2] rounded-lg">
+                <div className="max-h-[340px] overflow-auto border border-link-border rounded-lg">
                   <table className="w-full text-[11px] text-left">
-                    <thead className="sticky top-0 bg-[#F7FAF6] text-[#424242] border-b border-[#E2E5E2] z-10">
+                    <thead className="sticky top-0 bg-link-tint text-link-text border-b border-link-border z-10">
                       <tr>
                         <th className="py-2 px-2 w-8 text-center">Send</th>
                         <th className="py-2 px-2">Voucher / Ref</th>
@@ -753,7 +753,7 @@ export function BulkRemittanceModal({
                         <th className="py-2 px-2">Sender</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#ECEEEC]">
+                    <tbody className="divide-y divide-link-border-subtle">
                       {rows.map((r) => {
                         const chosenId = overrideMemberMap[r.rowNumber];
                         const hasMember = typeof chosenId === 'number' && chosenId > 0;
@@ -763,10 +763,10 @@ export function BulkRemittanceModal({
                             key={r.rowNumber}
                             className={
                               r.duplicateReference
-                                ? 'bg-[#FFFBEB]'
+                                ? 'bg-link-warning-bg'
                                 : !hasMember
-                                  ? 'bg-[#FEF2F2]/60'
-                                  : 'bg-white'
+                                  ? 'bg-link-danger-bg/60'
+                                  : 'bg-link-surface'
                             }
                           >
                             <td className="py-2 px-2 text-center">
@@ -777,19 +777,19 @@ export function BulkRemittanceModal({
                                 onChange={(e) =>
                                   setSelectedMap((prev) => ({ ...prev, [r.rowNumber]: e.target.checked }))
                                 }
-                                className="rounded border-[#BDBDBD] accent-[#2E7D32]"
+                                className="rounded border-link-border-strong accent-[#2E7D32]"
                               />
                             </td>
                             <td className="py-2 px-2 font-mono">
-                              <div className="font-semibold text-[#1E241E]">{r.voucherNumber || '—'}</div>
-                              <div className="text-[10px] text-[#5B6B5B]">{r.referenceNumber || 'Missing ref'}</div>
+                              <div className="font-semibold text-link-text-strong">{r.voucherNumber || '—'}</div>
+                              <div className="text-[10px] text-link-text-muted">{r.referenceNumber || 'Missing ref'}</div>
                               {r.duplicateReference && (
-                                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-[#B45309]">
+                                <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-link-warning">
                                   <AlertTriangle className="w-3 h-3" /> Dup Ref
                                 </span>
                               )}
                             </td>
-                            <td className="py-2 px-2 font-medium text-[#1E241E]">{r.recipientName}</td>
+                            <td className="py-2 px-2 font-medium text-link-text-strong">{r.recipientName}</td>
                             <td className="py-2 px-2 min-w-[230px]">
                               <div className="space-y-1">
                                 <div className="flex items-center gap-1">
@@ -803,7 +803,7 @@ export function BulkRemittanceModal({
                                         [r.rowNumber]: Boolean(nextVal && !r.duplicateReference),
                                       }));
                                     }}
-                                    className="flex-1 min-w-0 px-2 py-1 text-[11px] rounded border border-[#DCDCDC] bg-white text-[#1E241E]"
+                                    className="flex-1 min-w-0 px-2 py-1 text-[11px] rounded border border-link-border-strong bg-link-surface text-link-text-strong"
                                   >
                                     <option value="">
                                       {r.matchStatus === 'ambiguous'
@@ -834,7 +834,7 @@ export function BulkRemittanceModal({
                                         setRowSearchResults([]);
                                       }
                                     }}
-                                    className="px-2 py-1 text-[10px] font-medium rounded border border-[#DCDCDC] bg-[#F7F9F7] text-[#2E5E2E] hover:bg-[#EBF4EC] shrink-0"
+                                    className="px-2 py-1 text-[10px] font-medium rounded border border-link-border-strong bg-link-surface-alt text-link-deep hover:bg-link-tint shrink-0"
                                     title="Search member by name, code, or employee number"
                                   >
                                     {searchingRow === r.rowNumber ? 'Done' : 'Find'}
@@ -862,10 +862,10 @@ export function BulkRemittanceModal({
                                         }
                                       }}
                                       placeholder="Type name, member code, or emp #..."
-                                      className="w-full px-2 py-1 text-[11px] rounded border border-[#CFD8D0] bg-white"
+                                      className="w-full px-2 py-1 text-[11px] rounded border border-[#CFD8D0] bg-link-surface"
                                     />
                                     {rowSearchResults.length > 0 && (
-                                      <div className="max-h-28 overflow-y-auto divide-y divide-[#ECEEEC] bg-white rounded border border-[#E2E6E2]">
+                                      <div className="max-h-28 overflow-y-auto divide-y divide-link-border-subtle bg-link-surface rounded border border-[#E2E6E2]">
                                         {rowSearchResults.map((m) => (
                                           <button
                                             key={m.id}
@@ -883,10 +883,10 @@ export function BulkRemittanceModal({
                                               setRowSearchText('');
                                               setRowSearchResults([]);
                                             }}
-                                            className="w-full text-left px-2 py-1 text-[11px] hover:bg-[#EBF4EC] text-[#1E241E]"
+                                            className="w-full text-left px-2 py-1 text-[11px] hover:bg-link-tint text-link-text-strong"
                                           >
                                             <span className="font-semibold">{m.fullName}</span>{' '}
-                                            <span className="text-[#5B6B5B]">({m.memberCode})</span>
+                                            <span className="text-link-text-muted">({m.memberCode})</span>
                                           </button>
                                         ))}
                                       </div>
@@ -894,16 +894,16 @@ export function BulkRemittanceModal({
                                   </div>
                                 )}
                                 {r.activeCollectionConvCode && hasMember && chosenId === r.matchedMemberId && (
-                                  <p className="text-[10px] text-[#2E7D32]">
+                                  <p className="text-[10px] text-link-deep">
                                     Posts to open thread {r.activeCollectionConvCode}
                                   </p>
                                 )}
                               </div>
                             </td>
                             <td className="py-2 px-2 text-right font-mono">{formatPhp(r.grossAmount)}</td>
-                            <td className="py-2 px-2 text-right font-mono text-[#6B726B]">{formatPhp(r.transactionFee)}</td>
-                            <td className="py-2 px-2 text-right font-mono font-bold text-[#2E7D32]">{formatPhp(r.netAmount)}</td>
-                            <td className="py-2 px-2 text-[#424242]">{r.senderName || '—'}</td>
+                            <td className="py-2 px-2 text-right font-mono text-link-text-muted">{formatPhp(r.transactionFee)}</td>
+                            <td className="py-2 px-2 text-right font-mono font-bold text-link-deep">{formatPhp(r.netAmount)}</td>
+                            <td className="py-2 px-2 text-link-text">{r.senderName || '—'}</td>
                           </tr>
                         );
                       })}
@@ -911,8 +911,8 @@ export function BulkRemittanceModal({
                   </table>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#ECEEEC]">
-                  <p className="text-[11px] text-[#6B726B]">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-link-border-subtle">
+                  <p className="text-[11px] text-link-text-muted">
                     Members with an open Collection thread receive the confirmation there; others receive a new Collection thread + notification automatically.
                   </p>
                   <div className="flex items-center gap-2">

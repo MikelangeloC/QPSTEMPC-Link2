@@ -495,6 +495,6 @@ describe('Targeted Public Loan Estimator Revision — Context & Non-Signed-Up De
     const maxVersion = (
       db.prepare('SELECT MAX(version) as v FROM schema_migrations').get() as { v: number }
     ).v;
-    expect(maxVersion).toBe(25);
+    expect(maxVersion).toBe(26);
   });
 });

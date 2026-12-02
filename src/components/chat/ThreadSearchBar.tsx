@@ -20,7 +20,7 @@ export function renderHighlightedText(text: string, query: string): React.ReactN
     part.toLowerCase() === lowerQuery ? (
       <mark
         key={idx}
-        className="bg-[#FEF08A] text-[#1E241E] rounded-sm px-0.5 font-semibold"
+        className="bg-[#FEF08A] text-link-text-strong rounded-sm px-0.5 font-semibold"
       >
         {part}
       </mark>
@@ -50,8 +50,8 @@ export function ThreadSearchBar({
   placeholder?: string;
 }) {
   return (
-    <div className="flex items-center gap-2 px-3 py-2 bg-[#F7FAF6] border-b border-[#DCE6DA] text-xs">
-      <Search className="w-3.5 h-3.5 text-[#5F6F5F] shrink-0" />
+    <div className="flex items-center gap-2 px-3 py-2 bg-link-tint border-b border-link-tint-border text-xs">
+      <Search className="w-3.5 h-3.5 text-link-text-muted shrink-0" />
       <input
         type="text"
         value={query}
@@ -68,10 +68,10 @@ export function ThreadSearchBar({
         }}
         placeholder={placeholder}
         autoFocus
-        className="flex-1 bg-transparent text-[#1E241E] placeholder-[#8A948A] focus:outline-none min-w-0"
+        className="flex-1 bg-transparent text-link-text-strong placeholder-[#8A948A] focus:outline-none min-w-0"
       />
       {query.trim() && (
-        <span className="text-[11px] font-mono text-[#5F6F5F] shrink-0">
+        <span className="text-[11px] font-mono text-link-text-muted shrink-0">
           {matchCount === 0 ? '0 matches' : `${activeMatchIndex + 1} / ${matchCount}`}
         </span>
       )}
@@ -81,7 +81,7 @@ export function ThreadSearchBar({
           onClick={onPrev}
           disabled={matchCount === 0}
           title="Previous match (Shift+Enter)"
-          className="p-1 rounded hover:bg-[#E7EFE6] disabled:opacity-35 text-[#424242]"
+          className="p-1 rounded hover:bg-link-surface-hover disabled:opacity-35 text-link-text"
         >
           <ChevronUp className="w-3.5 h-3.5" />
         </button>
@@ -90,7 +90,7 @@ export function ThreadSearchBar({
           onClick={onNext}
           disabled={matchCount === 0}
           title="Next match (Enter)"
-          className="p-1 rounded hover:bg-[#E7EFE6] disabled:opacity-35 text-[#424242]"
+          className="p-1 rounded hover:bg-link-surface-hover disabled:opacity-35 text-link-text"
         >
           <ChevronDown className="w-3.5 h-3.5" />
         </button>
@@ -98,7 +98,7 @@ export function ThreadSearchBar({
           type="button"
           onClick={onClose}
           title="Close search (Esc)"
-          className="p-1 rounded hover:bg-[#E7EFE6] text-[#5F6F5F]"
+          className="p-1 rounded hover:bg-link-surface-hover text-link-text-muted"
         >
           <X className="w-3.5 h-3.5" />
         </button>

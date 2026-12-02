@@ -249,11 +249,11 @@ export function CommunicationCenterPage({
         <LoadingRows rows={6} />
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-4 bg-white border border-[#E2E5E2] rounded-lg overflow-hidden flex flex-col max-h-[680px]">
-            <div className="px-4 py-3 border-b border-[#ECEEEC] flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[#1E241E]">Channels ({channels.length})</h2>
+          <div className="lg:col-span-4 bg-link-surface border border-link-border rounded-lg overflow-hidden flex flex-col max-h-[680px]">
+            <div className="px-4 py-3 border-b border-link-border-subtle flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-link-text-strong">Channels ({channels.length})</h2>
             </div>
-            <div className="divide-y divide-[#ECEEEC] overflow-y-auto flex-1">
+            <div className="divide-y divide-link-border-subtle overflow-y-auto flex-1">
               {channels.map((ch) => {
                 const active = ch.id === selectedChannelId;
                 return (
@@ -262,18 +262,18 @@ export function CommunicationCenterPage({
                     type="button"
                     onClick={() => setSelectedChannelId(ch.id)}
                     className={`w-full text-left px-4 py-3 transition-colors ${
-                      active ? 'bg-[#EEF7EA]' : 'hover:bg-[#FAFAFA]'
+                      active ? 'bg-link-tint' : 'hover:bg-link-surface-hover'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`text-sm font-medium truncate ${active ? 'text-[#2E7D32]' : 'text-[#1E241E]'}`}>
+                      <span className={`text-sm font-medium truncate ${active ? 'text-link-deep' : 'text-link-text-strong'}`}>
                         {ch.name}
                       </span>
-                      <span className="text-[11px] font-mono text-[#6B726B] shrink-0">
+                      <span className="text-[11px] font-mono text-link-text-muted shrink-0">
                         {ch.channel_type}
                       </span>
                     </div>
-                    <p className="text-xs text-[#6B726B] truncate mt-1">
+                    <p className="text-xs text-link-text-muted truncate mt-1">
                       {ch.last_message_preview || 'No messages yet'}
                     </p>
                   </button>
@@ -282,19 +282,19 @@ export function CommunicationCenterPage({
             </div>
           </div>
 
-          <div className="lg:col-span-8 bg-white border border-[#E2E5E2] rounded-lg flex flex-col h-[680px]">
+          <div className="lg:col-span-8 bg-link-surface border border-link-border rounded-lg flex flex-col h-[680px]">
             {activeChannel ? (
               <>
-                <div className="px-5 py-3.5 border-b border-[#ECEEEC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="px-5 py-3.5 border-b border-link-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-base font-semibold text-[#1E241E]">{activeChannel.name}</h2>
-                    <p className="text-xs text-[#6B726B]">
+                    <h2 className="text-base font-semibold text-link-text-strong">{activeChannel.name}</h2>
+                    <p className="text-xs text-link-text-muted">
                       {activeChannel.department_name ? `${activeChannel.department_name} · ` : ''}
                       Read by {readers.length} participant{readers.length === 1 ? '' : 's'}
                     </p>
                   </div>
                   <div className="relative w-full sm:w-56">
-                    <Search className="w-3.5 h-3.5 text-[#7A827A] absolute left-3 top-2.5" />
+                    <Search className="w-3.5 h-3.5 text-link-text-muted absolute left-3 top-2.5" />
                     <input
                       type="text"
                       value={search}
@@ -305,7 +305,7 @@ export function CommunicationCenterPage({
                   </div>
                 </div>
 
-                <div className="flex-1 overflow-y-auto p-5 space-y-3 bg-[#FAFAFA]">
+                <div className="flex-1 overflow-y-auto p-5 space-y-3 bg-link-surface-alt">
                   {messages.length === 0 ? (
                     <EmptyState
                       title="No messages in this channel"
@@ -319,27 +319,27 @@ export function CommunicationCenterPage({
                           key={m.id}
                           className={`p-3.5 rounded-lg border ${
                             isMine
-                              ? 'bg-[#EEF7EA] border-[#C5E1B8] ml-6'
-                              : 'bg-white border-[#E2E5E2] mr-6'
+                              ? 'bg-link-tint border-link-tint-border ml-6'
+                              : 'bg-link-surface border-link-border mr-6'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 mb-1">
-                            <span className="text-xs font-semibold text-[#1E241E]">
+                            <span className="text-xs font-semibold text-link-text-strong">
                               {m.sender_name}{' '}
-                              <span className="font-mono font-normal text-[#6B726B]">
+                              <span className="font-mono font-normal text-link-text-muted">
                                 ({m.sender_code})
                               </span>
                             </span>
-                            <span className="text-[11px] text-[#6B726B] tabular-nums">
+                            <span className="text-[11px] text-link-text-muted tabular-nums">
                               {formatDateTime(m.created_at)}
                             </span>
                           </div>
-                          <p className="text-sm text-[#1E241E] whitespace-pre-wrap">{m.body}</p>
+                          <p className="text-sm text-link-text-strong whitespace-pre-wrap">{m.body}</p>
                           {m.attachment_doc_id && (
                             <button
                               type="button"
                               onClick={() => onNavigate(`/documents/${m.attachment_doc_id}`)}
-                              className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#2E7D32] hover:underline font-medium"
+                              className="mt-2 inline-flex items-center gap-1.5 text-xs text-link-deep hover:underline font-medium"
                             >
                               Document: {m.attachment_doc_code} — {m.attachment_doc_title}
                             </button>
@@ -350,7 +350,7 @@ export function CommunicationCenterPage({
                   )}
                 </div>
 
-                <form onSubmit={handleSend} className="p-4 border-t border-[#ECEEEC] bg-white space-y-2.5">
+                <form onSubmit={handleSend} className="p-4 border-t border-link-border-subtle bg-link-surface space-y-2.5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <select
                       value={attachmentDocId}
@@ -425,11 +425,11 @@ export function CommunicationCenterPage({
           </div>
           <div>
             <label className={labelClass}>Participants</label>
-            <div className="max-h-44 overflow-y-auto border border-[#DCDCDC] rounded-md p-2 space-y-1">
+            <div className="max-h-44 overflow-y-auto border border-link-border-strong rounded-md p-2 space-y-1">
               {employees
                 .filter((e) => e.id !== user?.id)
                 .map((e) => (
-                  <label key={e.id} className="flex items-center gap-2 text-xs text-[#424242] py-1 px-1 hover:bg-[#FAFAFA]">
+                  <label key={e.id} className="flex items-center gap-2 text-xs text-link-text py-1 px-1 hover:bg-link-surface-hover">
                     <input
                       type="checkbox"
                       checked={selectedMembers.includes(e.id)}
@@ -677,18 +677,18 @@ export function MemberInquiriesPage() {
 
       {error && <ErrorBanner message={error} onRetry={load} />}
       {notice && (
-        <div className="px-4 py-2.5 rounded-md bg-[#EEF7EA] border border-[#C5E1B8] text-sm text-[#2E7D32]">
+        <div className="px-4 py-2.5 rounded-md bg-link-tint border border-link-tint-border text-sm text-link-deep">
           {notice}
         </div>
       )}
 
       {/* Honest external channel boundary banner */}
       {externalIntegrations.length > 0 && (
-        <div className="bg-white border border-[#E2E5E2] rounded-lg px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-link-surface border border-link-border rounded-lg px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-2.5">
-            <AlertTriangle className="w-4 h-4 text-[#B45309] mt-0.5 shrink-0" />
-            <div className="text-xs text-[#424242]">
-              <span className="font-semibold text-[#1E241E]">External Channel Connectors:</span>{' '}
+            <AlertTriangle className="w-4 h-4 text-link-warning mt-0.5 shrink-0" />
+            <div className="text-xs text-link-text">
+              <span className="font-semibold text-link-text-strong">External Channel Connectors:</span>{' '}
               {externalIntegrations.map((i) => `${i.name} (${i.status})`).join(' · ')}. Manual registration and CSV/XLSX import remain fully operational.
             </div>
           </div>
@@ -702,9 +702,9 @@ export function MemberInquiriesPage() {
           { label: 'Escalated', value: summary.escalated },
           { label: 'Resolved / Closed', value: summary.resolved },
         ].map((kpi) => (
-          <div key={kpi.label} className="bg-white border border-[#E2E5E2] rounded-lg p-4">
-            <p className="text-xs text-[#6B726B]">{kpi.label}</p>
-            <p className="text-2xl font-semibold text-[#1E241E] mt-1 font-mono tabular-nums">{kpi.value}</p>
+          <div key={kpi.label} className="bg-link-surface border border-link-border rounded-lg p-4">
+            <p className="text-xs text-link-text-muted">{kpi.label}</p>
+            <p className="text-2xl font-semibold text-link-text-strong mt-1 font-mono tabular-nums">{kpi.value}</p>
           </div>
         ))}
       </div>
@@ -755,7 +755,7 @@ export function MemberInquiriesPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left">
               <thead>
-                <tr className="border-b border-[#ECEEEC] text-xs text-[#6B726B]">
+                <tr className="border-b border-link-border-subtle text-xs text-link-text-muted">
                   <SortableHeader label="Code" sortKey="inquiry_code" activeKey={sortBy} direction={sortDir} onSort={handleSort} className="py-2.5 pr-4" />
                   <SortableHeader label="Member" sortKey="member_name" activeKey={sortBy} direction={sortDir} onSort={handleSort} className="py-2.5 pr-4" />
                   <th className="py-2.5 pr-4 font-medium">Subject</th>
@@ -766,26 +766,26 @@ export function MemberInquiriesPage() {
                   <th className="py-2.5 font-medium text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEEC]">
+              <tbody className="divide-y divide-link-border-subtle">
                 {sortedInquiries.map((inq) => (
-                  <tr key={inq.id} className="hover:bg-[#FAFAFA]">
-                    <td className="py-3 pr-4 font-mono text-xs text-[#2E7D32] whitespace-nowrap">
+                  <tr key={inq.id} className="hover:bg-link-surface-hover">
+                    <td className="py-3 pr-4 font-mono text-xs text-link-deep whitespace-nowrap">
                       {inq.inquiry_code}
                     </td>
                     <td className="py-3 pr-4">
-                      <div className="font-medium text-[#1E241E]">{inq.member_name}</div>
+                      <div className="font-medium text-link-text-strong">{inq.member_name}</div>
                       {inq.member_ref && (
-                        <div className="text-xs font-mono text-[#6B726B]">{inq.member_ref}</div>
+                        <div className="text-xs font-mono text-link-text-muted">{inq.member_ref}</div>
                       )}
                     </td>
                     <td className="py-3 pr-4">
-                      <div className="text-[#1E241E]">{inq.subject}</div>
-                      <div className="text-xs text-[#6B726B]">{inq.category}</div>
+                      <div className="text-link-text-strong">{inq.subject}</div>
+                      <div className="text-xs text-link-text-muted">{inq.category}</div>
                     </td>
-                    <td className="py-3 pr-4 text-xs text-[#424242] capitalize">
+                    <td className="py-3 pr-4 text-xs text-link-text capitalize">
                       {inq.channel_source.replace(/_/g, ' ')}
                     </td>
-                    <td className="py-3 pr-4 text-xs text-[#424242]">
+                    <td className="py-3 pr-4 text-xs text-link-text">
                       {inq.assigned_department_name || 'Unassigned'}
                     </td>
                     <td className="py-3 pr-4">
@@ -798,7 +798,7 @@ export function MemberInquiriesPage() {
                       <button
                         type="button"
                         onClick={() => openDetail(inq.id)}
-                        className="text-xs font-medium text-[#2E7D32] hover:underline"
+                        className="text-xs font-medium text-link-deep hover:underline"
                       >
                         Manage
                       </button>
@@ -907,16 +907,16 @@ export function MemberInquiriesPage() {
       >
         {selectedDetail && (
           <div className="space-y-4">
-            <div className="bg-[#FAFAFA] border border-[#ECEEEC] rounded-md p-3.5 text-xs space-y-1">
+            <div className="bg-link-surface-alt border border-link-border-subtle rounded-md p-3.5 text-xs space-y-1">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-[#1E241E]">{selectedDetail.inquiry.member_name}</span>
+                <span className="font-semibold text-link-text-strong">{selectedDetail.inquiry.member_name}</span>
                 <StatusIndicator status={selectedDetail.inquiry.status} />
               </div>
-              <p className="text-[#424242] pt-1 whitespace-pre-wrap">{selectedDetail.inquiry.description}</p>
+              <p className="text-link-text pt-1 whitespace-pre-wrap">{selectedDetail.inquiry.description}</p>
             </div>
 
             {canWrite && (
-              <form onSubmit={handleUpdateDetail} className="space-y-3 border-t border-[#ECEEEC] pt-3">
+              <form onSubmit={handleUpdateDetail} className="space-y-3 border-t border-link-border-subtle pt-3">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className={labelClass}>Update Status</label>
@@ -940,17 +940,17 @@ export function MemberInquiriesPage() {
               </form>
             )}
 
-            <div className="border-t border-[#ECEEEC] pt-3">
-              <p className="text-xs font-semibold text-[#1E241E] mb-2">Inquiry Audit Trail</p>
+            <div className="border-t border-link-border-subtle pt-3">
+              <p className="text-xs font-semibold text-link-text-strong mb-2">Inquiry Audit Trail</p>
               <div className="space-y-2 max-h-44 overflow-y-auto">
                 {selectedDetail.logs.map((l) => (
                   <div key={l.id} className="text-xs flex items-start justify-between gap-2 py-1 border-b border-[#F2F3F2]">
                     <div>
-                      <span className="font-medium text-[#1E241E]">{l.actor_name}</span> ·{' '}
-                      <span className="font-mono text-[#2E7D32]">{l.action}</span>
-                      {l.notes && <span className="text-[#6B726B]"> — {l.notes}</span>}
+                      <span className="font-medium text-link-text-strong">{l.actor_name}</span> ·{' '}
+                      <span className="font-mono text-link-deep">{l.action}</span>
+                      {l.notes && <span className="text-link-text-muted"> — {l.notes}</span>}
                     </div>
-                    <span className="text-[11px] text-[#6B726B] shrink-0">{formatDateTime(l.created_at)}</span>
+                    <span className="text-[11px] text-link-text-muted shrink-0">{formatDateTime(l.created_at)}</span>
                   </div>
                 ))}
               </div>
@@ -1074,7 +1074,7 @@ export function KnowledgeCenterPage() {
 
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative flex-1 min-w-[220px] max-w-md">
-          <Search className="w-4 h-4 text-[#7A827A] absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-link-text-muted absolute left-3 top-2.5" />
           <input
             type="text"
             value={search}
@@ -1115,18 +1115,18 @@ export function KnowledgeCenterPage() {
                     onClick={() => setSelected(art)}
                     className={`w-full text-left p-4 rounded-lg border transition-colors ${
                       active
-                        ? 'bg-[#EEF7EA] border-[#2E7D32]'
-                        : 'bg-white border-[#E2E5E2] hover:border-[#BDBDBD]'
+                        ? 'bg-link-tint border-link-deep'
+                        : 'bg-link-surface border-link-border hover:border-link-border-strong'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-[#2E7D32]">
+                      <span className="font-mono text-xs text-link-deep">
                         {art.article_code} · v{art.version}
                       </span>
                       <StatusIndicator status={art.status} />
                     </div>
-                    <h3 className="text-sm font-semibold text-[#1E241E] mt-1">{art.title}</h3>
-                    <p className="text-xs text-[#6B726B] mt-1 capitalize">
+                    <h3 className="text-sm font-semibold text-link-text-strong mt-1">{art.title}</h3>
+                    <p className="text-xs text-link-text-muted mt-1 capitalize">
                       {art.category.replace(/_/g, ' ')} · {art.author_name}
                     </p>
                   </button>
@@ -1154,14 +1154,14 @@ export function KnowledgeCenterPage() {
                   )
                 }
               >
-                <div className="flex flex-wrap items-center gap-3 text-xs text-[#6B726B] pb-4 mb-4 border-b border-[#ECEEEC]">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-link-text-muted pb-4 mb-4 border-b border-link-border-subtle">
                   <StatusIndicator status={selected.status} />
                   <span className="capitalize">Category: {selected.category.replace(/_/g, ' ')}</span>
                   <span>Access: {selected.access_level}</span>
                   <span>Author: {selected.author_name}</span>
                   {selected.approved_by_name && <span>Approved by: {selected.approved_by_name}</span>}
                 </div>
-                <div className="text-sm text-[#1E241E] whitespace-pre-wrap leading-relaxed font-sans">
+                <div className="text-sm text-link-text-strong whitespace-pre-wrap leading-relaxed font-sans">
                   {selected.content_markdown}
                 </div>
               </Panel>
@@ -1212,7 +1212,7 @@ export function KnowledgeCenterPage() {
             <textarea rows={8} value={content} onChange={(e) => setContent(e.target.value)} className={inputClass} required />
           </div>
           {canApprove && (
-            <label className="flex items-center gap-2 text-xs text-[#424242]">
+            <label className="flex items-center gap-2 text-xs text-link-text">
               <input type="checkbox" checked={publishNow} onChange={(e) => setPublishNow(e.target.checked)} />
               <span>Publish immediately as approved institutional guidance</span>
             </label>
@@ -1316,24 +1316,24 @@ export function NotificationCenterPage({
             description="Notifications appear here when colleagues assign tasks, submit approvals, or mention you."
           />
         ) : (
-          <div className="divide-y divide-[#ECEEEC]">
+          <div className="divide-y divide-link-border-subtle">
             {notifications.map((n) => (
               <div
                 key={n.id}
                 className={`py-3.5 px-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded ${
-                  n.is_read ? '' : 'bg-[#EEF7EA]/50'
+                  n.is_read ? '' : 'bg-link-tint/50'
                 }`}
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
-                    <Bell className={`w-4 h-4 shrink-0 ${n.is_read ? 'text-[#9E9E9E]' : 'text-[#2E7D32]'}`} />
-                    <span className={`text-sm ${n.is_read ? 'text-[#424242]' : 'font-semibold text-[#1E241E]'}`}>
+                    <Bell className={`w-4 h-4 shrink-0 ${n.is_read ? 'text-link-text-muted' : 'text-link-deep'}`} />
+                    <span className={`text-sm ${n.is_read ? 'text-link-text' : 'font-semibold text-link-text-strong'}`}>
                       {n.title}
                     </span>
-                    <span className="text-[11px] font-mono text-[#6B726B] uppercase">{n.category}</span>
+                    <span className="text-[11px] font-mono text-link-text-muted uppercase">{n.category}</span>
                   </div>
-                  {n.body && <p className="text-xs text-[#6B726B] mt-1 ml-6">{n.body}</p>}
-                  <p className="text-[11px] text-[#7A827A] mt-1 ml-6">{formatDateTime(n.created_at)}</p>
+                  {n.body && <p className="text-xs text-link-text-muted mt-1 ml-6">{n.body}</p>}
+                  <p className="text-[11px] text-link-text-muted mt-1 ml-6">{formatDateTime(n.created_at)}</p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                   {n.link_path && (
@@ -1352,7 +1352,7 @@ export function NotificationCenterPage({
                         await apiPatch(`/api/collab/notifications/${n.id}/read`);
                         await load();
                       }}
-                      className="text-xs text-[#2E7D32] hover:underline px-2"
+                      className="text-xs text-link-deep hover:underline px-2"
                     >
                       Mark Read
                     </button>

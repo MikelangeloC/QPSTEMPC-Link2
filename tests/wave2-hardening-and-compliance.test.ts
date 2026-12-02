@@ -195,7 +195,7 @@ describe('Wave 2 — Comprehensive Security, Persistence, Compliance, Financial 
 
   it('Migration v24: provisions privacy consent columns, backup protection flag, scan metadata, idempotency_keys, and tasks_fts', () => {
     const maxVersion = (db.prepare('SELECT MAX(version) as v FROM schema_migrations').get() as { v: number }).v;
-    expect(maxVersion).toBe(25);
+    expect(maxVersion).toBe(26);
 
     const dormCols = (db.prepare('PRAGMA table_info(dormitel_bookings)').all() as Array<{ name: string }>).map((c) => c.name);
     expect(dormCols).toContain('privacy_accepted_at');

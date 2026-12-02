@@ -82,7 +82,7 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
             setShowIosTip((s) => !s);
           }
         }}
-        className={`inline-flex items-center gap-1.5 text-xs font-semibold border border-[#2E7D32] text-[#2E7D32] bg-[#EEF7EA] hover:bg-[#E1F1D9] transition-colors whitespace-nowrap shrink-0 ${
+        className={`inline-flex items-center gap-1.5 text-xs font-semibold border border-link-deep text-link-deep bg-link-tint hover:bg-link-tint transition-colors whitespace-nowrap shrink-0 ${
           compact ? 'min-h-[38px] px-2.5 py-1.5 rounded-md' : 'min-h-[44px] px-3 py-2 rounded-xl'
         }`}
       >
@@ -91,13 +91,13 @@ export function PWAInstallButton({ compact = false }: { compact?: boolean }) {
       </button>
 
       {showIosTip && (
-        <div className="absolute right-0 top-12 z-50 w-64 p-3 rounded-xl bg-white border border-[#DCDCDC] shadow-lg text-xs text-[#424242]">
-          <p className="font-semibold text-[#1E241E] mb-1">Install on iPhone / iPad</p>
+        <div className="absolute right-0 top-12 z-50 w-64 p-3 rounded-xl bg-link-surface border border-link-border-strong shadow-lg text-xs text-link-text">
+          <p className="font-semibold text-link-text-strong mb-1">Install on iPhone / iPad</p>
           <p>Tap Safari&apos;s Share icon, then choose <strong>Add to Home Screen</strong> to install QPSTEMPC LINK.</p>
           <button
             type="button"
             onClick={() => setShowIosTip(false)}
-            className="mt-2 text-[11px] font-semibold text-[#2E7D32]"
+            className="mt-2 text-[11px] font-semibold text-link-deep"
           >
             Dismiss
           </button>
@@ -156,7 +156,7 @@ export function OfflineIndicator() {
   return (
     <div
       role="status"
-      className="no-print bg-[#FFFBEB] border-b border-[#FDE68A] px-4 py-2 text-xs text-[#92400E] flex flex-wrap items-center justify-center gap-2"
+      className="no-print bg-link-warning-bg border-b border-link-warning-border px-4 py-2 text-xs text-link-warning flex flex-wrap items-center justify-center gap-2"
     >
       <WifiOff className="w-3.5 h-3.5 shrink-0" />
       {!online ? (
@@ -175,7 +175,7 @@ export function OfflineIndicator() {
             type="button"
             disabled={syncing}
             onClick={() => void handleManualSync()}
-            className="inline-flex items-center gap-1 font-semibold text-[#2E7D32] hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-link-deep hover:underline"
           >
             <RefreshCw className={`w-3 h-3 ${syncing ? 'animate-spin' : ''}`} />
             <span>{syncing ? 'Syncing...' : 'Sync Now'}</span>
@@ -189,7 +189,7 @@ export function OfflineIndicator() {
           <button
             type="button"
             onClick={() => clearLastDroppedOfflineLabels()}
-            className="font-semibold text-[#92400E] underline hover:text-[#78350F]"
+            className="font-semibold text-link-warning underline hover:text-link-warning"
           >
             Dismiss
           </button>

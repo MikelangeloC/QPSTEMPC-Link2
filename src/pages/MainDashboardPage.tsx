@@ -331,11 +331,11 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
   return (
     <div className="space-y-4">
       {/* A. Compact Operational Header */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h1 className="link-page-title">Operations Overview</h1>
-            <span className="link-code text-[#5B635B]">{reportingDate}</span>
+            <span className="link-code text-link-text-muted">{reportingDate}</span>
           </div>
           <p className="link-meta mt-0.5 truncate">
             {user?.roleName}
@@ -375,7 +375,7 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
         ratio="65-35"
         primary={
           <div className="flex flex-col h-full">
-            <div className="px-4 pt-2 bg-white">
+            <div className="px-4 pt-2 bg-link-surface">
               <UnderlineTabs<QueueTab>
                 ariaLabel="Priority operational queues"
                 activeTab={queueTab}
@@ -410,8 +410,8 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                         onClick={() => setOverdueOnly((v) => !v)}
                         className={`text-[12px] font-medium px-2 py-1 rounded border transition-colors ${
                           overdueOnly
-                            ? 'bg-[#FEF2F2] border-[#FECACA] text-[#B91C1C] font-semibold'
-                            : 'bg-white border-[#CBD2CB] text-[#424242] hover:bg-[#F5F5F5]'
+                            ? 'bg-link-danger-bg border-link-danger-border text-link-danger font-semibold'
+                            : 'bg-link-surface border-link-border-strong text-link-text hover:bg-link-surface-hover'
                         }`}
                       >
                         Overdue only ({overdueAssignedTasks.length})
@@ -428,7 +428,7 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                               : '/tasks'
                         )
                       }
-                      className="inline-flex items-center gap-1 text-[12px] font-medium text-[#2E7D32] hover:underline whitespace-nowrap"
+                      className="inline-flex items-center gap-1 text-[12px] font-medium text-link-deep hover:underline whitespace-nowrap"
                     >
                       <span>
                         {queueTab === 'approvals'
@@ -468,7 +468,7 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse">
                         <thead>
-                          <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] font-medium text-[#5B635B]">
+                          <tr className="border-b border-link-border bg-link-canvas text-[12px] font-medium text-link-text-muted">
                             <th className="py-2 pl-4 pr-3 font-medium">Code</th>
                             <th className="py-2 px-3 font-medium">Item &amp; Requester</th>
                             <th className="py-2 px-3 font-medium">Type</th>
@@ -476,28 +476,28 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                             <th className="py-2 pl-3 pr-4 font-medium text-right">Action</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E2E5E2] text-[13px]">
+                        <tbody className="divide-y divide-link-border text-[13px]">
                           {data.pendingApprovals.map((a) => (
                             <tr
                               key={a.id}
-                              className="group hover:bg-[#F7F9F7] transition-colors"
+                              className="group hover:bg-link-surface-hover transition-colors"
                             >
-                              <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-[#5B635B] whitespace-nowrap align-middle">
+                              <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-link-text-muted whitespace-nowrap align-middle">
                                 {a.approval_code}
                               </td>
                               <td className="py-2.5 px-3 min-w-[200px] align-middle">
                                 <button
                                   type="button"
                                   onClick={() => onNavigate('/approvals')}
-                                  className="font-medium text-[#1E241E] hover:text-[#2E7D32] text-left block truncate max-w-md"
+                                  className="font-medium text-link-text-strong hover:text-link-deep text-left block truncate max-w-md"
                                 >
                                   {a.title}
                                 </button>
-                                <span className="text-[12px] text-[#5B635B]">
+                                <span className="text-[12px] text-link-text-muted">
                                   Requested by {a.requester_name}
                                 </span>
                               </td>
-                              <td className="py-2.5 px-3 text-[12px] text-[#424242] capitalize whitespace-nowrap align-middle">
+                              <td className="py-2.5 px-3 text-[12px] text-link-text capitalize whitespace-nowrap align-middle">
                                 {a.entity_type}
                               </td>
                               <td className="py-2.5 px-3 align-middle">
@@ -507,7 +507,7 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                                 <button
                                   type="button"
                                   onClick={() => onNavigate('/approvals')}
-                                  className="px-2.5 py-1 text-[12px] font-medium rounded border border-[#CBD2CB] bg-white text-[#2E7D32] hover:bg-[#F1F7EE] hover:border-[#2E7D32] transition-colors"
+                                  className="px-2.5 py-1 text-[12px] font-medium rounded border border-link-border-strong bg-link-surface text-link-deep hover:bg-link-tint hover:border-link-deep transition-colors"
                                 >
                                   Review
                                 </button>
@@ -558,7 +558,7 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse">
                         <thead>
-                          <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] font-medium text-[#5B635B]">
+                          <tr className="border-b border-link-border bg-link-canvas text-[12px] font-medium text-link-text-muted">
                             <th className="py-2 pl-4 pr-3 font-medium">Code</th>
                             <th className="py-2 px-3 font-medium">Deliverable</th>
                             <th className="py-2 px-3 font-medium">Priority</th>
@@ -566,14 +566,14 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                             <th className="py-2 pl-3 pr-4 font-medium">Status</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E2E5E2] text-[13px]">
+                        <tbody className="divide-y divide-link-border text-[13px]">
                           {displayedTasks.map((t) => (
                             <tr
                               key={t.id}
                               onClick={() => onNavigate(`/tasks/${t.id}`)}
-                              className="group hover:bg-[#F7F9F7] transition-colors cursor-pointer"
+                              className="group hover:bg-link-surface-hover transition-colors cursor-pointer"
                             >
-                              <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-[#5B635B] whitespace-nowrap align-middle">
+                              <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-link-text-muted whitespace-nowrap align-middle">
                                 {t.task_code}
                               </td>
                               <td className="py-2.5 px-3 min-w-[200px] align-middle">
@@ -583,11 +583,11 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                                     e.stopPropagation();
                                     onNavigate(`/tasks/${t.id}`);
                                   }}
-                                  className="font-medium text-[#1E241E] group-hover:text-[#2E7D32] text-left block truncate max-w-md"
+                                  className="font-medium text-link-text-strong group-hover:text-link-deep text-left block truncate max-w-md"
                                 >
                                   {t.title}
                                 </button>
-                                <span className="text-[12px] text-[#5B635B]">{t.department_name}</span>
+                                <span className="text-[12px] text-link-text-muted">{t.department_name}</span>
                               </td>
                               <td className="py-2.5 px-3 align-middle">
                                 <PriorityText priority={t.priority} />
@@ -631,21 +631,21 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse">
                         <thead>
-                          <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] font-medium text-[#5B635B]">
+                          <tr className="border-b border-link-border bg-link-canvas text-[12px] font-medium text-link-text-muted">
                             <th className="py-2 pl-4 pr-3 font-medium">Code</th>
                             <th className="py-2 px-3 font-medium">Request &amp; Routing</th>
                             <th className="py-2 px-3 font-medium">Priority</th>
                             <th className="py-2 pl-3 pr-4 font-medium">Status</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#E2E5E2] text-[13px]">
+                        <tbody className="divide-y divide-link-border text-[13px]">
                           {data.pendingRequests.map((r) => (
                             <tr
                               key={r.id}
                               onClick={() => onNavigate(`/requests/${r.id}`)}
-                              className="group hover:bg-[#F7F9F7] transition-colors cursor-pointer"
+                              className="group hover:bg-link-surface-hover transition-colors cursor-pointer"
                             >
-                              <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-[#5B635B] whitespace-nowrap align-middle">
+                              <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-link-text-muted whitespace-nowrap align-middle">
                                 {r.request_code}
                               </td>
                               <td className="py-2.5 px-3 min-w-[200px] align-middle">
@@ -655,11 +655,11 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                                     e.stopPropagation();
                                     onNavigate(`/requests/${r.id}`);
                                   }}
-                                  className="font-medium text-[#1E241E] group-hover:text-[#2E7D32] text-left block truncate max-w-md"
+                                  className="font-medium text-link-text-strong group-hover:text-link-deep text-left block truncate max-w-md"
                                 >
                                   {r.title}
                                 </button>
-                                <span className="text-[12px] text-[#5B635B]">
+                                <span className="text-[12px] text-link-text-muted">
                                   {r.originating_department} → {r.receiving_department}
                                 </span>
                               </td>
@@ -681,13 +681,13 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
 
             {/* Executive Unit Breakdown (Only rendered when role has executive dashboard visibility) */}
             {data.orgStats && data.departmentBreakdown.length > 0 && (
-              <div className="border-t border-[#E2E5E2] p-4 space-y-3 bg-white">
+              <div className="border-t border-link-border p-4 space-y-3 bg-link-surface">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h2 className="link-section-title">Cooperative Unit Workload</h2>
                     <p className="link-meta mt-0.5">
                       {data.orgStats.totalActiveEmployees} active staff ·{' '}
-                      <span className="font-mono text-[#2E7D32] font-semibold">
+                      <span className="font-mono text-link-deep font-semibold">
                         {cooperativeCompletionRate}%
                       </span>{' '}
                       completion ({totalDeptCompleted}/{totalDeptTasks}) · {data.orgStats.activeProjects} projects ·{' '}
@@ -699,7 +699,7 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                       <button
                         type="button"
                         onClick={() => onNavigate('/reports')}
-                        className="text-[12px] font-medium text-[#2E7D32] hover:underline whitespace-nowrap"
+                        className="text-[12px] font-medium text-link-deep hover:underline whitespace-nowrap"
                       >
                         BI Reports
                       </button>
@@ -707,7 +707,7 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                     <button
                       type="button"
                       onClick={() => onNavigate('/departments')}
-                      className="text-[12px] font-medium text-[#424242] hover:text-[#2E7D32] hover:underline whitespace-nowrap"
+                      className="text-[12px] font-medium text-link-text hover:text-link-deep hover:underline whitespace-nowrap"
                     >
                       All Units
                     </button>
@@ -729,7 +729,7 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
           </div>
         }
         secondary={
-          <div className="divide-y divide-[#E2E5E2]">
+          <div className="divide-y divide-link-border">
             {/* Rail Section 1: Upcoming Deadlines */}
             <section className="p-4">
               <div className="flex items-center justify-between gap-2 mb-2.5">
@@ -737,7 +737,7 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                 <button
                   type="button"
                   onClick={() => onNavigate('/tasks')}
-                  className="text-[12px] font-medium text-[#2E7D32] hover:underline"
+                  className="text-[12px] font-medium text-link-deep hover:underline"
                 >
                   All
                 </button>
@@ -745,7 +745,7 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
               {data.upcomingDeadlines.length === 0 ? (
                 <p className="link-meta">No upcoming deadlines scheduled in your scope.</p>
               ) : (
-                <div className="divide-y divide-[#E2E5E2]">
+                <div className="divide-y divide-link-border">
                   {data.upcomingDeadlines.slice(0, 6).map((d) => (
                     <div
                       key={d.id}
@@ -755,11 +755,11 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                         <button
                           type="button"
                           onClick={() => onNavigate(`/tasks/${d.id}`)}
-                          className="text-[13px] font-medium text-[#1E241E] hover:text-[#2E7D32] transition-colors truncate block text-left"
+                          className="text-[13px] font-medium text-link-text-strong hover:text-link-deep transition-colors truncate block text-left"
                         >
                           {d.title}
                         </button>
-                        <span className="link-code text-[#5B635B]">{d.code}</span>
+                        <span className="link-code text-link-text-muted">{d.code}</span>
                       </div>
                       <DeadlineLabel date={d.due_date} />
                     </div>
@@ -775,20 +775,20 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
               data.departmentInfo) && (
               <section className="p-4 space-y-2">
                 <h2 className="link-section-title">Queues &amp; Unit Access</h2>
-                <div className="divide-y divide-[#E2E5E2] border border-[#E2E5E2] rounded-md bg-white overflow-hidden">
+                <div className="divide-y divide-link-border border border-link-border rounded-md bg-link-surface overflow-hidden">
                   {data.departmentInfo && (
                     <button
                       type="button"
                       onClick={() => onNavigate(`/departments/${data.departmentInfo!.id}`)}
-                      className="w-full px-3 py-2.5 text-left hover:bg-[#F7F9F7] transition-colors flex items-center justify-between gap-2"
+                      className="w-full px-3 py-2.5 text-left hover:bg-link-surface-hover transition-colors flex items-center justify-between gap-2"
                     >
                       <span className="min-w-0 flex items-center gap-2">
-                        <Building2 className="w-3.5 h-3.5 text-[#2E7D32] shrink-0" />
-                        <span className="text-[13px] font-medium text-[#1E241E] truncate">
+                        <Building2 className="w-3.5 h-3.5 text-link-deep shrink-0" />
+                        <span className="text-[13px] font-medium text-link-text-strong truncate">
                           {data.departmentInfo.name}
                         </span>
                       </span>
-                      <span className="link-code text-[#2E7D32] font-semibold shrink-0">
+                      <span className="link-code text-link-deep font-semibold shrink-0">
                         {data.departmentInfo.code}
                       </span>
                     </button>
@@ -797,14 +797,14 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                     <button
                       type="button"
                       onClick={() => onNavigate('/member-applications')}
-                      className="w-full px-3 py-2.5 text-left hover:bg-[#F7F9F7] transition-colors flex items-center justify-between gap-2"
+                      className="w-full px-3 py-2.5 text-left hover:bg-link-surface-hover transition-colors flex items-center justify-between gap-2"
                     >
-                      <span className="text-[13px] text-[#424242] truncate">
+                      <span className="text-[13px] text-link-text truncate">
                         Member Service Applications
                       </span>
                       <span
                         className={`link-code font-semibold shrink-0 ${
-                          data.kpis.pendingMemberApplications > 0 ? 'text-[#A16207]' : 'text-[#2E7D32]'
+                          data.kpis.pendingMemberApplications > 0 ? 'text-link-warning' : 'text-link-deep'
                         }`}
                       >
                         {data.kpis.pendingMemberApplications}
@@ -815,14 +815,14 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                     <button
                       type="button"
                       onClick={() => onNavigate('/dormitel-bookings')}
-                      className="w-full px-3 py-2.5 text-left hover:bg-[#F7F9F7] transition-colors flex items-center justify-between gap-2"
+                      className="w-full px-3 py-2.5 text-left hover:bg-link-surface-hover transition-colors flex items-center justify-between gap-2"
                     >
-                      <span className="text-[13px] text-[#424242] truncate">
+                      <span className="text-[13px] text-link-text truncate">
                         Dormitel Reservations Desk
                       </span>
                       <span
                         className={`link-code font-semibold shrink-0 ${
-                          data.kpis.pendingDormitelBookings > 0 ? 'text-[#A16207]' : 'text-[#2E7D32]'
+                          data.kpis.pendingDormitelBookings > 0 ? 'text-link-warning' : 'text-link-deep'
                         }`}
                       >
                         {data.kpis.pendingDormitelBookings}
@@ -832,12 +832,12 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                   <button
                     type="button"
                     onClick={() => onNavigate('/notifications')}
-                    className="w-full px-3 py-2.5 text-left hover:bg-[#F7F9F7] transition-colors flex items-center justify-between gap-2"
+                    className="w-full px-3 py-2.5 text-left hover:bg-link-surface-hover transition-colors flex items-center justify-between gap-2"
                   >
-                    <span className="text-[13px] text-[#424242] truncate">Unread Notifications</span>
+                    <span className="text-[13px] text-link-text truncate">Unread Notifications</span>
                     <span
                       className={`link-code font-semibold shrink-0 ${
-                        data.kpis.unreadNotificationsCount > 0 ? 'text-[#2E7D32]' : 'text-[#5B635B]'
+                        data.kpis.unreadNotificationsCount > 0 ? 'text-link-deep' : 'text-link-text-muted'
                       }`}
                     >
                       {data.kpis.unreadNotificationsCount}
@@ -855,7 +855,7 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                   <button
                     type="button"
                     onClick={() => setAnnounceOpen(true)}
-                    className="text-[12px] font-medium text-[#2E7D32] hover:underline"
+                    className="text-[12px] font-medium text-link-deep hover:underline"
                   >
                     Post
                   </button>
@@ -864,14 +864,14 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
               {data.announcements.length === 0 ? (
                 <p className="link-meta">No active advisories posted.</p>
               ) : (
-                <div className="divide-y divide-[#E2E5E2]">
+                <div className="divide-y divide-link-border">
                   {data.announcements.slice(0, 3).map((a) => (
                     <article key={a.id} className="py-2.5 first:pt-0 last:pb-0">
-                      <p className="text-[13px] font-semibold text-[#1E241E] leading-snug">{a.title}</p>
-                      <p className="text-[12px] text-[#424242] mt-1 whitespace-pre-line leading-relaxed line-clamp-3">
+                      <p className="text-[13px] font-semibold text-link-text-strong leading-snug">{a.title}</p>
+                      <p className="text-[12px] text-link-text mt-1 whitespace-pre-line leading-relaxed line-clamp-3">
                         {a.body}
                       </p>
-                      <p className="text-[12px] text-[#5B635B] mt-1.5">
+                      <p className="text-[12px] text-link-text-muted mt-1.5">
                         {a.author_name} ·{' '}
                         <span className="font-mono">{formatDateTime(a.created_at)}</span>
                       </p>
@@ -901,18 +901,18 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
                 }))}
               />
               {data.recentRecords.length > 0 && (
-                <div className="pt-3 border-t border-[#E2E5E2]">
-                  <p className="text-[12px] font-medium text-[#5B635B] mb-1.5">Recently Visited</p>
+                <div className="pt-3 border-t border-link-border">
+                  <p className="text-[12px] font-medium text-link-text-muted mb-1.5">Recently Visited</p>
                   <div className="space-y-1">
                     {data.recentRecords.slice(0, 3).map((r) => (
                       <button
                         key={r.route_path}
                         type="button"
                         onClick={() => onNavigate(r.route_path)}
-                        className="w-full flex items-center justify-between gap-2 text-left py-0.5 text-[12px] text-[#2E7D32] hover:underline truncate"
+                        className="w-full flex items-center justify-between gap-2 text-left py-0.5 text-[12px] text-link-deep hover:underline truncate"
                       >
                         <span className="truncate">{r.label}</span>
-                        <ArrowRight className="w-3 h-3 shrink-0 text-[#5B635B]" />
+                        <ArrowRight className="w-3 h-3 shrink-0 text-link-text-muted" />
                       </button>
                     ))}
                   </div>
@@ -960,7 +960,7 @@ export function MainDashboardPage({ onNavigate }: { onNavigate: (path: string) =
               className={inputClass}
             />
           </div>
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#E2E5E2]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-link-border">
             <button type="button" onClick={() => setAnnounceOpen(false)} className={secondaryBtnClass}>
               Cancel
             </button>

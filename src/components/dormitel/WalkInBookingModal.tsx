@@ -200,14 +200,14 @@ export function WalkInBookingModal({
       }}
       className="fixed inset-0 z-50 bg-[#1E241E]/45 backdrop-blur-[1px] flex items-center justify-center p-4 overflow-y-auto"
     >
-      <div className="w-full max-w-2xl bg-white border border-[#DCDCDC] rounded-2xl shadow-2xl overflow-hidden my-auto qp-modal-enter">
-        <div className="px-5 py-4 border-b border-[#ECEEEC] flex items-start justify-between gap-3 bg-[#FCFCFC]">
+      <div className="w-full max-w-2xl bg-link-surface border border-link-border-strong rounded-2xl shadow-2xl overflow-hidden my-auto qp-modal-enter">
+        <div className="px-5 py-4 border-b border-link-border-subtle flex items-start justify-between gap-3 bg-link-surface-alt">
           <div>
-            <p className="text-xs font-semibold text-[#2E7D32]">Front Desk Reservation Entry</p>
-            <h2 className="font-display text-base font-bold text-[#1E241E] mt-0.5">
+            <p className="text-xs font-semibold text-link-deep">Front Desk Reservation Entry</p>
+            <h2 className="font-display text-base font-bold text-link-text-strong mt-0.5">
               Record Walk-In / Phone Dormitel Booking
             </h2>
-            <p className="text-xs text-[#616961] mt-0.5">
+            <p className="text-xs text-link-text-muted mt-0.5">
               Inventory availability is checked live before assigning the booking reference code.
             </p>
           </div>
@@ -216,7 +216,7 @@ export function WalkInBookingModal({
             disabled={submitting}
             onClick={onClose}
             aria-label="Close walk-in booking form"
-            className="p-2 rounded-lg text-[#616961] hover:bg-[#F3F5F3]"
+            className="p-2 rounded-lg text-link-text-muted hover:bg-link-surface-hover"
           >
             <X className="w-4 h-4" />
           </button>
@@ -247,14 +247,14 @@ export function WalkInBookingModal({
 
             <div>
               <label className={labelClass}>Rate Tier</label>
-              <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-[#F5F7F5] border border-[#E2E5E2]">
+              <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-link-surface-alt border border-link-border">
                 <button
                   type="button"
                   onClick={() => setRateTier('member')}
                   className={`py-1.5 px-2.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
                     rateTier === 'member'
-                      ? 'bg-[#2E7D32] text-white'
-                      : 'text-[#424242] hover:bg-white'
+                      ? 'bg-link-accent-bg text-white'
+                      : 'text-link-text hover:bg-link-surface'
                   }`}
                 >
                   Member Rate
@@ -264,8 +264,8 @@ export function WalkInBookingModal({
                   onClick={() => setRateTier('guest')}
                   className={`py-1.5 px-2.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
                     rateTier === 'guest'
-                      ? 'bg-[#2E7D32] text-white'
-                      : 'text-[#424242] hover:bg-white'
+                      ? 'bg-link-accent-bg text-white'
+                      : 'text-link-text hover:bg-link-surface'
                   }`}
                 >
                   Guest Rate
@@ -399,7 +399,7 @@ export function WalkInBookingModal({
           </div>
 
           {/* Guest Details */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#ECEEEC]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-link-border-subtle">
             <div>
               <label htmlFor="wi-guest" className={labelClass}>
                 Guest Full Name
@@ -523,10 +523,10 @@ export function WalkInBookingModal({
                 className={inputClass}
               />
             </div>
-            <div className="rounded-xl bg-[#FFFBEB] border border-[#FDE68A] p-3 space-y-1.5">
+            <div className="rounded-xl bg-link-warning-bg border border-link-warning-border p-3 space-y-1.5">
               <label
                 htmlFor="wi-internal"
-                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#92400E]"
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-link-warning"
               >
                 <Lock className="w-3 h-3" />
                 <span>Private Internal Notes (Hidden from Slip)</span>
@@ -537,7 +537,7 @@ export function WalkInBookingModal({
                 value={internalNotes}
                 onChange={(e) => setInternalNotes(e.target.value)}
                 placeholder="Front desk handoff notes..."
-                className="w-full rounded-lg border border-[#FCD34D] bg-white px-2.5 py-1.5 text-xs text-[#1E241E] focus:outline-none"
+                className="w-full rounded-lg border border-link-warning-border bg-link-surface px-2.5 py-1.5 text-xs text-link-text-strong focus:outline-none"
               />
             </div>
           </div>
@@ -545,43 +545,43 @@ export function WalkInBookingModal({
           {/* Transparent Live Billing Preview */}
           <div className="rounded-xl bg-[#F4F8F2] border border-[#DCE8D7] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
-              <p className="text-xs font-semibold text-[#1E241E]">
+              <p className="text-xs font-semibold text-link-text-strong">
                 {rateTier === 'member' ? 'Verified Member Rate' : 'Standard Guest Rate'} ·{' '}
                 <span className="font-mono tabular-nums">
                   {formatPhp(nightlyRate)} × {nights}n × {roomsRequested} rm
                 </span>
               </p>
-              <label className="inline-flex items-center gap-2 text-xs text-[#375A39] cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs text-link-deep cursor-pointer">
                 <input
                   type="checkbox"
                   checked={sendNotification}
                   onChange={(e) => setSendNotification(e.target.checked)}
-                  className="rounded border-[#C5E1B8] text-[#2E7D32] focus:ring-[#2E7D32]"
+                  className="rounded border-link-tint-border text-link-deep focus:ring-link-deep"
                 />
                 <span>Send confirmation SMS &amp; email to guest</span>
               </label>
             </div>
             <div className="sm:text-right">
-              <p className="text-[11px] text-[#375A39]">Total Charge</p>
-              <p className="font-mono text-xl font-bold text-[#2E7D32] tabular-nums">
+              <p className="text-[11px] text-link-deep">Total Charge</p>
+              <p className="font-mono text-xl font-bold text-link-deep tabular-nums">
                 {formatPhp(totalPhp)}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-[#ECEEEC]">
+          <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-link-border-subtle">
             <button
               type="button"
               disabled={submitting}
               onClick={onClose}
-              className="min-h-[40px] px-4 py-2 rounded-lg border border-[#DCDCDC] bg-white text-xs font-medium text-[#424242]"
+              className="min-h-[40px] px-4 py-2 rounded-lg border border-link-border-strong bg-link-surface text-xs font-medium text-link-text"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submitting || nights <= 0}
-              className="min-h-[40px] px-5 py-2 rounded-lg bg-[#2E7D32] text-white text-xs font-semibold hover:bg-[#246628] disabled:opacity-50 inline-flex items-center gap-1.5 whitespace-nowrap"
+              className="min-h-[40px] px-5 py-2 rounded-lg bg-link-accent-bg text-white text-xs font-semibold hover:bg-link-accent-hover disabled:opacity-50 inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               {submitting ? (
                 <CheckCircle2 className="w-3.5 h-3.5 animate-pulse" />

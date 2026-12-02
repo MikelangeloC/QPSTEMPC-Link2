@@ -126,10 +126,10 @@ function formatPhp(amount: number): string {
 
 function formatPaymentBadge(status?: string, orNumber?: string): { text: string; cls: string } {
   const orText = orNumber ? ` · ${orNumber}` : '';
-  if (status === 'paid') return { text: `Paid${orText}`, cls: 'text-[#2E7D32]' };
-  if (status === 'deposit_paid') return { text: `Deposit${orText}`, cls: 'text-[#1E241E]' };
-  if (status === 'refunded') return { text: `Refunded${orText}`, cls: 'text-[#5B635B]' };
-  return { text: 'Unpaid', cls: 'text-[#A16207]' };
+  if (status === 'paid') return { text: `Paid${orText}`, cls: 'text-link-deep' };
+  if (status === 'deposit_paid') return { text: `Deposit${orText}`, cls: 'text-link-text-strong' };
+  if (status === 'refunded') return { text: `Refunded${orText}`, cls: 'text-link-text-muted' };
+  return { text: 'Unpaid', cls: 'text-link-warning' };
 }
 
 function parseSearchQueryFromRoute(route?: string): string {
@@ -370,7 +370,7 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <h1 className="link-page-title">Dormitel Operations Desk</h1>
           <p className="link-meta mt-1">
@@ -405,7 +405,7 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
 
       {error && <ErrorBanner message={error} onRetry={loadOverview} />}
       {bannerMessage && (
-        <div className="rounded-md bg-[#F1F7EE] border border-[#C5E1B8] px-4 py-2.5 text-[12px] text-[#2E7D32] flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-md bg-link-tint border border-link-tint-border px-4 py-2.5 text-[12px] text-link-deep flex flex-wrap items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 font-medium">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{bannerMessage}</span>
@@ -427,7 +427,7 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                 setBannerMessage('');
                 setLastCreatedBooking(null);
               }}
-              className="text-[#2E7D32] hover:underline font-medium whitespace-nowrap"
+              className="text-link-deep hover:underline font-medium whitespace-nowrap"
             >
               Dismiss
             </button>
@@ -477,8 +477,8 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
       />
 
       {/* Unified Hairline Desk Workspace */}
-      <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
-        <div className="px-4 pt-1 bg-white">
+      <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
+        <div className="px-4 pt-1 bg-link-surface">
           <UnderlineTabs
             ariaLabel="Dormitel desk views"
             activeTab={activeTab}
@@ -494,10 +494,10 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
         {/* TAB 1: RESERVATIONS QUEUE */}
         {activeTab === 'queue' && (
           <div>
-            <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-2.5">
+            <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-[240px]">
                 <div className="relative flex-1 min-w-[200px] max-w-sm">
-                  <Search className="w-3.5 h-3.5 text-[#5B635B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-3.5 h-3.5 text-link-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
@@ -522,7 +522,7 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                   </select>
                 </div>
               </div>
-              <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">
+              <span className="font-mono text-[12px] text-link-text-muted tabular-nums">
                 {data?.bookings.length ?? 0} reservation{(data?.bookings.length ?? 0) === 1 ? '' : 's'}
               </span>
             </div>
@@ -542,7 +542,7 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                 <thead>
-                    <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] font-medium text-[#5B635B]">
+                    <tr className="border-b border-link-border bg-link-canvas text-[12px] font-medium text-link-text-muted">
                       <th className="py-2 pl-3 lg:pl-4 pr-2.5 font-medium">Reference</th>
                       <th className="py-2 px-2.5 font-medium">Guest &amp; Affiliation</th>
                       <th className="py-2 px-2.5 font-medium">Room &amp; Stay</th>
@@ -552,48 +552,48 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                       <th className="py-2 pl-2 pr-3 lg:pr-4 font-medium text-right">Front-Desk Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#ECEEEC] text-[13px]">
+                  <tbody className="divide-y divide-link-border-subtle text-[13px]">
                     {data.bookings.map((b) => {
                       const pmt = formatPaymentBadge(b.paymentStatus, b.officialReceiptNumber);
                       return (
-                        <tr key={b.id} className="hover:bg-[#F7F9F7] transition-colors">
+                        <tr key={b.id} className="hover:bg-link-surface-hover transition-colors">
                           <td className="py-2.5 pl-3 lg:pl-4 pr-2.5 align-top whitespace-nowrap">
-                            <p className="font-mono text-[12px] font-semibold text-[#1E241E]">
+                            <p className="font-mono text-[12px] font-semibold text-link-text-strong">
                               {b.bookingCode}
                             </p>
-                            <p className="text-[12px] text-[#5B635B]">
+                            <p className="text-[12px] text-link-text-muted">
                               {b.guestType === 'verified_member' ? 'Verified Member' : 'Guest Rate'}
                             </p>
                           </td>
                           <td className="py-2.5 px-2.5 align-top min-w-0 max-w-[180px] lg:max-w-[220px]">
-                            <p className="font-medium text-[#1E241E] leading-snug">{b.guestName}</p>
-                            <p className="text-[12px] text-[#5B635B] font-mono tabular-nums">
+                            <p className="font-medium text-link-text-strong leading-snug">{b.guestName}</p>
+                            <p className="text-[12px] text-link-text-muted font-mono tabular-nums">
                               {b.mobileNumber}
                             </p>
                             {b.schoolOrOrganization && (
-                              <p className="text-[12px] text-[#5B635B] truncate">
+                              <p className="text-[12px] text-link-text-muted truncate">
                                 {b.schoolOrOrganization}
                               </p>
                             )}
                           </td>
                           <td className="py-2.5 px-2.5 align-top min-w-0">
-                            <p className="font-medium text-[#1E241E] leading-snug">
+                            <p className="font-medium text-link-text-strong leading-snug">
                               {b.roomsRequested} × {b.roomName}
                             </p>
-                            <p className="text-[12px] font-mono text-[#5B635B] tabular-nums">
+                            <p className="text-[12px] font-mono text-link-text-muted tabular-nums">
                               {formatDate(b.checkInDate)} → {formatDate(b.checkOutDate)} ({b.nights}n · {b.guestsCount}g)
                             </p>
                             {b.assignedRoomNumber && (
-                              <p className="text-[11px] font-mono text-[#2E7D32] xl:hidden mt-0.5">
+                              <p className="text-[11px] font-mono text-link-deep xl:hidden mt-0.5">
                                 Unit: {b.assignedRoomNumber}
                               </p>
                             )}
                           </td>
-                          <td className="py-2.5 px-2.5 align-top font-mono text-[12px] text-[#1E241E] whitespace-nowrap hidden xl:table-cell">
-                            {b.assignedRoomNumber || <span className="text-[#5B635B]">Unassigned</span>}
+                          <td className="py-2.5 px-2.5 align-top font-mono text-[12px] text-link-text-strong whitespace-nowrap hidden xl:table-cell">
+                            {b.assignedRoomNumber || <span className="text-link-text-muted">Unassigned</span>}
                           </td>
                           <td className="py-2.5 px-2.5 align-top text-right whitespace-nowrap">
-                            <p className="font-mono text-[13px] font-semibold text-[#1E241E] tabular-nums">
+                            <p className="font-mono text-[13px] font-semibold text-link-text-strong tabular-nums">
                               {formatPhp(b.estimatedTotalPhp)}
                             </p>
                             <p className={`text-[12px] font-mono ${pmt.cls}`}>{pmt.text}</p>
@@ -608,7 +608,7 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                                   type="button"
                                   disabled={quickBusyId === b.id}
                                   onClick={() => void handleQuickStatus(b, 'confirmed')}
-                                  className="px-2.5 py-1.5 rounded-md bg-[#2E7D32] text-white text-[12px] font-medium hover:bg-[#246628] disabled:opacity-50 whitespace-nowrap"
+                                  className="px-2.5 py-1.5 rounded-md bg-link-accent-bg text-white text-[12px] font-medium hover:bg-link-accent-hover disabled:opacity-50 whitespace-nowrap"
                                 >
                                   Confirm
                                 </button>
@@ -618,7 +618,7 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                                   type="button"
                                   disabled={quickBusyId === b.id}
                                   onClick={() => void handleQuickStatus(b, 'checked_in')}
-                                  className="px-2.5 py-1.5 rounded-md bg-[#2E7D32] text-white text-[12px] font-medium hover:bg-[#246628] disabled:opacity-50 whitespace-nowrap"
+                                  className="px-2.5 py-1.5 rounded-md bg-link-accent-bg text-white text-[12px] font-medium hover:bg-link-accent-hover disabled:opacity-50 whitespace-nowrap"
                                 >
                                   Check In
                                 </button>
@@ -638,14 +638,14 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                                 onClick={() => setSlipBooking(b)}
                                 title="Print reservation & check-in slip"
                                 aria-label={`Print reservation slip for ${b.bookingCode}`}
-                                className="p-1.5 rounded-md border border-[#CBD2CB] bg-white text-[#424242] hover:border-[#2E7D32] hover:text-[#2E7D32]"
+                                className="p-1.5 rounded-md border border-link-border-strong bg-link-surface text-link-text hover:border-link-deep hover:text-link-deep"
                               >
                                 <Printer className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 type="button"
                                 onClick={() => void openBookingDetail(b)}
-                                className="px-2.5 py-1.5 rounded-md border border-[#CBD2CB] bg-white text-[12px] font-medium text-[#1E241E] hover:border-[#2E7D32] hover:text-[#2E7D32] whitespace-nowrap"
+                                className="px-2.5 py-1.5 rounded-md border border-link-border-strong bg-link-surface text-[12px] font-medium text-link-text-strong hover:border-link-deep hover:text-link-deep whitespace-nowrap"
                               >
                                 Manage
                               </button>
@@ -678,7 +678,7 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
 
         {/* TAB 3: ROOM INVENTORY & RATES */}
         {activeTab === 'inventory' && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E5E2]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-link-border">
             {(data?.rooms || []).map((room, idx) => {
               const draft = roomDrafts[room.id];
               if (!draft) return null;
@@ -687,16 +687,16 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
               return (
                 <div
                   key={room.id}
-                  className={`p-5 space-y-4 ${idx >= 2 ? 'border-t border-[#E2E5E2]' : ''}`}
+                  className={`p-5 space-y-4 ${idx >= 2 ? 'border-t border-link-border' : ''}`}
                 >
-                  <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#ECEEEC]">
+                  <div className="flex items-start justify-between gap-3 pb-3 border-b border-link-border-subtle">
                     <div>
                       <h2 className="link-section-title">{room.name}</h2>
-                      <p className="text-[12px] text-[#5B635B] font-mono tabular-nums mt-0.5">
+                      <p className="text-[12px] text-link-text-muted font-mono tabular-nums mt-0.5">
                         Occupied tonight: {room.occupiedTonight} of {room.totalUnits} unit{room.totalUnits > 1 ? 's' : ''}
                       </p>
                     </div>
-                    <label className="inline-flex items-center gap-2 text-[12px] text-[#424242] cursor-pointer shrink-0">
+                    <label className="inline-flex items-center gap-2 text-[12px] text-link-text cursor-pointer shrink-0">
                       <input
                         type="checkbox"
                         checked={draft.isActive}
@@ -706,7 +706,7 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                             [room.id]: { ...prev[room.id], isActive: e.target.checked },
                           }))
                         }
-                        className="rounded border-[#CBD2CB] text-[#2E7D32] focus:ring-[#2E7D32]"
+                        className="rounded border-link-border-strong text-link-deep focus:ring-link-deep"
                       />
                       <span>Active on Portal</span>
                     </label>
@@ -797,7 +797,7 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                     />
                   </div>
 
-                  <div className="flex justify-end pt-2 border-t border-[#ECEEEC]">
+                  <div className="flex justify-end pt-2 border-t border-link-border-subtle">
                     <button
                       type="button"
                       disabled={isSaving}
@@ -826,20 +826,20 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
           }}
           className="fixed inset-0 z-50 bg-[#1E241E]/45 backdrop-blur-[1px] flex items-center justify-center p-4 overflow-y-auto"
         >
-          <div className="w-full max-w-2xl bg-white border border-[#CBD2CB] rounded-lg shadow-[0_8px_28px_rgba(30,36,30,0.14)] overflow-hidden my-auto">
-            <div className="px-5 py-3.5 border-b border-[#E2E5E2] flex items-start justify-between gap-3 bg-[#FAFAFA]">
+          <div className="w-full max-w-2xl bg-link-surface border border-link-border-strong rounded-lg shadow-[0_8px_28px_rgba(30,36,30,0.14)] overflow-hidden my-auto">
+            <div className="px-5 py-3.5 border-b border-link-border flex items-start justify-between gap-3 bg-link-surface-alt">
               <div>
                 <div className="flex items-center gap-2.5">
-                  <BedDouble className="w-4 h-4 text-[#2E7D32]" />
-                  <span className="font-mono text-[12px] font-semibold text-[#2E7D32]">
+                  <BedDouble className="w-4 h-4 text-link-deep" />
+                  <span className="font-mono text-[12px] font-semibold text-link-deep">
                     {selectedBooking.bookingCode}
                   </span>
                   <StatusDot status={selectedBooking.status} />
                 </div>
-                <h2 className="text-[15px] font-semibold text-[#1E241E] mt-1">
+                <h2 className="text-[15px] font-semibold text-link-text-strong mt-1">
                   {selectedBooking.guestName} · {selectedBooking.roomsRequested} × {selectedBooking.roomName}
                 </h2>
-                <p className="text-[12px] text-[#5B635B] font-mono tabular-nums mt-0.5">
+                <p className="text-[12px] text-link-text-muted font-mono tabular-nums mt-0.5">
                   {selectedBooking.checkInDate} → {selectedBooking.checkOutDate} ({selectedBooking.nights}n · {selectedBooking.guestsCount} guests · {formatPhp(selectedBooking.estimatedTotalPhp)})
                 </p>
               </div>
@@ -848,7 +848,7 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                 disabled={savingBooking}
                 onClick={() => setSelectedBooking(null)}
                 aria-label="Close reservation manager"
-                className="p-1.5 rounded-md text-[#5B635B] hover:text-[#1E241E] hover:bg-[#ECEEEC]"
+                className="p-1.5 rounded-md text-link-text-muted hover:text-link-text-strong hover:bg-link-border-subtle"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -857,36 +857,36 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
             <form onSubmit={handleSaveBooking} className="p-5 space-y-5 max-h-[80vh] overflow-y-auto">
               {detailError && <ErrorBanner message={detailError} />}
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-md bg-[#FAFAFA] border border-[#E2E5E2] p-3.5 text-[12px]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-md bg-link-surface-alt border border-link-border p-3.5 text-[12px]">
                 <div>
-                  <p className="text-[#5B635B]">Contact</p>
-                  <p className="font-mono font-medium text-[#1E241E] mt-0.5">{selectedBooking.mobileNumber}</p>
+                  <p className="text-link-text-muted">Contact</p>
+                  <p className="font-mono font-medium text-link-text-strong mt-0.5">{selectedBooking.mobileNumber}</p>
                   {selectedBooking.email && (
-                    <p className="text-[#5B635B] truncate">{selectedBooking.email}</p>
+                    <p className="text-link-text-muted truncate">{selectedBooking.email}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-[#5B635B]">School / Organization</p>
-                  <p className="font-medium text-[#1E241E] mt-0.5">
+                  <p className="text-link-text-muted">School / Organization</p>
+                  <p className="font-medium text-link-text-strong mt-0.5">
                     {selectedBooking.schoolOrOrganization || 'Not specified'}
                   </p>
-                  <p className="text-[#5B635B]">{selectedBooking.purposeOfStay}</p>
+                  <p className="text-link-text-muted">{selectedBooking.purposeOfStay}</p>
                 </div>
                 <div>
-                  <p className="text-[#5B635B]">Rate Applied</p>
-                  <p className="font-mono font-semibold text-[#1E241E] tabular-nums mt-0.5">
+                  <p className="text-link-text-muted">Rate Applied</p>
+                  <p className="font-mono font-semibold text-link-text-strong tabular-nums mt-0.5">
                     {formatPhp(selectedBooking.ratePerNightPhp)} / night
                   </p>
-                  <p className="text-[#5B635B]">
+                  <p className="text-link-text-muted">
                     {selectedBooking.guestType === 'verified_member' ? 'Verified Member' : 'Standard Guest'}
                   </p>
                 </div>
               </div>
 
               {selectedBooking.specialRequests && (
-                <div className="text-[12px] rounded-md border border-[#E2E5E2] p-3.5">
-                  <p className="font-semibold text-[#1E241E]">Guest Special Requests</p>
-                  <p className="text-[#424242] mt-1">{selectedBooking.specialRequests}</p>
+                <div className="text-[12px] rounded-md border border-link-border p-3.5">
+                  <p className="font-semibold text-link-text-strong">Guest Special Requests</p>
+                  <p className="text-link-text mt-1">{selectedBooking.specialRequests}</p>
                 </div>
               )}
 
@@ -969,10 +969,10 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                 />
               </div>
 
-              <div className="rounded-md bg-[#FEF9E7] border border-[#F2DF9F] p-4 space-y-2">
+              <div className="rounded-md bg-link-warning-bg border border-[#F2DF9F] p-4 space-y-2">
                 <label
                   htmlFor="staff-internal-notes"
-                  className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#854D0E]"
+                  className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-link-warning"
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>Internal Staff Notes (Private — Never Visible to Guests)</span>
@@ -983,25 +983,25 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                   value={editInternalNotes}
                   onChange={(e) => setEditInternalNotes(e.target.value)}
                   placeholder="Housekeeping prep notes, deposit OR number, VIP coordination..."
-                  className="w-full rounded-md border border-[#E6CA75] bg-white px-3 py-2 text-[13px] text-[#1E241E] focus:outline-none focus:border-[#A16207]"
+                  className="w-full rounded-md border border-[#E6CA75] bg-link-surface px-3 py-2 text-[13px] text-link-text-strong focus:outline-none focus:border-link-warning"
                 />
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-[#E2E5E2]">
-                <p className="text-[12px] font-semibold text-[#1E241E]">Activity Log</p>
+              <div className="space-y-2 pt-2 border-t border-link-border">
+                <p className="text-[12px] font-semibold text-link-text-strong">Activity Log</p>
                 {loadingDetail ? (
                   <LoadingRows rows={2} />
                 ) : selectedHistory.length === 0 ? (
-                  <p className="text-[12px] text-[#5B635B]">No history entries recorded yet.</p>
+                  <p className="text-[12px] text-link-text-muted">No history entries recorded yet.</p>
                 ) : (
-                  <ol className="divide-y divide-[#ECEEEC] border border-[#E2E5E2] rounded-md max-h-40 overflow-y-auto">
+                  <ol className="divide-y divide-link-border-subtle border border-link-border rounded-md max-h-40 overflow-y-auto">
                     {selectedHistory.map((h) => (
                       <li
                         key={h.id}
                         className={`text-[12px] px-3 py-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 ${
                           h.visibility === 'internal'
-                            ? 'bg-[#FEF9E7] text-[#854D0E]'
-                            : 'bg-white text-[#1E241E]'
+                            ? 'bg-link-warning-bg text-link-warning'
+                            : 'bg-link-surface text-link-text-strong'
                         }`}
                       >
                         <div>
@@ -1009,9 +1009,9 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                             <span className="font-semibold text-[11px] mr-1.5">[Internal]</span>
                           )}
                           <span>{h.notes}</span>
-                          <span className="text-[#5B635B]"> · {h.actor_name}</span>
+                          <span className="text-link-text-muted"> · {h.actor_name}</span>
                         </div>
-                        <span className="font-mono text-[11px] text-[#5B635B] shrink-0 tabular-nums">
+                        <span className="font-mono text-[11px] text-link-text-muted shrink-0 tabular-nums">
                           {formatDateTime(h.created_at)}
                         </span>
                       </li>
@@ -1020,13 +1020,13 @@ export function DormitelDeskPage({ currentRoute }: { currentRoute?: string }) {
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-[#E2E5E2]">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-link-border">
                 <button
                   type="button"
                   onClick={() => setSlipBooking(selectedBooking)}
                   className={secondaryBtnClass}
                 >
-                  <Printer className="w-3.5 h-3.5 text-[#2E7D32]" />
+                  <Printer className="w-3.5 h-3.5 text-link-deep" />
                   <span>Print Slip</span>
                 </button>
                 <div className="flex items-center gap-2">

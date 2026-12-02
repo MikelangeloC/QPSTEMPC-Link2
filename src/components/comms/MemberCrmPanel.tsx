@@ -194,19 +194,19 @@ export function MemberCrmPanel({
   };
 
   return (
-    <div className="h-full flex flex-col bg-white overflow-hidden">
+    <div className="h-full flex flex-col bg-link-surface overflow-hidden">
       {/* Header aligned with Panes 1 & 2 */}
-      <div className="shrink-0 min-h-[54px] px-4 py-2.5 border-b border-[#E2E5E2] flex items-center justify-between gap-2">
+      <div className="shrink-0 min-h-[54px] px-4 py-2.5 border-b border-link-border flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <h2 className="text-[13px] font-semibold text-[#1E241E] truncate">Member Context</h2>
-          <p className="text-[11px] text-[#5B635B] truncate">CRM &amp; account dossier</p>
+          <h2 className="text-[13px] font-semibold text-link-text-strong truncate">Member Context</h2>
+          <p className="text-[11px] text-link-text-muted truncate">CRM &amp; account dossier</p>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Collapse member CRM panel"
           title="Collapse CRM panel"
-          className="inline-flex items-center justify-center min-h-[32px] min-w-[32px] rounded-md text-[#5B635B] hover:text-[#1E241E] hover:bg-[#F5F5F5] transition-colors shrink-0"
+          className="inline-flex items-center justify-center min-h-[32px] min-w-[32px] rounded-md text-link-text-muted hover:text-link-text-strong hover:bg-link-surface-hover transition-colors shrink-0"
         >
           <X className="w-4 h-4" />
         </button>
@@ -221,7 +221,7 @@ export function MemberCrmPanel({
           />
         </div>
       ) : (
-        <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-[#E2E5E2]">
+        <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-link-border">
           {/* Section 1: Member Identity */}
           <section className="p-4 space-y-3">
             <div className="flex items-start gap-3">
@@ -234,17 +234,17 @@ export function MemberCrmPanel({
                 {memberOnline && (
                   <span
                     title={memberViewing ? 'Viewing this conversation now' : 'Online in Member Portal'}
-                    className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#6DBE45] ring-2 ring-white"
+                    className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-link-green ring-2 ring-link-surface"
                   />
                 )}
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[14px] font-semibold text-[#1E241E] truncate leading-snug">{displayName}</p>
-                <p className="link-code text-[#5B635B] mt-0.5">{conversation.member_code}</p>
+                <p className="text-[14px] font-semibold text-link-text-strong truncate leading-snug">{displayName}</p>
+                <p className="link-code text-link-text-muted mt-0.5">{conversation.member_code}</p>
                 <div className="flex flex-wrap items-center gap-2 mt-1.5">
                   <StatusDot status={crmMember?.account_status || conversation.member_account_status} />
                   {memberOnline && (
-                    <span className="text-[11px] font-medium text-[#2E7D32]">
+                    <span className="text-[11px] font-medium text-link-deep">
                       · {memberViewing ? 'Viewing chat' : 'Online'}
                     </span>
                   )}
@@ -258,9 +258,9 @@ export function MemberCrmPanel({
                   <button
                     type="button"
                     onClick={onOpenLoanCalculator}
-                    className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[#CBD2CB] bg-white text-[12px] font-medium text-[#1E241E] hover:bg-[#F1F7EE] hover:border-[#2E7D32] hover:text-[#2E7D32] transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md border border-link-border-strong bg-link-surface text-[12px] font-medium text-link-text-strong hover:bg-link-tint hover:border-link-deep hover:text-link-deep transition-colors"
                   >
-                    <Calculator className="w-3.5 h-3.5 shrink-0 text-[#2E7D32]" />
+                    <Calculator className="w-3.5 h-3.5 shrink-0 text-link-deep" />
                     <span className="truncate">Assess Loan</span>
                   </button>
                 )}
@@ -268,9 +268,9 @@ export function MemberCrmPanel({
                   <button
                     type="button"
                     onClick={onOpenSingleRemittance}
-                    className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md border border-[#CBD2CB] bg-white text-[12px] font-medium text-[#1E241E] hover:bg-[#F1F7EE] hover:border-[#2E7D32] hover:text-[#2E7D32] transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-md border border-link-border-strong bg-link-surface text-[12px] font-medium text-link-text-strong hover:bg-link-tint hover:border-link-deep hover:text-link-deep transition-colors"
                   >
-                    <Banknote className="w-3.5 h-3.5 shrink-0 text-[#2E7D32]" />
+                    <Banknote className="w-3.5 h-3.5 shrink-0 text-link-deep" />
                     <span className="truncate">Remittance</span>
                   </button>
                 )}
@@ -280,35 +280,35 @@ export function MemberCrmPanel({
 
           {/* Section 2: Membership & Contact Details */}
           <section className="p-4 space-y-2.5">
-            <h3 className="text-[12px] font-semibold text-[#1E241E]">Membership &amp; Contact</h3>
+            <h3 className="text-[12px] font-semibold text-link-text-strong">Membership &amp; Contact</h3>
             <dl className="space-y-2 text-[12px]">
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Membership No.</dt>
-                <dd className="font-mono font-medium text-[#1E241E] tabular-nums">
+                <dt className="text-link-text-muted">Membership No.</dt>
+                <dd className="font-mono font-medium text-link-text-strong tabular-nums">
                   {crmMember?.membership_number || conversation.membership_number || 'Pending'}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Employee No.</dt>
-                <dd className="font-mono font-medium text-[#1E241E] tabular-nums">
+                <dt className="text-link-text-muted">Employee No.</dt>
+                <dd className="font-mono font-medium text-link-text-strong tabular-nums">
                   {crmMember?.employee_number || conversation.employee_number || '—'}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B] inline-flex items-center gap-1.5">
-                  <Phone className="w-3 h-3 text-[#5B635B]" /> Mobile
+                <dt className="text-link-text-muted inline-flex items-center gap-1.5">
+                  <Phone className="w-3 h-3 text-link-text-muted" /> Mobile
                 </dt>
-                <dd className="font-mono text-[#1E241E] tabular-nums">
+                <dd className="font-mono text-link-text-strong tabular-nums">
                   {crmMember?.mobile_number || conversation.member_mobile}
                 </dd>
               </div>
               {(crmMember?.email || conversation.member_email) && (
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B] inline-flex items-center gap-1.5 shrink-0">
-                    <Mail className="w-3 h-3 text-[#5B635B]" /> Email
+                  <dt className="text-link-text-muted inline-flex items-center gap-1.5 shrink-0">
+                    <Mail className="w-3 h-3 text-link-text-muted" /> Email
                   </dt>
                   <dd
-                    className="text-[#1E241E] truncate max-w-[180px]"
+                    className="text-link-text-strong truncate max-w-[180px]"
                     title={crmMember?.email || conversation.member_email || ''}
                   >
                     {crmMember?.email || conversation.member_email}
@@ -316,25 +316,25 @@ export function MemberCrmPanel({
                 </div>
               )}
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B] inline-flex items-center gap-1.5 shrink-0">
-                  <Building2 className="w-3 h-3 text-[#5B635B]" /> Branch
+                <dt className="text-link-text-muted inline-flex items-center gap-1.5 shrink-0">
+                  <Building2 className="w-3 h-3 text-link-text-muted" /> Branch
                 </dt>
-                <dd className="text-[#1E241E] truncate max-w-[180px]">
+                <dd className="text-link-text-strong truncate max-w-[180px]">
                   {crmMember?.branch_or_office || conversation.member_branch || '—'}
                 </dd>
               </div>
               {crmMember?.occupation_or_agency && (
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B] shrink-0">Agency</dt>
-                  <dd className="text-[#1E241E] truncate max-w-[180px]">{crmMember.occupation_or_agency}</dd>
+                  <dt className="text-link-text-muted shrink-0">Agency</dt>
+                  <dd className="text-link-text-strong truncate max-w-[180px]">{crmMember.occupation_or_agency}</dd>
                 </div>
               )}
               {crmMember?.created_at && (
                 <div className="flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B] inline-flex items-center gap-1.5">
-                    <Clock className="w-3 h-3 text-[#5B635B]" /> Portal Since
+                  <dt className="text-link-text-muted inline-flex items-center gap-1.5">
+                    <Clock className="w-3 h-3 text-link-text-muted" /> Portal Since
                   </dt>
-                  <dd className="font-mono text-[#1E241E] tabular-nums">{formatDate(crmMember.created_at)}</dd>
+                  <dd className="font-mono text-link-text-strong tabular-nums">{formatDate(crmMember.created_at)}</dd>
                 </div>
               )}
             </dl>
@@ -342,27 +342,27 @@ export function MemberCrmPanel({
 
           {/* Section 3: Department Context, Assignment & SLA */}
           <section className="p-4 space-y-2.5">
-            <h3 className="text-[12px] font-semibold text-[#1E241E]">Conversation Context</h3>
+            <h3 className="text-[12px] font-semibold text-link-text-strong">Conversation Context</h3>
             <dl className="space-y-1.5 text-[12px]">
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Department</dt>
-                <dd className="font-medium text-[#1E241E] truncate max-w-[180px]">
+                <dt className="text-link-text-muted">Department</dt>
+                <dd className="font-medium text-link-text-strong truncate max-w-[180px]">
                   {conversation.department_name} ({conversation.department_code})
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Category</dt>
-                <dd className="text-[#1E241E] truncate max-w-[180px]">{conversation.category_name}</dd>
+                <dt className="text-link-text-muted">Category</dt>
+                <dd className="text-link-text-strong truncate max-w-[180px]">{conversation.category_name}</dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Assigned Staff</dt>
-                <dd className="font-medium text-[#1E241E] truncate max-w-[180px]">
+                <dt className="text-link-text-muted">Assigned Staff</dt>
+                <dd className="font-medium text-link-text-strong truncate max-w-[180px]">
                   {conversation.assigned_employee_name || 'Unassigned'}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Status</dt>
-                <dd className="font-medium text-[#1E241E]">{humanizeStaffStatus(conversation.status)}</dd>
+                <dt className="text-link-text-muted">Status</dt>
+                <dd className="font-medium text-link-text-strong">{humanizeStaffStatus(conversation.status)}</dd>
               </div>
             </dl>
             {sla && (
@@ -380,22 +380,22 @@ export function MemberCrmPanel({
           {/* Section 4: Internal Labels (Strictly Staff-Only) */}
           <section className="p-4 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-[12px] font-semibold text-[#1E241E] inline-flex items-center gap-1.5">
-                <Tag className="w-3.5 h-3.5 text-[#2E7D32]" />
+              <h3 className="text-[12px] font-semibold text-link-text-strong inline-flex items-center gap-1.5">
+                <Tag className="w-3.5 h-3.5 text-link-deep" />
                 Internal Labels
               </h3>
               {canManage && (
                 <button
                   type="button"
                   onClick={() => setNewLabelOpen((v) => !v)}
-                  className="text-[12px] font-semibold text-[#2E7D32] hover:underline inline-flex items-center gap-0.5"
+                  className="text-[12px] font-semibold text-link-deep hover:underline inline-flex items-center gap-0.5"
                 >
                   <Plus className="w-3.5 h-3.5" /> New
                 </button>
               )}
             </div>
-            <p className="text-[11px] text-[#5B635B] flex items-center gap-1">
-              <Lock className="w-3 h-3 shrink-0 text-[#5B635B]" />
+            <p className="text-[11px] text-link-text-muted flex items-center gap-1">
+              <Lock className="w-3 h-3 shrink-0 text-link-text-muted" />
               Staff-only tags — hidden from members.
             </p>
             <div className="flex flex-wrap gap-1.5">
@@ -409,8 +409,8 @@ export function MemberCrmPanel({
                     onClick={() => onToggleLabel(lbl.id)}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[12px] font-medium border transition-colors ${
                       attached
-                        ? 'bg-[#F1F7EE] border-[#2E7D32] text-[#1E241E]'
-                        : 'bg-white border-[#CBD2CB] text-[#424242] hover:border-[#A6B0A6]'
+                        ? 'bg-link-tint border-link-deep text-link-text-strong'
+                        : 'bg-link-surface border-link-border-strong text-link-text hover:border-link-border-strong'
                     }`}
                   >
                     <span
@@ -423,7 +423,7 @@ export function MemberCrmPanel({
               })}
             </div>
             {newLabelOpen && canManage && (
-              <form onSubmit={handleLabelSubmit} className="pt-2.5 border-t border-[#E2E5E2] space-y-2">
+              <form onSubmit={handleLabelSubmit} className="pt-2.5 border-t border-link-border space-y-2">
                 <input
                   type="text"
                   required
@@ -451,7 +451,7 @@ export function MemberCrmPanel({
                   <button
                     type="button"
                     onClick={() => setNewLabelOpen(false)}
-                    className="px-2.5 py-1 rounded-md text-[12px] text-[#5B635B] hover:bg-[#F5F5F5]"
+                    className="px-2.5 py-1 rounded-md text-[12px] text-link-text-muted hover:bg-link-surface-hover"
                   >
                     Cancel
                   </button>
@@ -466,11 +466,11 @@ export function MemberCrmPanel({
           {/* Section 5: Staff-Only Persistent CRM Notes */}
           <section className="p-4 space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-[12px] font-semibold text-[#1E241E] inline-flex items-center gap-1.5">
-                <StickyNote className="w-3.5 h-3.5 text-[#A16207]" />
+              <h3 className="text-[12px] font-semibold text-link-text-strong inline-flex items-center gap-1.5">
+                <StickyNote className="w-3.5 h-3.5 text-link-warning" />
                 Private Staff Notes
               </h3>
-              <span className="text-[11px] font-medium text-[#A16207]">Staff only</span>
+              <span className="text-[11px] font-medium text-link-warning">Staff only</span>
             </div>
             <textarea
               rows={3}
@@ -478,10 +478,10 @@ export function MemberCrmPanel({
               value={crmNotesDraft}
               onChange={(e) => onChangeCrmNotes(e.target.value)}
               placeholder="Record account context, verification reminders, preferred callback window..."
-              className={`${inputClass} bg-[#FFFDF7] border-[#E7CF8E] focus:border-[#A16207] focus:ring-[#A16207]/20`}
+              className={`${inputClass} bg-[#FFFDF7] border-[#E7CF8E] focus:border-link-warning focus:ring-link-warning/20`}
             />
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] text-[#5B635B] truncate">
+              <span className="text-[11px] text-link-text-muted truncate">
                 {crmNotesSavedMsg
                   ? crmNotesSavedMsg
                   : memberCrm?.notesUpdatedAt
@@ -493,7 +493,7 @@ export function MemberCrmPanel({
                   type="button"
                   disabled={crmNotesSaving || !crmDirty}
                   onClick={onSaveCrmNotes}
-                  className="px-2.5 py-1 rounded-md bg-[#2E7D32] text-white text-[12px] font-medium hover:bg-[#246628] disabled:opacity-45 inline-flex items-center gap-1 transition-colors"
+                  className="px-2.5 py-1 rounded-md bg-link-accent-bg text-white text-[12px] font-medium hover:bg-link-accent-hover disabled:opacity-45 inline-flex items-center gap-1 transition-colors"
                 >
                   <Save className="w-3 h-3" />
                   <span>{crmNotesSaving ? 'Saving...' : 'Save'}</span>
@@ -504,10 +504,10 @@ export function MemberCrmPanel({
 
           {/* Section 6: Member Conversation History */}
           <section className="p-4 space-y-2">
-            <h3 className="text-[12px] font-semibold text-[#1E241E]">
+            <h3 className="text-[12px] font-semibold text-link-text-strong">
               Member Conversations ({memberCrm?.recentConversations.length || 0})
             </h3>
-            <div className="divide-y divide-[#ECEEEC] max-h-56 overflow-y-auto -mx-1">
+            <div className="divide-y divide-link-border-subtle max-h-56 overflow-y-auto -mx-1">
               {(memberCrm?.recentConversations || []).map((rc) => {
                 const isCurrent = rc.id === conversation.id;
                 return (
@@ -516,15 +516,15 @@ export function MemberCrmPanel({
                     type="button"
                     onClick={() => onSelectConversation(rc.id)}
                     className={`w-full text-left px-2 py-2 rounded-md transition-colors ${
-                      isCurrent ? 'bg-[#F1F7EE]' : 'hover:bg-[#F7F9F7]'
+                      isCurrent ? 'bg-link-tint' : 'hover:bg-link-surface-hover'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1.5 text-[11px]">
-                      <span className="link-code font-semibold text-[#2E7D32]">{rc.conversation_code}</span>
+                      <span className="link-code font-semibold text-link-deep">{rc.conversation_code}</span>
                       <StatusDot status={rc.status} />
                     </div>
-                    <p className="text-[12px] font-medium text-[#1E241E] truncate mt-0.5">{rc.subject}</p>
-                    <p className="text-[11px] text-[#5B635B] mt-0.5 tabular-nums">
+                    <p className="text-[12px] font-medium text-link-text-strong truncate mt-0.5">{rc.subject}</p>
+                    <p className="text-[11px] text-link-text-muted mt-0.5 tabular-nums">
                       {rc.department_code} · {formatDate(rc.last_activity_at)}
                     </p>
                   </button>
@@ -539,16 +539,16 @@ export function MemberCrmPanel({
               type="button"
               onClick={() => setAuditExpanded((v) => !v)}
               aria-expanded={auditExpanded}
-              className="w-full flex items-center justify-between gap-2 text-[12px] font-semibold text-[#1E241E]"
+              className="w-full flex items-center justify-between gap-2 text-[12px] font-semibold text-link-text-strong"
             >
               <span className="inline-flex items-center gap-1.5">
-                <History className="w-3.5 h-3.5 text-[#5B635B]" />
+                <History className="w-3.5 h-3.5 text-link-text-muted" />
                 Audit Trail ({history.length})
               </span>
               {auditExpanded ? (
-                <ChevronDown className="w-4 h-4 text-[#5B635B]" />
+                <ChevronDown className="w-4 h-4 text-link-text-muted" />
               ) : (
-                <ChevronRight className="w-4 h-4 text-[#5B635B]" />
+                <ChevronRight className="w-4 h-4 text-link-text-muted" />
               )}
             </button>
             {auditExpanded && (
@@ -556,15 +556,15 @@ export function MemberCrmPanel({
                 {history.map((h) => (
                   <div
                     key={h.id}
-                    className="py-1.5 border-b border-[#ECEEEC] last:border-b-0 space-y-0.5"
+                    className="py-1.5 border-b border-link-border-subtle last:border-b-0 space-y-0.5"
                   >
                     <div>
-                      <span className="font-semibold text-[#1E241E] capitalize">
+                      <span className="font-semibold text-link-text-strong capitalize">
                         {h.action.replace(/_/g, ' ')}
                       </span>
-                      {h.notes && <span className="text-[#424242] ml-1">— {h.notes}</span>}
+                      {h.notes && <span className="text-link-text ml-1">— {h.notes}</span>}
                     </div>
-                    <p className="text-[11px] text-[#5B635B] tabular-nums">
+                    <p className="text-[11px] text-link-text-muted tabular-nums">
                       {h.actor_name} · {formatDateTime(h.created_at)}
                     </p>
                   </div>

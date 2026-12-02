@@ -10,7 +10,7 @@ export function CompletionRing({
   sublabel,
   size = 96,
   strokeWidth = 8,
-  color = '#2E7D32',
+  color = 'var(--color-link-deep)',
 }: {
   percentage: number;
   label: string;
@@ -40,7 +40,7 @@ export function CompletionRing({
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="#ECEEEC"
+            stroke="var(--color-link-border-subtle)"
             strokeWidth={strokeWidth}
           />
           <circle
@@ -57,14 +57,14 @@ export function CompletionRing({
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-mono text-lg font-bold tabular-nums text-[#1E241E] leading-none">
+          <span className="font-mono text-lg font-bold tabular-nums text-link-text-strong leading-none">
             {clamped}%
           </span>
         </div>
       </div>
       <div className="min-w-0">
-        <p className="text-xs font-semibold text-[#1E241E]">{label}</p>
-        {sublabel && <p className="text-[11px] text-[#616961] mt-0.5 leading-snug">{sublabel}</p>}
+        <p className="text-xs font-semibold text-link-text-strong">{label}</p>
+        {sublabel && <p className="text-[11px] text-link-text-muted mt-0.5 leading-snug">{sublabel}</p>}
       </div>
     </div>
   );
@@ -102,27 +102,27 @@ export function DepartmentWorkloadChart({
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#616961]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-link-text-muted">
         <div className="flex flex-wrap items-center gap-4">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-[#2E7D32]" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-link-accent-bg" aria-hidden="true" />
             <span>Completed Tasks</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-[#6DBE45]/55" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-link-green/60" aria-hidden="true" />
             <span>Open Tasks</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-[#1D4ED8]/75" aria-hidden="true" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-link-info/80" aria-hidden="true" />
             <span>Open Requests</span>
           </span>
         </div>
-        <span className="font-mono text-[11px] text-[#7A827A]">
+        <span className="font-mono text-[11px] text-link-text-muted">
           Click any unit to open workspace
         </span>
       </div>
 
-      <div className="divide-y divide-[#F0F2F0] border border-[#ECEEEC] rounded-lg overflow-hidden bg-white">
+      <div className="divide-y divide-link-border-subtle border border-link-border-subtle rounded-lg overflow-hidden bg-link-surface">
         {rows.map((row) => {
           const totalTasks = row.openTasks + row.completedTasks;
           const completedPct = (row.completedTasks / maxTotal) * 100;
@@ -140,29 +140,29 @@ export function DepartmentWorkloadChart({
               onClick={() => onSelectDepartment?.(row.id)}
               disabled={!onSelectDepartment}
               className={`w-full text-left px-3.5 py-2.5 transition-colors flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 ${
-                onSelectDepartment ? 'hover:bg-[#F7FAF6] cursor-pointer' : 'cursor-default'
-              } ${isHovered ? 'bg-[#F7FAF6]' : ''}`}
+                onSelectDepartment ? 'hover:bg-link-tint cursor-pointer' : 'cursor-default'
+              } ${isHovered ? 'bg-link-tint' : ''}`}
             >
               <div className="sm:w-52 shrink-0 flex items-center justify-between sm:justify-start gap-2 min-w-0">
-                <span className="font-mono text-[11px] font-semibold text-[#2E7D32] w-10 shrink-0">
+                <span className="font-mono text-[11px] font-semibold text-link-deep w-10 shrink-0">
                   {row.code}
                 </span>
-                <span className="text-xs font-medium text-[#1E241E] truncate">
+                <span className="text-xs font-medium text-link-text-strong truncate">
                   {row.name}
                 </span>
               </div>
 
               <div className="flex-1 min-w-0">
-                <div className="h-2.5 w-full rounded-full bg-[#F0F2F0] overflow-hidden flex">
+                <div className="h-2.5 w-full rounded-full bg-link-border-subtle overflow-hidden flex">
                   {row.completedTasks > 0 && (
                     <div
-                      className="h-full bg-[#2E7D32] transition-[width] duration-300"
+                      className="h-full bg-link-accent-bg transition-[width] duration-300"
                       style={{ width: `${completedPct}%` }}
                     />
                   )}
                   {row.openTasks > 0 && (
                     <div
-                      className="h-full bg-[#6DBE45]/60 transition-[width] duration-300"
+                      className="h-full bg-link-green/60 transition-[width] duration-300"
                       style={{ width: `${openPct}%` }}
                     />
                   )}
@@ -170,23 +170,23 @@ export function DepartmentWorkloadChart({
               </div>
 
               <div className="flex items-center justify-between sm:justify-end gap-3 sm:w-64 shrink-0 text-[11px] font-mono tabular-nums">
-                <span className="text-[#2E7D32]" title="Completed tasks">
+                <span className="text-link-deep" title="Completed tasks">
                   {row.completedTasks} done
                 </span>
-                <span className="text-[#424242]" title="Open tasks">
+                <span className="text-link-text" title="Open tasks">
                   {row.openTasks} open
                 </span>
-                <span className="text-[#1D4ED8]" title="Open interdepartmental requests">
+                <span className="text-link-info" title="Open interdepartmental requests">
                   {row.openRequests} req
                 </span>
                 {typeof row.overdueTasks === 'number' && row.overdueTasks > 0 && (
-                  <span className="text-[#B91C1C] font-semibold" title="Overdue tasks">
+                  <span className="text-link-danger font-semibold" title="Overdue tasks">
                     {row.overdueTasks} late
                   </span>
                 )}
-                <span className="text-[#616961] w-9 text-right">{completionRate}%</span>
+                <span className="text-link-text-muted w-9 text-right">{completionRate}%</span>
                 {onSelectDepartment && (
-                  <ChevronRight className="w-3.5 h-3.5 text-[#9CA39C] hidden sm:inline shrink-0" />
+                  <ChevronRight className="w-3.5 h-3.5 text-link-text-muted hidden sm:inline shrink-0" />
                 )}
               </div>
             </button>
@@ -215,12 +215,12 @@ export function SegmentedDistributionBar({
 }) {
   const total = segments.reduce((acc, s) => acc + s.value, 0);
   if (total <= 0) {
-    return <p className="text-xs text-[#616961]">{emptyLabel}</p>;
+    return <p className="text-xs text-link-text-muted">{emptyLabel}</p>;
   }
 
   return (
     <div className="space-y-2.5">
-      <div className="h-2.5 w-full rounded-full bg-[#ECEEEC] overflow-hidden flex">
+      <div className="h-2.5 w-full rounded-full bg-link-border-subtle overflow-hidden flex">
         {segments
           .filter((s) => s.value > 0)
           .map((s) => (
@@ -243,8 +243,8 @@ export function SegmentedDistributionBar({
               style={{ backgroundColor: s.color }}
               aria-hidden="true"
             />
-            <span className="text-[#616961]">{s.label}</span>
-            <span className="font-mono tabular-nums font-semibold text-[#1E241E]">
+            <span className="text-link-text-muted">{s.label}</span>
+            <span className="font-mono tabular-nums font-semibold text-link-text-strong">
               {s.value}
             </span>
           </div>
@@ -282,12 +282,12 @@ export function WorkflowStepper({
               <span
                 className={`w-6 h-6 rounded-full text-[11px] font-mono font-semibold inline-flex items-center justify-center border transition-colors ${
                   isDone
-                    ? 'bg-[#2E7D32] border-[#2E7D32] text-white'
+                    ? 'bg-link-accent-bg border-link-accent-bg text-white'
                     : isAlertCurrent
-                      ? 'bg-[#FEF2F2] border-[#B91C1C] text-[#B91C1C]'
+                      ? 'bg-link-danger-bg border-link-danger text-link-danger'
                       : isCurrent
-                        ? 'bg-[#EEF7EA] border-[#2E7D32] text-[#2E7D32]'
-                        : 'bg-white border-[#D4D9D4] text-[#7A827A]'
+                        ? 'bg-link-tint border-link-deep text-link-deep'
+                        : 'bg-link-surface border-link-border-strong text-link-text-muted'
                 }`}
               >
                 {isDone ? <Check className="w-3.5 h-3.5" /> : idx + 1}
@@ -295,12 +295,12 @@ export function WorkflowStepper({
               <span
                 className={`text-xs whitespace-nowrap ${
                   isAlertCurrent
-                    ? 'font-semibold text-[#B91C1C]'
+                    ? 'font-semibold text-link-danger'
                     : isCurrent
-                      ? 'font-semibold text-[#1E241E]'
+                      ? 'font-semibold text-link-text-strong'
                       : isDone
-                        ? 'font-medium text-[#2E7D32]'
-                        : 'text-[#616961]'
+                        ? 'font-medium text-link-deep'
+                        : 'text-link-text-muted'
                 }`}
               >
                 {step.label}
@@ -309,7 +309,7 @@ export function WorkflowStepper({
             {idx < steps.length - 1 && (
               <div
                 className={`h-[2px] flex-1 mx-2.5 rounded-full min-w-[16px] ${
-                  isDone ? 'bg-[#6DBE45]' : 'bg-[#E2E5E2]'
+                  isDone ? 'bg-link-green' : 'bg-link-border'
                 }`}
                 aria-hidden="true"
               />
@@ -330,7 +330,7 @@ export function DailyTrendChart({
   data: Array<{ day: string; opened: number; resolved: number }>;
 }) {
   if (!data || data.length === 0) {
-    return <p className="text-xs text-[#616961]">No daily conversation activity recorded for this period.</p>;
+    return <p className="text-xs text-link-text-muted">No daily conversation activity recorded for this period.</p>;
   }
 
   const slice = data.slice(-14);
@@ -338,13 +338,13 @@ export function DailyTrendChart({
 
   return (
     <div className="space-y-2.5">
-      <div className="flex items-center gap-4 text-[11px] text-[#616961]">
+      <div className="flex items-center gap-4 text-[11px] text-link-text-muted">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-[#1D4ED8]/75" />
+          <span className="w-2.5 h-2.5 rounded-sm bg-link-info/80" />
           <span>Opened</span>
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-sm bg-[#2E7D32]" />
+          <span className="w-2.5 h-2.5 rounded-sm bg-link-accent-bg" />
           <span>Resolved</span>
         </span>
       </div>
@@ -357,16 +357,16 @@ export function DailyTrendChart({
               <div className="w-full flex items-end justify-center gap-0.5 flex-1">
                 <div
                   title={`${d.day} — Opened: ${d.opened}`}
-                  className="w-1/2 max-w-[12px] bg-[#1D4ED8]/75 rounded-t transition-opacity group-hover:opacity-90"
+                  className="w-1/2 max-w-[12px] bg-link-info/80 rounded-t transition-opacity group-hover:opacity-90"
                   style={{ height: `${openH}%` }}
                 />
                 <div
                   title={`${d.day} — Resolved: ${d.resolved}`}
-                  className="w-1/2 max-w-[12px] bg-[#2E7D32] rounded-t transition-opacity group-hover:opacity-90"
+                  className="w-1/2 max-w-[12px] bg-link-accent-bg rounded-t transition-opacity group-hover:opacity-90"
                   style={{ height: `${resH}%` }}
                 />
               </div>
-              <span className="font-mono text-[10px] text-[#7A827A] truncate w-full text-center">
+              <span className="font-mono text-[10px] text-link-text-muted truncate w-full text-center">
                 {d.day.slice(5)}
               </span>
             </div>
@@ -395,22 +395,22 @@ export function AccountabilityTimeline({
   emptyText?: string;
 }) {
   if (items.length === 0) {
-    return <p className="text-xs text-[#616961]">{emptyText}</p>;
+    return <p className="text-xs text-link-text-muted">{emptyText}</p>;
   }
 
   return (
-    <ol className="relative space-y-3 pl-4 before:absolute before:left-[5px] before:top-1.5 before:bottom-1.5 before:w-px before:bg-[#E2E5E2]">
+    <ol className="relative space-y-3 pl-4 before:absolute before:left-[5px] before:top-1.5 before:bottom-1.5 before:w-px before:bg-link-border">
       {items.map((item) => {
         const dotColor =
           item.tone === 'success'
-            ? 'bg-[#2E7D32] ring-[#EEF7EA]'
+            ? 'bg-link-success ring-link-success-bg'
             : item.tone === 'info'
-              ? 'bg-[#1D4ED8] ring-[#EFF6FF]'
+              ? 'bg-link-info ring-link-info-bg'
               : item.tone === 'warning'
-                ? 'bg-[#D97706] ring-[#FFFBEB]'
+                ? 'bg-link-warning ring-link-warning-bg'
                 : item.tone === 'danger'
-                  ? 'bg-[#B91C1C] ring-[#FEF2F2]'
-                  : 'bg-[#9CA39C] ring-[#F5F5F5]';
+                  ? 'bg-link-danger ring-link-danger-bg'
+                  : 'bg-link-text-muted ring-link-surface-alt';
         return (
           <li key={item.id} className="relative text-xs">
             <span
@@ -418,16 +418,16 @@ export function AccountabilityTimeline({
               aria-hidden="true"
             />
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-              <p className="text-[#1E241E] leading-snug">
+              <p className="text-link-text-strong leading-snug">
                 <span className="font-semibold">{item.actor}</span>{' '}
-                <span className="text-[#424242]">{item.summary}</span>
+                <span className="text-link-text">{item.summary}</span>
               </p>
-              <span className="font-mono text-[11px] text-[#7A827A] tabular-nums shrink-0">
+              <span className="font-mono text-[11px] text-link-text-muted tabular-nums shrink-0">
                 {item.timestamp}
               </span>
             </div>
             {item.detail && (
-              <p className="text-[11px] text-[#616961] mt-0.5 leading-relaxed">{item.detail}</p>
+              <p className="text-[11px] text-link-text-muted mt-0.5 leading-relaxed">{item.detail}</p>
             )}
           </li>
         );

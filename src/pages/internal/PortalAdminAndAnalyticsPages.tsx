@@ -267,7 +267,7 @@ export function PortalGovernanceAdminPage({
 
       {error && <ErrorBanner message={error} onRetry={loadAll} />}
       {notice && (
-        <div className="px-4 py-2.5 rounded-lg bg-[#EEF7EA] border border-[#C5E1B8] text-xs text-[#2E7D32]">
+        <div className="px-4 py-2.5 rounded-lg bg-link-tint border border-link-tint-border text-xs text-link-deep">
           {notice}
         </div>
       )}
@@ -321,14 +321,14 @@ export function PortalGovernanceAdminPage({
         <Panel
           title="Member Accounts & Verification Queue"
           action={
-            <span className="text-xs text-[#6B726B] font-medium">
+            <span className="text-xs text-link-text-muted font-medium">
               {membersTotal.toLocaleString()} {membersTotal === 1 ? 'member' : 'members'}
             </span>
           }
         >
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-4">
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#6B726B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-link-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={memberSearch}
@@ -342,7 +342,7 @@ export function PortalGovernanceAdminPage({
                   type="button"
                   onClick={() => setMemberSearch('')}
                   aria-label="Clear member search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#6B726B] hover:text-[#1E241E]"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-link-text-muted hover:text-link-text-strong"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -393,7 +393,7 @@ export function PortalGovernanceAdminPage({
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
                 <thead>
-                  <tr className="border-b border-[#ECEEEC] text-[#6B726B]">
+                  <tr className="border-b border-link-border-subtle text-link-text-muted">
                     <th className="py-2 pr-3 font-medium">Member</th>
                     <th className="py-2 pr-3 font-medium">Membership Ref</th>
                     <th className="py-2 pr-3 font-medium">Branch / DOB</th>
@@ -401,17 +401,17 @@ export function PortalGovernanceAdminPage({
                     <th className="py-2 font-medium text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEEEC]">
+                <tbody className="divide-y divide-link-border-subtle">
                   {visibleMembers.map((m) => (
                     <tr key={m.id}>
                       <td className="py-2.5 pr-3">
-                        <div className="font-semibold text-[#1E241E]">{m.full_name}</div>
-                        <div className="text-[#6B726B] font-mono">{m.member_code} · {m.mobile_number}</div>
+                        <div className="font-semibold text-link-text-strong">{m.full_name}</div>
+                        <div className="text-link-text-muted font-mono">{m.member_code} · {m.mobile_number}</div>
                       </td>
                       <td className="py-2.5 pr-3 font-mono">{m.membership_number || '—'}</td>
                       <td className="py-2.5 pr-3">
                         <div>{m.branch_or_office || '—'}</div>
-                        <div className="text-[#6B726B]">{m.date_of_birth || ''}</div>
+                        <div className="text-link-text-muted">{m.date_of_birth || ''}</div>
                       </td>
                       <td className="py-2.5 pr-3">
                         <StatusIndicator status={m.account_status} />
@@ -422,7 +422,7 @@ export function PortalGovernanceAdminPage({
                             <button
                               type="button"
                               onClick={() => handleVerifyDecision(m.id, 'approve')}
-                              className="px-2.5 py-1 rounded bg-[#2E7D32] text-white font-medium inline-flex items-center gap-1"
+                              className="px-2.5 py-1 rounded bg-link-accent-bg text-white font-medium inline-flex items-center gap-1"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>Approve</span>
@@ -430,7 +430,7 @@ export function PortalGovernanceAdminPage({
                             <button
                               type="button"
                               onClick={() => handleVerifyDecision(m.id, 'reject')}
-                              className="px-2.5 py-1 rounded border border-[#B91C1C] text-[#B91C1C] font-medium inline-flex items-center gap-1"
+                              className="px-2.5 py-1 rounded border border-[#B91C1C] text-link-danger font-medium inline-flex items-center gap-1"
                             >
                               <XCircle className="w-3.5 h-3.5" />
                               <span>Decline</span>
@@ -441,7 +441,7 @@ export function PortalGovernanceAdminPage({
                           <button
                             type="button"
                             onClick={() => handleAccountStatus(m.id, 'suspended')}
-                            className="px-2.5 py-1 rounded border border-[#BDBDBD] text-[#424242] hover:bg-[#FEF2F2]"
+                            className="px-2.5 py-1 rounded border border-link-border-strong text-link-text hover:bg-link-danger-bg"
                           >
                             Suspend
                           </button>
@@ -449,7 +449,7 @@ export function PortalGovernanceAdminPage({
                           <button
                             type="button"
                             onClick={() => handleAccountStatus(m.id, 'verified_member')}
-                            className="px-2.5 py-1 rounded border border-[#2E7D32] text-[#2E7D32]"
+                            className="px-2.5 py-1 rounded border border-link-deep text-link-deep"
                           >
                             Reactivate
                           </button>
@@ -483,7 +483,7 @@ export function PortalGovernanceAdminPage({
           <div className="overflow-x-auto pb-24 lg:overflow-visible lg:pb-0">
             <table className="w-full text-xs text-left">
               <thead>
-                <tr className="border-b border-[#ECEEEC] text-[#6B726B]">
+                <tr className="border-b border-link-border-subtle text-link-text-muted">
                   <th className="py-2 pr-3 font-medium">Order</th>
                   <th className="py-2 pr-3 font-medium">Category</th>
                   <th className="py-2 pr-3 font-medium">Target Department</th>
@@ -492,11 +492,11 @@ export function PortalGovernanceAdminPage({
                   <th className="py-2 font-medium text-right">Active</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEEC]">
+              <tbody className="divide-y divide-link-border-subtle">
                 {categories.map((c) => (
                   <tr key={c.id}>
                     <td className="py-2.5 pr-3 font-mono">{c.sort_order}</td>
-                    <td className="py-2.5 pr-3 font-semibold text-[#1E241E]">{c.name}</td>
+                    <td className="py-2.5 pr-3 font-semibold text-link-text-strong">{c.name}</td>
                     <td className="py-2.5 pr-3">
                       <select
                         value={c.default_department_id}
@@ -545,8 +545,8 @@ export function PortalGovernanceAdminPage({
                         }}
                         className={`px-2.5 py-1 rounded text-xs font-medium border ${
                           c.is_active
-                            ? 'bg-[#EEF7EA] border-[#C5E1B8] text-[#2E7D32]'
-                            : 'bg-[#F5F5F5] border-[#DCDCDC] text-[#6B726B]'
+                            ? 'bg-link-tint border-link-tint-border text-link-deep'
+                            : 'bg-link-canvas border-link-border-strong text-link-text-muted'
                         }`}
                       >
                         {c.is_active ? 'Active' : 'Inactive'}
@@ -626,7 +626,7 @@ export function PortalGovernanceAdminPage({
                 onChange={(e) => setSettings({ ...settings, retentionDays: Number(e.target.value) })}
                 className={inputClass}
               />
-              <p className="text-[11px] text-[#6B726B] mt-1">
+              <p className="text-[11px] text-link-text-muted mt-1">
                 Resolved or closed conversations older than this period are eligible for automated retention cleanup.
               </p>
             </div>
@@ -640,7 +640,7 @@ export function PortalGovernanceAdminPage({
                 onChange={(e) => setSettings({ ...settings, maxOpenConversationsPerDept: Number(e.target.value) })}
                 className={inputClass}
               />
-              <p className="text-[11px] text-[#6B726B] mt-1">
+              <p className="text-[11px] text-link-text-muted mt-1">
                 Prevents duplicate open threads per department until existing inquiries are resolved.
               </p>
             </div>
@@ -654,7 +654,7 @@ export function PortalGovernanceAdminPage({
                 onChange={(e) => setSettings({ ...settings, maxOpenConversationsTotal: Number(e.target.value) })}
                 className={inputClass}
               />
-              <p className="text-[11px] text-[#6B726B] mt-1">
+              <p className="text-[11px] text-link-text-muted mt-1">
                 Caps simultaneous open tickets across all departments per member.
               </p>
             </div>
@@ -671,19 +671,19 @@ export function PortalGovernanceAdminPage({
             <div className="md:col-span-2 pt-4 mt-2 border-t border-[#E6ECE5]">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div>
-                  <h3 className="text-sm font-semibold text-[#1E241E]">
+                  <h3 className="text-sm font-semibold text-link-text-strong">
                     Cooperative Office Hours & Automated Away Reply
                   </h3>
-                  <p className="text-xs text-[#6B726B]">
+                  <p className="text-xs text-link-text-muted">
                     When members write outside office hours, the portal sends an automated system notice (max once per 12h per thread) without affecting staff response SLA.
                   </p>
                 </div>
-                <label className="inline-flex items-center gap-2 text-xs font-medium text-[#1E241E] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs font-medium text-link-text-strong cursor-pointer">
                   <input
                     type="checkbox"
                     checked={settings.businessHoursEnabled}
                     onChange={(e) => setSettings({ ...settings, businessHoursEnabled: e.target.checked })}
-                    className="rounded border-[#C8D2C6] text-[#2E7D32] focus:ring-[#2E7D32]"
+                    className="rounded border-[#C8D2C6] text-link-deep focus:ring-link-deep"
                   />
                   <span>Enable automated away replies</span>
                 </label>
@@ -747,8 +747,8 @@ export function PortalGovernanceAdminPage({
                         }}
                         className={`px-3 py-1.5 rounded text-xs font-medium border transition-colors ${
                           active
-                            ? 'bg-[#2E7D32] text-white border-[#2E7D32]'
-                            : 'bg-white text-[#5F6F5F] border-[#D5DDD3] hover:bg-[#F5F8F4]'
+                            ? 'bg-link-accent-bg text-white border-link-deep'
+                            : 'bg-link-surface text-link-text-muted border-[#D5DDD3] hover:bg-link-tint'
                         }`}
                       >
                         {item.label}

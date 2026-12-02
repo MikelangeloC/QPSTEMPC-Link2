@@ -113,7 +113,7 @@ export function ResearchManagementPage({ onNavigate }: { onNavigate: (path: stri
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <h1 className="link-page-title">Research &amp; Innovation Center</h1>
           <p className="link-meta mt-1">
@@ -173,8 +173,8 @@ export function ResearchManagementPage({ onNavigate }: { onNavigate: (path: stri
         ]}
       />
 
-      <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
-        <div className="px-4 pt-1 bg-white">
+      <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
+        <div className="px-4 pt-1 bg-link-surface">
           <UnderlineTabs
             ariaLabel="Research category filter"
             activeTab={categoryFilter}
@@ -197,7 +197,7 @@ export function ResearchManagementPage({ onNavigate }: { onNavigate: (path: stri
                 <button
                   type="button"
                   onClick={() => setStageFilter('all')}
-                  className="text-[12px] font-medium text-[#2E7D32] hover:underline"
+                  className="text-[12px] font-medium text-link-deep hover:underline"
                 >
                   Clear stage filter
                 </button>
@@ -206,9 +206,9 @@ export function ResearchManagementPage({ onNavigate }: { onNavigate: (path: stri
           />
         </div>
 
-        <div className="px-4 py-2.5 border-b border-[#E2E5E2] bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-2.5">
+        <div className="px-4 py-2.5 border-b border-link-border bg-link-surface-alt flex flex-wrap items-center justify-between gap-2.5">
           <div className="relative flex-1 min-w-[200px] max-w-sm">
-            <Search className="w-3.5 h-3.5 text-[#5B635B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-link-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={search}
@@ -218,7 +218,7 @@ export function ResearchManagementPage({ onNavigate }: { onNavigate: (path: stri
               className={`${inputClass} pl-8 py-1.5`}
             />
           </div>
-          <span className="font-mono text-[12px] text-[#5B635B] tabular-nums">
+          <span className="font-mono text-[12px] text-link-text-muted tabular-nums">
             {visibleProjects.length} of {projects.length} shown
           </span>
         </div>
@@ -238,7 +238,7 @@ export function ResearchManagementPage({ onNavigate }: { onNavigate: (path: stri
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-[#E2E5E2] bg-[#F5F5F5] text-[12px] font-medium text-[#5B635B]">
+                <tr className="border-b border-link-border bg-link-canvas text-[12px] font-medium text-link-text-muted">
                   <th className="py-2 pl-4 pr-3 font-medium">Code</th>
                   <th className="py-2 px-3 font-medium">Initiative &amp; Unit</th>
                   <th className="py-2 px-3 font-medium">Category</th>
@@ -249,14 +249,14 @@ export function ResearchManagementPage({ onNavigate }: { onNavigate: (path: stri
                   <th className="py-2 pl-3 pr-4 font-medium">Stage</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ECEEEC] text-[13px]">
+              <tbody className="divide-y divide-link-border-subtle text-[13px]">
                 {visibleProjects.map((p) => (
                   <tr
                     key={p.id}
                     onClick={() => onNavigate(`/research/${p.id}`)}
-                    className="hover:bg-[#F7F9F7] cursor-pointer transition-colors"
+                    className="hover:bg-link-surface-hover cursor-pointer transition-colors"
                   >
-                    <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-[#5B635B] whitespace-nowrap">
+                    <td className="py-2.5 pl-4 pr-3 font-mono text-[12px] text-link-text-muted whitespace-nowrap">
                       {p.project_code}
                     </td>
                     <td className="py-2.5 px-3 min-w-[220px]">
@@ -266,25 +266,25 @@ export function ResearchManagementPage({ onNavigate }: { onNavigate: (path: stri
                           e.stopPropagation();
                           onNavigate(`/research/${p.id}`);
                         }}
-                        className="font-medium text-[#1E241E] hover:text-[#2E7D32] hover:underline text-left block leading-snug"
+                        className="font-medium text-link-text-strong hover:text-link-deep hover:underline text-left block leading-snug"
                       >
                         {p.title}
                       </button>
-                      <span className="text-[12px] text-[#5B635B]">{p.department_name}</span>
+                      <span className="text-[12px] text-link-text-muted">{p.department_name}</span>
                     </td>
-                    <td className="py-2.5 px-3 text-[12px] text-[#424242] capitalize whitespace-nowrap">
+                    <td className="py-2.5 px-3 text-[12px] text-link-text capitalize whitespace-nowrap">
                       {p.category}
                     </td>
-                    <td className="py-2.5 px-3 text-[13px] text-[#424242] whitespace-nowrap">
+                    <td className="py-2.5 px-3 text-[13px] text-link-text whitespace-nowrap">
                       {p.lead_researcher_name}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono text-[12px] text-[#1E241E] tabular-nums">
+                    <td className="py-2.5 px-3 text-right font-mono text-[12px] text-link-text-strong tabular-nums">
                       {p.survey_count}
                     </td>
-                    <td className="py-2.5 px-3 text-right font-mono text-[12px] text-[#1E241E] tabular-nums">
+                    <td className="py-2.5 px-3 text-right font-mono text-[12px] text-link-text-strong tabular-nums">
                       {p.dataset_count}
                     </td>
-                    <td className="py-2.5 px-3 font-mono text-[12px] text-[#5B635B] tabular-nums whitespace-nowrap">
+                    <td className="py-2.5 px-3 font-mono text-[12px] text-link-text-muted tabular-nums whitespace-nowrap">
                       {p.target_end_date ? formatDate(p.target_end_date) : '—'}
                     </td>
                     <td className="py-2.5 pl-3 pr-4 whitespace-nowrap">
@@ -531,19 +531,19 @@ export function ResearchDetailPage({
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-[#5B635B] mb-1">
+          <div className="flex flex-wrap items-center gap-1.5 text-[12px] text-link-text-muted mb-1">
             <button
               type="button"
               onClick={() => onNavigate('/research')}
-              className="inline-flex items-center gap-1 hover:text-[#1E241E] transition-colors"
+              className="inline-flex items-center gap-1 hover:text-link-text-strong transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Research</span>
             </button>
             <span aria-hidden="true">/</span>
-            <span className="font-mono font-semibold text-[#2E7D32]">{p.project_code}</span>
+            <span className="font-mono font-semibold text-link-deep">{p.project_code}</span>
             <span aria-hidden="true">·</span>
             <span>{p.department_name}</span>
             <span aria-hidden="true">·</span>
@@ -559,17 +559,17 @@ export function ResearchDetailPage({
 
       {error && <ErrorBanner message={error} />}
 
-      <div className="bg-white border border-[#E2E5E2] rounded-md px-5 py-3">
+      <div className="bg-link-surface border border-link-border rounded-md px-5 py-3">
         <WorkflowStepper steps={researchSteps} currentIndex={researchStepIdx} />
       </div>
 
-      <div className="flex items-start gap-2.5 px-4 py-2.5 rounded-md bg-[#FAFAFA] border border-[#E2E5E2] text-[12px] text-[#424242]">
-        <Info className="w-3.5 h-3.5 text-[#2E7D32] shrink-0 mt-0.5" />
+      <div className="flex items-start gap-2.5 px-4 py-2.5 rounded-md bg-link-surface-alt border border-link-border text-[12px] text-link-text">
+        <Info className="w-3.5 h-3.5 text-link-deep shrink-0 mt-0.5" />
         <span className="leading-relaxed">{data.methodologicalNote}</span>
       </div>
 
-      <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
-        <div className="px-4 pt-1 bg-white">
+      <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
+        <div className="px-4 pt-1 bg-link-surface">
           <UnderlineTabs
             ariaLabel="Research study sections"
             activeTab={tab}
@@ -588,28 +588,28 @@ export function ResearchDetailPage({
             ratio="65-35"
             className="border-0 rounded-none"
             primary={
-              <div className="divide-y divide-[#ECEEEC]">
+              <div className="divide-y divide-link-border-subtle">
                 <section className="p-5">
                   <h2 className="link-section-title mb-2">Research Objectives</h2>
-                  <p className="text-[13px] text-[#424242] leading-relaxed whitespace-pre-line">
+                  <p className="text-[13px] text-link-text leading-relaxed whitespace-pre-line">
                     {p.objectives || 'Not specified.'}
                   </p>
                 </section>
                 <section className="p-5">
                   <h2 className="link-section-title mb-2">Research Questions</h2>
-                  <p className="text-[13px] text-[#424242] leading-relaxed whitespace-pre-line">
+                  <p className="text-[13px] text-link-text leading-relaxed whitespace-pre-line">
                     {p.research_questions || 'Not specified.'}
                   </p>
                 </section>
                 <section className="p-5">
                   <h2 className="link-section-title mb-2">Methodology</h2>
-                  <p className="text-[13px] text-[#424242] leading-relaxed whitespace-pre-line">
+                  <p className="text-[13px] text-link-text leading-relaxed whitespace-pre-line">
                     {p.methodology || 'Not specified.'}
                   </p>
                 </section>
                 <section className="p-5">
                   <h2 className="link-section-title mb-2">Scope &amp; Limitations</h2>
-                  <p className="text-[13px] text-[#424242] leading-relaxed whitespace-pre-line">
+                  <p className="text-[13px] text-link-text leading-relaxed whitespace-pre-line">
                     {p.scope_limitations || 'Not specified.'}
                   </p>
                 </section>
@@ -620,32 +620,32 @@ export function ResearchDetailPage({
                 <h2 className="link-section-title">Study Governance Sheet</h2>
                 <dl className="space-y-2.5 text-[12px]">
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-[#5B635B]">Code</dt>
-                    <dd className="font-mono font-semibold text-[#1E241E]">{p.project_code}</dd>
+                    <dt className="text-link-text-muted">Code</dt>
+                    <dd className="font-mono font-semibold text-link-text-strong">{p.project_code}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-[#5B635B]">Stage</dt>
+                    <dt className="text-link-text-muted">Stage</dt>
                     <dd><StatusDot status={p.status} /></dd>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-[#5B635B]">Category</dt>
-                    <dd className="capitalize text-[#1E241E] font-medium">{p.category}</dd>
+                    <dt className="text-link-text-muted">Category</dt>
+                    <dd className="capitalize text-link-text-strong font-medium">{p.category}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-[#5B635B]">Lead Researcher</dt>
-                    <dd className="text-[#1E241E] text-right">{p.lead_researcher_name}</dd>
+                    <dt className="text-link-text-muted">Lead Researcher</dt>
+                    <dd className="text-link-text-strong text-right">{p.lead_researcher_name}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-[#5B635B]">Unit</dt>
-                    <dd className="text-[#1E241E] text-right">{p.department_name}</dd>
+                    <dt className="text-link-text-muted">Unit</dt>
+                    <dd className="text-link-text-strong text-right">{p.department_name}</dd>
                   </div>
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E2E5E2]">
-                    <dt className="text-[#5B635B]">Questionnaires</dt>
-                    <dd className="font-mono text-[#1E241E] tabular-nums">{data.surveys.length}</dd>
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-link-border">
+                    <dt className="text-link-text-muted">Questionnaires</dt>
+                    <dd className="font-mono text-link-text-strong tabular-nums">{data.surveys.length}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-2">
-                    <dt className="text-[#5B635B]">Datasets</dt>
-                    <dd className="font-mono text-[#1E241E] tabular-nums">{data.datasets.length}</dd>
+                    <dt className="text-link-text-muted">Datasets</dt>
+                    <dd className="font-mono text-link-text-strong tabular-nums">{data.datasets.length}</dd>
                   </div>
                 </dl>
               </div>
@@ -655,7 +655,7 @@ export function ResearchDetailPage({
 
         {tab === 'surveys' && (
           <div>
-            <div className="px-5 py-3 border-b border-[#E2E5E2] bg-[#FAFAFA] flex flex-wrap items-center justify-between gap-2">
+            <div className="px-5 py-3 border-b border-link-border bg-link-surface-alt flex flex-wrap items-center justify-between gap-2">
               <h2 className="link-section-title">Questionnaires &amp; Respondent Tracking</h2>
               {hasPermission('research.write') && (
                 <button type="button" onClick={() => setSurveyOpen(true)} className={primaryBtnClass}>
@@ -672,7 +672,7 @@ export function ResearchDetailPage({
                 />
               </div>
             ) : (
-              <div className="divide-y divide-[#ECEEEC]">
+              <div className="divide-y divide-link-border-subtle">
                 {data.surveys.map((s) => {
                   const respPct =
                     s.target_respondents > 0
@@ -682,8 +682,8 @@ export function ResearchDetailPage({
                     <div key={s.id} className="p-5 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <h3 className="text-[14px] font-semibold text-[#1E241E]">{s.title}</h3>
-                          <p className="text-[12px] text-[#5B635B] font-mono tabular-nums mt-0.5">
+                          <h3 className="text-[14px] font-semibold text-link-text-strong">{s.title}</h3>
+                          <p className="text-[12px] text-link-text-muted font-mono tabular-nums mt-0.5">
                             {s.response_count} / {s.target_respondents} responses ({respPct}%) · {s.questions.length} questions
                           </p>
                         </div>
@@ -709,9 +709,9 @@ export function ResearchDetailPage({
                           )}
                         </div>
                       </div>
-                      <div className="h-1.5 rounded-full bg-[#E2E5E2] overflow-hidden max-w-xl">
+                      <div className="h-1.5 rounded-full bg-link-border overflow-hidden max-w-xl">
                         <div
-                          className="h-full bg-[#2E7D32] transition-[width] duration-300"
+                          className="h-full bg-link-accent-bg transition-[width] duration-300"
                           style={{ width: `${respPct}%` }}
                         />
                       </div>
@@ -724,9 +724,9 @@ export function ResearchDetailPage({
         )}
 
         {tab === 'datasets' && (
-          <div className="divide-y divide-[#E2E5E2]">
+          <div className="divide-y divide-link-border">
             {hasPermission('research.write') && (
-              <div className="p-5 bg-[#FAFAFA]">
+              <div className="p-5 bg-link-surface-alt">
                 <h2 className="link-section-title mb-3">Import Spreadsheet Dataset (.csv, .xlsx)</h2>
                 <form onSubmit={handleUploadDataset} className="flex flex-wrap items-end gap-3">
                   <div className="w-full sm:w-64">
@@ -774,41 +774,41 @@ export function ResearchDetailPage({
                 };
                 return (
                   <div key={ds.id} className="p-5 space-y-4">
-                    <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-[#ECEEEC]">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-link-border-subtle">
                       <h3 className="link-section-title">{ds.name}</h3>
-                      <p className="font-mono text-[12px] text-[#5B635B] tabular-nums">
+                      <p className="font-mono text-[12px] text-link-text-muted tabular-nums">
                         {ds.source_type.toUpperCase()} · {ds.row_count} rows · {summary.duplicateRows ?? 0} duplicates · {summary.columnsWithMissing ?? 0} cols w/ missing
                       </p>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {(summary.statistics || []).map((st) => (
-                        <div key={st.column} className="p-3.5 rounded-md border border-[#E2E5E2] bg-[#FAFAFA] text-[12px] space-y-2">
+                        <div key={st.column} className="p-3.5 rounded-md border border-link-border bg-link-surface-alt text-[12px] space-y-2">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="font-semibold text-[#1E241E]">{st.column}</span>
-                            <span className="font-mono text-[11px] text-[#5B635B] tabular-nums">
+                            <span className="font-semibold text-link-text-strong">{st.column}</span>
+                            <span className="font-mono text-[11px] text-link-text-muted tabular-nums">
                               {st.dataType} · n={st.nonNullCount} · missing={st.missingCount}
                             </span>
                           </div>
                           {st.dataType === 'numeric' ? (
-                            <div className="grid grid-cols-5 gap-2 font-mono tabular-nums text-[12px] pt-1 border-t border-[#ECEEEC]">
-                              <div><span className="text-[11px] font-sans text-[#5B635B] block">Mean</span>{st.mean}</div>
-                              <div><span className="text-[11px] font-sans text-[#5B635B] block">Median</span>{st.median}</div>
-                              <div><span className="text-[11px] font-sans text-[#5B635B] block">Min</span>{st.min}</div>
-                              <div><span className="text-[11px] font-sans text-[#5B635B] block">Max</span>{st.max}</div>
-                              <div><span className="text-[11px] font-sans text-[#5B635B] block">StdDev</span>{st.stdDev}</div>
+                            <div className="grid grid-cols-5 gap-2 font-mono tabular-nums text-[12px] pt-1 border-t border-link-border-subtle">
+                              <div><span className="text-[11px] font-sans text-link-text-muted block">Mean</span>{st.mean}</div>
+                              <div><span className="text-[11px] font-sans text-link-text-muted block">Median</span>{st.median}</div>
+                              <div><span className="text-[11px] font-sans text-link-text-muted block">Min</span>{st.min}</div>
+                              <div><span className="text-[11px] font-sans text-link-text-muted block">Max</span>{st.max}</div>
+                              <div><span className="text-[11px] font-sans text-link-text-muted block">StdDev</span>{st.stdDev}</div>
                             </div>
                           ) : (
-                            <div className="space-y-1.5 pt-1 border-t border-[#ECEEEC]">
+                            <div className="space-y-1.5 pt-1 border-t border-link-border-subtle">
                               {(st.topValues || []).map((tv) => {
                                 const pct = st.nonNullCount > 0 ? Math.round((tv.count / st.nonNullCount) * 100) : 0;
                                 return (
                                   <div key={tv.value}>
                                     <div className="flex justify-between text-[12px]">
-                                      <span className="truncate text-[#424242]">{tv.value}</span>
-                                      <span className="font-mono tabular-nums text-[#1E241E]">{tv.count} ({pct}%)</span>
+                                      <span className="truncate text-link-text">{tv.value}</span>
+                                      <span className="font-mono tabular-nums text-link-text-strong">{tv.count} ({pct}%)</span>
                                     </div>
-                                    <div className="h-1.5 bg-[#E2E5E2] rounded-full overflow-hidden mt-0.5">
-                                      <div className="h-full bg-[#6DBE45]" style={{ width: `${pct}%` }} />
+                                    <div className="h-1.5 bg-link-border rounded-full overflow-hidden mt-0.5">
+                                      <div className="h-full bg-link-green" style={{ width: `${pct}%` }} />
                                     </div>
                                   </div>
                                 );
@@ -852,7 +852,7 @@ export function ResearchDetailPage({
               <textarea rows={3} value={recommendations} onChange={(e) => setRecommendations(e.target.value)} className={inputClass} />
             </div>
             {hasPermission('research.write') && (
-              <div className="pt-2 border-t border-[#ECEEEC]">
+              <div className="pt-2 border-t border-link-border-subtle">
                 <button type="submit" className={primaryBtnClass}>Save Research Report</button>
               </div>
             )}

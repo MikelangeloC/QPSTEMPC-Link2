@@ -59,7 +59,7 @@ export function BroadcastImportModal({
       maxWidth="max-w-3xl"
     >
       <div className="space-y-4">
-        <div className="p-4 rounded-lg border border-dashed border-[#BDBDBD] bg-[#FAFAFA] text-center">
+        <div className="p-4 rounded-lg border border-dashed border-link-border-strong bg-link-surface-alt text-center">
           <input
             ref={fileInputRef}
             type="file"
@@ -70,11 +70,11 @@ export function BroadcastImportModal({
               if (f) onSelectFile(f);
             }}
           />
-          <FileSpreadsheet className="w-7 h-7 text-[#2E7D32] mx-auto mb-2" />
-          <p className="text-sm font-medium text-[#1E241E]">
+          <FileSpreadsheet className="w-7 h-7 text-link-deep mx-auto mb-2" />
+          <p className="text-sm font-medium text-link-text-strong">
             {importFile ? importFile.name : 'Select a .csv or .xlsx member masterlist'}
           </p>
-          <p className="text-xs text-[#6B726B] mt-1">
+          <p className="text-xs text-link-text-muted mt-1">
             Duplicates are merged automatically, Philippine mobile numbers normalized to +639XXXXXXXXX, and permanent RA 10173 opt-outs are always preserved.
           </p>
           <button
@@ -89,7 +89,7 @@ export function BroadcastImportModal({
 
         {importPreview && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between text-xs bg-[#EEF7EA] border border-[#C5E1B8] rounded px-3 py-2 text-[#1E4620]">
+            <div className="flex items-center justify-between text-xs bg-link-tint border border-link-tint-border rounded px-3 py-2 text-link-deep">
               <span>
                 Detected <strong>{importPreview.totalRows.toLocaleString()}</strong> rows and{' '}
                 <strong>{importPreview.headers.length}</strong> columns.
@@ -101,7 +101,7 @@ export function BroadcastImportModal({
               {IMPORT_TARGET_FIELDS.map((tf) => (
                 <div key={tf.key}>
                   <label className={labelClass}>
-                    {tf.label} {tf.required ? <span className="text-[#B91C1C]">*</span> : null}
+                    {tf.label} {tf.required ? <span className="text-link-danger">*</span> : null}
                   </label>
                   <select
                     className={inputClass}
@@ -119,7 +119,7 @@ export function BroadcastImportModal({
               ))}
             </div>
 
-            <div className="flex justify-end gap-2 pt-3 border-t border-[#ECEEEC]">
+            <div className="flex justify-end gap-2 pt-3 border-t border-link-border-subtle">
               <button type="button" onClick={onClose} className={secondaryBtnClass}>
                 Cancel
               </button>

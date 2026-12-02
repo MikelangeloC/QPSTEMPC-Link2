@@ -315,7 +315,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
           <h1 className="link-page-title">Tasks &amp; Workflows</h1>
           <p className="link-meta mt-0.5">
@@ -376,7 +376,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
         ]}
       />
 
-      <section className="bg-white border border-[#E2E5E2] rounded-md overflow-hidden">
+      <section className="bg-link-surface border border-link-border rounded-md overflow-hidden">
         <div className="px-4 pt-1">
           <UnderlineTabs
             ariaLabel="Task visibility scope"
@@ -396,7 +396,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
               <div
                 role="group"
                 aria-label="Task view mode"
-                className="inline-flex items-center border border-[#CBD2CB] rounded-md overflow-hidden divide-x divide-[#E2E5E2] bg-white"
+                className="inline-flex items-center border border-link-border-strong rounded-md overflow-hidden divide-x divide-link-border bg-link-surface"
               >
                 {[
                   { id: 'list', label: 'List', icon: List },
@@ -414,8 +414,8 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
                       aria-pressed={active}
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[12px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                         active
-                          ? 'bg-[#F1F7EE] text-[#2E7D32] font-semibold'
-                          : 'text-[#5B635B] hover:text-[#1E241E] hover:bg-[#F7F9F7]'
+                          ? 'bg-link-tint text-link-deep font-semibold'
+                          : 'text-link-text-muted hover:text-link-text-strong hover:bg-link-surface-hover'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -429,10 +429,10 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
         </div>
 
         {/* Inline filter bar */}
-        <div className="px-4 py-2.5 bg-[#FAFAFA] border-b border-[#E2E5E2] flex flex-wrap items-center justify-between gap-2.5">
+        <div className="px-4 py-2.5 bg-link-surface-alt border-b border-link-border flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
             <div className="relative flex-1 min-w-[220px] max-w-sm">
-              <Search className="w-3.5 h-3.5 text-[#5B635B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-3.5 h-3.5 text-link-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={search}
@@ -472,15 +472,15 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
                   setStatusFilter('');
                   setPage(0);
                 }}
-                className="text-[12px] font-medium text-[#2E7D32] hover:underline px-1.5 whitespace-nowrap"
+                className="text-[12px] font-medium text-link-deep hover:underline px-1.5 whitespace-nowrap"
               >
                 Reset filters
               </button>
             )}
           </div>
           {!loading && tasks.length > 0 && (
-            <div className="hidden lg:flex items-center gap-3 text-[12px] text-[#5B635B] shrink-0">
-              <div className="w-32 h-2 rounded-sm bg-[#E2E5E2] overflow-hidden flex" aria-hidden="true">
+            <div className="hidden lg:flex items-center gap-3 text-[12px] text-link-text-muted shrink-0">
+              <div className="w-32 h-2 rounded-sm bg-link-border overflow-hidden flex" aria-hidden="true">
                 {[
                   { value: statusCounts.completed, color: '#2E7D32' },
                   { value: statusCounts.in_review, color: '#6DBE45' },
@@ -508,8 +508,8 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
 
         {/* Bulk action toolbar */}
         {canWriteTasks && selectedIds.length > 0 && viewMode === 'list' && (
-          <div className="no-print px-4 py-2.5 bg-[#F1F7EE] border-b border-[#C5E1B8] flex flex-wrap items-center justify-between gap-2 text-[12px]">
-            <span className="font-semibold text-[#1E241E] font-mono tabular-nums">
+          <div className="no-print px-4 py-2.5 bg-link-tint border-b border-link-tint-border flex flex-wrap items-center justify-between gap-2 text-[12px]">
+            <span className="font-semibold text-link-text-strong font-mono tabular-nums">
               {selectedIds.length} task{selectedIds.length === 1 ? '' : 's'} selected
             </span>
             <div className="flex flex-wrap items-center gap-2">
@@ -517,7 +517,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
                 value={bulkStatus}
                 onChange={(e) => setBulkStatus(e.target.value)}
                 aria-label="Bulk task status"
-                className="bg-white border border-[#CBD2CB] rounded-md px-2.5 py-1.5 text-[12px] text-[#1E241E]"
+                className="bg-link-surface border border-link-border-strong rounded-md px-2.5 py-1.5 text-[12px] text-link-text-strong"
               >
                 <option value="">Set status...</option>
                 <option value="todo">To Do</option>
@@ -531,7 +531,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
                 value={bulkPriority}
                 onChange={(e) => setBulkPriority(e.target.value)}
                 aria-label="Bulk task priority"
-                className="bg-white border border-[#CBD2CB] rounded-md px-2.5 py-1.5 text-[12px] text-[#1E241E]"
+                className="bg-link-surface border border-link-border-strong rounded-md px-2.5 py-1.5 text-[12px] text-link-text-strong"
               >
                 <option value="">Set priority...</option>
                 <option value="low">Low</option>
@@ -550,7 +550,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
               <button
                 type="button"
                 onClick={() => setSelectedIds([])}
-                className="text-[12px] font-medium text-[#5B635B] hover:text-[#1E241E] px-1.5"
+                className="text-[12px] font-medium text-link-text-muted hover:text-link-text-strong px-1.5"
               >
                 Clear
               </button>
@@ -580,7 +580,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
         ) : viewMode === 'list' ? (
           <>
             {/* Mobile hairline rows */}
-            <div className="md:hidden divide-y divide-[#E2E5E2]">
+            <div className="md:hidden divide-y divide-link-border">
               {sortedTasks.map((t) => (
                 <div key={t.id} className="px-4 py-3 space-y-1.5 text-[12px]">
                   <div className="flex items-center justify-between gap-2">
@@ -593,18 +593,18 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
                           aria-label={`Select task ${t.task_code}`}
                         />
                       )}
-                      <span className="link-code text-[#5B635B]">{t.task_code}</span>
+                      <span className="link-code text-link-text-muted">{t.task_code}</span>
                     </div>
                     <StatusDot status={t.status} />
                   </div>
                   <button
                     type="button"
                     onClick={() => onNavigate(`/tasks/${t.id}`)}
-                    className="font-semibold text-[13px] text-[#1E241E] hover:text-[#2E7D32] text-left block"
+                    className="font-semibold text-[13px] text-link-text-strong hover:text-link-deep text-left block"
                   >
                     {t.title}
                   </button>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[#5B635B]">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-link-text-muted">
                     <span>{t.department_name}</span>
                     <span>· {t.assignee_name || 'Unassigned'}</span>
                     <span>· <DeadlineLabel date={t.due_date} status={t.status} /></span>
@@ -618,7 +618,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-[13px] border-collapse">
                 <thead>
-                  <tr className="border-b border-[#E2E5E2] bg-[#FAFAFA] text-[12px] text-[#5B635B]">
+                  <tr className="border-b border-link-border bg-link-surface-alt text-[12px] text-link-text-muted">
                     {canWriteTasks && (
                       <th className="py-2.5 pl-4 pr-2 w-9 no-print">
                         <input
@@ -676,14 +676,14 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#ECEEEC]">
+                <tbody className="divide-y divide-link-border-subtle">
                   {sortedTasks.map((t) => {
                     const selected = selectedIds.includes(t.id);
                     return (
                       <tr
                         key={t.id}
                         className={`transition-colors ${
-                          selected ? 'bg-[#F1F7EE]' : 'hover:bg-[#F7F9F7]'
+                          selected ? 'bg-link-tint' : 'hover:bg-link-surface-hover'
                         }`}
                       >
                         {canWriteTasks && (
@@ -696,7 +696,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
                             />
                           </td>
                         )}
-                        <td className={`py-2.5 pr-3 link-code text-[#5B635B] whitespace-nowrap ${canWriteTasks ? '' : 'pl-4'}`}>
+                        <td className={`py-2.5 pr-3 link-code text-link-text-muted whitespace-nowrap ${canWriteTasks ? '' : 'pl-4'}`}>
                           {t.task_code}
                         </td>
                         <td className="py-2.5 px-3 max-w-[360px]">
@@ -704,22 +704,22 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
                             <button
                               type="button"
                               onClick={() => onNavigate(`/tasks/${t.id}`)}
-                              className="font-medium text-[#1E241E] hover:text-[#2E7D32] hover:underline text-left truncate"
+                              className="font-medium text-link-text-strong hover:text-link-deep hover:underline text-left truncate"
                             >
                               {t.title}
                             </button>
                             {(t.checklist_total ?? 0) > 0 && (
-                              <span className="link-code text-[#5B635B] shrink-0">
+                              <span className="link-code text-link-text-muted shrink-0">
                                 {t.checklist_done}/{t.checklist_total}
                               </span>
                             )}
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 text-[12px] text-[#424242] whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-[12px] text-link-text whitespace-nowrap">
                           {t.department_name}
                         </td>
-                        <td className="py-2.5 px-3 text-[12px] text-[#424242] whitespace-nowrap">
-                          {t.assignee_name || <span className="text-[#5B635B]">Unassigned</span>}
+                        <td className="py-2.5 px-3 text-[12px] text-link-text whitespace-nowrap">
+                          {t.assignee_name || <span className="text-link-text-muted">Unassigned</span>}
                         </td>
                         <td className="py-2.5 px-3">
                           <PriorityText priority={t.priority} />
@@ -736,7 +736,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
                             onClick={() => setInspectedTask(t)}
                             aria-label={`Quick inspect ${t.task_code}`}
                             title="Quick inspect"
-                            className="inline-flex items-center justify-center w-7 h-7 rounded-md text-[#5B635B] hover:text-[#2E7D32] hover:bg-[#F1F7EE] transition-colors"
+                            className="inline-flex items-center justify-center w-7 h-7 rounded-md text-link-text-muted hover:text-link-deep hover:bg-link-tint transition-colors"
                           >
                             <Eye className="w-3.5 h-3.5" />
                           </button>
@@ -748,7 +748,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
               </table>
             </div>
 
-            <div className="px-4 py-2 border-t border-[#E2E5E2] bg-[#FAFAFA]">
+            <div className="px-4 py-2 border-t border-link-border bg-link-surface-alt">
               <PaginationBar
                 page={page}
                 pageSize={PAGE_SIZE}
@@ -759,39 +759,39 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
             </div>
           </>
         ) : viewMode === 'kanban' ? (
-          <div className="p-4 grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-3 bg-[#F5F5F5]">
+          <div className="p-4 grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-3 bg-link-canvas">
             {kanbanCols.map((col) => {
               const colTasks = tasks.filter((t) => t.status === col.key);
               return (
                 <div
                   key={col.key}
-                  className="bg-[#FAFAFA] border border-[#E2E5E2] rounded-md flex flex-col min-h-[260px]"
+                  className="bg-link-surface-alt border border-link-border rounded-md flex flex-col min-h-[260px]"
                 >
-                  <div className="flex items-center justify-between px-3 py-2.5 border-b border-[#E2E5E2] bg-white rounded-t-md">
-                    <span className="text-[12px] font-semibold text-[#1E241E]">{col.label}</span>
-                    <span className="link-code text-[#5B635B]">{colTasks.length}</span>
+                  <div className="flex items-center justify-between px-3 py-2.5 border-b border-link-border bg-link-surface rounded-t-md">
+                    <span className="text-[12px] font-semibold text-link-text-strong">{col.label}</span>
+                    <span className="link-code text-link-text-muted">{colTasks.length}</span>
                   </div>
                   <div className="p-2 space-y-2 flex-1">
                     {colTasks.length === 0 ? (
-                      <p className="text-[12px] text-[#5B635B] text-center py-6">No items</p>
+                      <p className="text-[12px] text-link-text-muted text-center py-6">No items</p>
                     ) : (
                       colTasks.map((t) => (
                         <div
                           key={t.id}
-                          className="p-2.5 rounded-md border border-[#E2E5E2] bg-white hover:border-[#CBD2CB] transition-colors text-[12px] space-y-2"
+                          className="p-2.5 rounded-md border border-link-border bg-link-surface hover:border-link-border-strong transition-colors text-[12px] space-y-2"
                         >
                           <div className="flex items-center justify-between gap-1">
-                            <span className="link-code text-[#5B635B]">{t.task_code}</span>
+                            <span className="link-code text-link-text-muted">{t.task_code}</span>
                             <PriorityText priority={t.priority} />
                           </div>
                           <button
                             type="button"
                             onClick={() => onNavigate(`/tasks/${t.id}`)}
-                            className="font-medium text-[13px] text-[#1E241E] hover:text-[#2E7D32] text-left block leading-snug"
+                            className="font-medium text-[13px] text-link-text-strong hover:text-link-deep text-left block leading-snug"
                           >
                             {t.title}
                           </button>
-                          <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[#ECEEEC]">
+                          <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-link-border-subtle">
                             <DeadlineLabel date={t.due_date} status={t.status} />
                             {col.key !== 'completed' && (
                               <button
@@ -799,7 +799,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
                                 onClick={() =>
                                   handleQuickStatus(t.id, col.key === 'todo' ? 'in_progress' : 'completed')
                                 }
-                                className="text-[12px] font-semibold text-[#2E7D32] hover:underline whitespace-nowrap"
+                                className="text-[12px] font-semibold text-link-deep hover:underline whitespace-nowrap"
                               >
                                 {col.key === 'todo' ? 'Start' : 'Complete'}
                               </button>
@@ -814,66 +814,66 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
             })}
           </div>
         ) : viewMode === 'calendar' ? (
-          <div className="divide-y divide-[#ECEEEC]">
+          <div className="divide-y divide-link-border-subtle">
             {tasks
               .slice()
               .sort((a, b) => (a.due_date || '9999').localeCompare(b.due_date || '9999'))
               .map((t) => (
                 <div
                   key={t.id}
-                  className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-[13px] hover:bg-[#F7F9F7]"
+                  className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-[13px] hover:bg-link-surface-hover"
                 >
                   <div className="flex items-center gap-3 min-w-0 flex-1">
                     <div className="w-32 shrink-0">
                       <DeadlineLabel date={t.due_date} status={t.status} />
                     </div>
-                    <span className="link-code text-[#5B635B] shrink-0">{t.task_code}</span>
+                    <span className="link-code text-link-text-muted shrink-0">{t.task_code}</span>
                     <button
                       type="button"
                       onClick={() => onNavigate(`/tasks/${t.id}`)}
-                      className="font-medium text-[#1E241E] hover:text-[#2E7D32] hover:underline truncate text-left"
+                      className="font-medium text-link-text-strong hover:text-link-deep hover:underline truncate text-left"
                     >
                       {t.title}
                     </button>
                   </div>
                   <div className="flex items-center gap-4 shrink-0 text-[12px]">
-                    <span className="text-[#5B635B]">{t.assignee_name || 'Unassigned'}</span>
+                    <span className="text-link-text-muted">{t.assignee_name || 'Unassigned'}</span>
                     <StatusDot status={t.status} />
                   </div>
                 </div>
               ))}
           </div>
         ) : (
-          <div className="divide-y divide-[#ECEEEC]">
+          <div className="divide-y divide-link-border-subtle">
             {tasks.map((t) => (
-              <div key={t.id} className="px-4 py-3 text-[13px] hover:bg-[#F7F9F7]">
+              <div key={t.id} className="px-4 py-3 text-[13px] hover:bg-link-surface-hover">
                 <div className="flex items-center justify-between gap-3 mb-1.5">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="link-code text-[#5B635B] shrink-0">{t.task_code}</span>
+                    <span className="link-code text-link-text-muted shrink-0">{t.task_code}</span>
                     <button
                       type="button"
                       onClick={() => onNavigate(`/tasks/${t.id}`)}
-                      className="font-medium text-[#1E241E] hover:text-[#2E7D32] hover:underline truncate text-left"
+                      className="font-medium text-link-text-strong hover:text-link-deep hover:underline truncate text-left"
                     >
                       {t.title}
                     </button>
                   </div>
                   <StatusDot status={t.status} />
                 </div>
-                <div className="flex items-center justify-between gap-3 text-[12px] font-mono text-[#5B635B] tabular-nums">
+                <div className="flex items-center justify-between gap-3 text-[12px] font-mono text-link-text-muted tabular-nums">
                   <span>
                     {formatDate(t.start_date || t.created_at)} → {formatDate(t.due_date)}
                   </span>
-                  <span className="font-sans text-[#5B635B]">{t.assignee_name || 'Unassigned'}</span>
+                  <span className="font-sans text-link-text-muted">{t.assignee_name || 'Unassigned'}</span>
                 </div>
-                <div className="mt-2 h-1.5 rounded-sm bg-[#ECEEEC] overflow-hidden">
+                <div className="mt-2 h-1.5 rounded-sm bg-link-border-subtle overflow-hidden">
                   <div
                     className={`h-full ${
                       t.status === 'completed'
-                        ? 'bg-[#2E7D32]'
+                        ? 'bg-link-accent-bg'
                         : t.status === 'blocked'
                           ? 'bg-[#B91C1C]'
-                          : 'bg-[#6DBE45]'
+                          : 'bg-link-green'
                     }`}
                     style={{
                       width:
@@ -922,27 +922,27 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
       >
         {inspectedTask && (
           <div className="space-y-4 text-[13px]">
-            <dl className="divide-y divide-[#ECEEEC] border border-[#E2E5E2] rounded-md bg-[#FAFAFA] px-3.5 text-[12px]">
+            <dl className="divide-y divide-link-border-subtle border border-link-border rounded-md bg-link-surface-alt px-3.5 text-[12px]">
               <div className="py-2 flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Status</dt>
+                <dt className="text-link-text-muted">Status</dt>
                 <dd><StatusDot status={inspectedTask.status} /></dd>
               </div>
               <div className="py-2 flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Priority</dt>
+                <dt className="text-link-text-muted">Priority</dt>
                 <dd><PriorityText priority={inspectedTask.priority} /></dd>
               </div>
               <div className="py-2 flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Due Date</dt>
+                <dt className="text-link-text-muted">Due Date</dt>
                 <dd><DeadlineLabel date={inspectedTask.due_date} status={inspectedTask.status} /></dd>
               </div>
               <div className="py-2 flex items-center justify-between gap-2">
-                <dt className="text-[#5B635B]">Assignee</dt>
-                <dd className="font-medium text-[#1E241E]">{inspectedTask.assignee_name || 'Unassigned'}</dd>
+                <dt className="text-link-text-muted">Assignee</dt>
+                <dd className="font-medium text-link-text-strong">{inspectedTask.assignee_name || 'Unassigned'}</dd>
               </div>
               {(inspectedTask.checklist_total ?? 0) > 0 && (
                 <div className="py-2 flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B]">Checklist</dt>
-                  <dd className="link-code text-[#1E241E]">
+                  <dt className="text-link-text-muted">Checklist</dt>
+                  <dd className="link-code text-link-text-strong">
                     {inspectedTask.checklist_done}/{inspectedTask.checklist_total} done
                   </dd>
                 </div>
@@ -950,14 +950,14 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
             </dl>
 
             <div>
-              <p className="text-[12px] font-semibold text-[#1E241E] mb-1">Specification</p>
-              <p className="text-[13px] text-[#424242] whitespace-pre-line leading-relaxed">
+              <p className="text-[12px] font-semibold text-link-text-strong mb-1">Specification</p>
+              <p className="text-[13px] text-link-text whitespace-pre-line leading-relaxed">
                 {inspectedTask.description || 'No description provided.'}
               </p>
             </div>
 
             {canWriteTasks && (
-              <div className="pt-3 border-t border-[#E2E5E2]">
+              <div className="pt-3 border-t border-link-border">
                 <label className={labelClass}>Quick Status Transition</label>
                 <select
                   value={inspectedTask.status}
@@ -1081,7 +1081,7 @@ export function TasksManagementPage({ onNavigate }: { onNavigate: (path: string)
             </FormField>
           </div>
           <div className="flex items-center gap-3">
-            <label className="inline-flex items-center gap-2 text-[12px] text-[#424242]">
+            <label className="inline-flex items-center gap-2 text-[12px] text-link-text">
               <input type="checkbox" checked={isRecurring} onChange={(e) => setIsRecurring(e.target.checked)} />
               <span>Recurring Task</span>
             </label>
@@ -1224,25 +1224,25 @@ export function TaskDetailPage({ taskId, onNavigate }: { taskId: number; onNavig
 
   return (
     <div className="space-y-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-[#E2E5E2]">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between pb-3 border-b border-link-border">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2 text-[12px] text-[#5B635B] mb-1">
+          <div className="flex flex-wrap items-center gap-2 text-[12px] text-link-text-muted mb-1">
             <button
               type="button"
               onClick={() => onNavigate('/tasks')}
-              className="inline-flex items-center gap-1 hover:text-[#2E7D32] font-medium"
+              className="inline-flex items-center gap-1 hover:text-link-deep font-medium"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Tasks</span>
             </button>
             <span>/</span>
-            <span className="link-code text-[#2E7D32] font-semibold">{t.task_code}</span>
+            <span className="link-code text-link-deep font-semibold">{t.task_code}</span>
             <span>·</span>
             <span>{t.department_name}</span>
             {t.escalation_level > 0 && (
               <>
                 <span>·</span>
-                <span className="text-[#B91C1C] font-semibold">Escalation L{t.escalation_level}</span>
+                <span className="text-link-danger font-semibold">Escalation L{t.escalation_level}</span>
               </>
             )}
           </div>
@@ -1254,7 +1254,7 @@ export function TaskDetailPage({ taskId, onNavigate }: { taskId: number; onNavig
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {hasPermission('tasks.verify') && t.status !== 'completed' && (
             <button type="button" onClick={() => setEscalateOpen(true)} className={secondaryBtnClass}>
-              <ShieldAlert className="w-4 h-4 text-[#B91C1C]" />
+              <ShieldAlert className="w-4 h-4 text-link-danger" />
               <span>Escalate</span>
             </button>
           )}
@@ -1269,7 +1269,7 @@ export function TaskDetailPage({ taskId, onNavigate }: { taskId: number; onNavig
 
       {error && <ErrorBanner message={error} />}
 
-      <div className="bg-white border border-[#E2E5E2] rounded-md px-5 py-3">
+      <div className="bg-link-surface border border-link-border rounded-md px-5 py-3">
         <WorkflowStepper
           steps={taskSteps}
           currentIndex={taskStepIdx}
@@ -1280,15 +1280,15 @@ export function TaskDetailPage({ taskId, onNavigate }: { taskId: number; onNavig
       <SplitWorkspace
         ratio="65-35"
         primary={
-          <div className="divide-y divide-[#E2E5E2]">
+          <div className="divide-y divide-link-border">
             {/* Specification */}
             <section className="p-5 space-y-3">
               <h2 className="link-section-title">Task Specification</h2>
-              <p className="text-[13px] text-[#424242] whitespace-pre-line leading-relaxed">
+              <p className="text-[13px] text-link-text whitespace-pre-line leading-relaxed">
                 {t.description || 'No detailed description recorded.'}
               </p>
               {t.verified_by && (
-                <div className="px-3.5 py-2.5 rounded-md bg-[#F1F7EE] border border-[#C5E1B8] text-[12px] text-[#2E7D32] font-medium">
+                <div className="px-3.5 py-2.5 rounded-md bg-link-tint border border-link-tint-border text-[12px] text-link-deep font-medium">
                   Verified by {t.verifier_name} on {formatDateTime(t.verified_at)}
                 </div>
               )}
@@ -1299,34 +1299,34 @@ export function TaskDetailPage({ taskId, onNavigate }: { taskId: number; onNavig
               <div className="flex items-center justify-between gap-2">
                 <h2 className="link-section-title">Checklist</h2>
                 {data.checklists.length > 0 && (
-                  <span className="link-code text-[#5B635B]">
+                  <span className="link-code text-link-text-muted">
                     {checklistDone}/{data.checklists.length} ({checklistPct}%)
                   </span>
                 )}
               </div>
               {data.checklists.length > 0 && (
-                <div className="h-1.5 rounded-sm bg-[#ECEEEC] overflow-hidden">
+                <div className="h-1.5 rounded-sm bg-link-border-subtle overflow-hidden">
                   <div
-                    className="h-full bg-[#2E7D32] transition-[width] duration-300"
+                    className="h-full bg-link-accent-bg transition-[width] duration-300"
                     style={{ width: `${checklistPct}%` }}
                   />
                 </div>
               )}
-              <div className="divide-y divide-[#ECEEEC]">
+              <div className="divide-y divide-link-border-subtle">
                 {data.checklists.length === 0 ? (
-                  <p className="text-[12px] text-[#5B635B] py-1">No checklist items added.</p>
+                  <p className="text-[12px] text-link-text-muted py-1">No checklist items added.</p>
                 ) : (
                   data.checklists.map((c) => (
                     <label
                       key={c.id}
-                      className="flex items-center gap-2.5 text-[13px] py-2 cursor-pointer hover:bg-[#FAFAFA] px-1 rounded"
+                      className="flex items-center gap-2.5 text-[13px] py-2 cursor-pointer hover:bg-link-surface-hover px-1 rounded"
                     >
                       <input
                         type="checkbox"
                         checked={Boolean(c.is_completed)}
                         onChange={() => handleToggleChecklist(c.id, c.is_completed)}
                       />
-                      <span className={c.is_completed ? 'line-through text-[#5B635B]' : 'text-[#1E241E]'}>
+                      <span className={c.is_completed ? 'line-through text-link-text-muted' : 'text-link-text-strong'}>
                         {c.label}
                       </span>
                     </label>
@@ -1349,17 +1349,17 @@ export function TaskDetailPage({ taskId, onNavigate }: { taskId: number; onNavig
             {data.subtasks.length > 0 && (
               <section className="p-5 space-y-2.5">
                 <h2 className="link-section-title">Subtasks ({data.subtasks.length})</h2>
-                <div className="divide-y divide-[#ECEEEC]">
+                <div className="divide-y divide-link-border-subtle">
                   {data.subtasks.map((st) => (
                     <button
                       key={st.id}
                       type="button"
                       onClick={() => onNavigate(`/tasks/${st.id}`)}
-                      className="w-full py-2 flex items-center justify-between gap-3 text-left text-[13px] hover:bg-[#F7F9F7] px-1 rounded"
+                      className="w-full py-2 flex items-center justify-between gap-3 text-left text-[13px] hover:bg-link-surface-hover px-1 rounded"
                     >
                       <span className="truncate">
-                        <span className="link-code text-[#5B635B] mr-2">{st.task_code}</span>
-                        <span className="font-medium text-[#1E241E]">{st.title}</span>
+                        <span className="link-code text-link-text-muted mr-2">{st.task_code}</span>
+                        <span className="font-medium text-link-text-strong">{st.title}</span>
                       </span>
                       <StatusDot status={st.status} />
                     </button>
@@ -1372,14 +1372,14 @@ export function TaskDetailPage({ taskId, onNavigate }: { taskId: number; onNavig
             <section className="p-5 space-y-4">
               <h2 className="link-section-title">Progress Comments &amp; Activity</h2>
               {data.comments.length > 0 && (
-                <div className="divide-y divide-[#ECEEEC] border border-[#E2E5E2] rounded-md bg-[#FAFAFA]">
+                <div className="divide-y divide-link-border-subtle border border-link-border rounded-md bg-link-surface-alt">
                   {data.comments.map((c) => (
                     <div key={c.id} className="p-3 text-[13px]">
-                      <div className="flex items-center justify-between gap-2 text-[12px] text-[#5B635B] mb-1">
-                        <span className="font-semibold text-[#1E241E]">{c.author_name}</span>
+                      <div className="flex items-center justify-between gap-2 text-[12px] text-link-text-muted mb-1">
+                        <span className="font-semibold text-link-text-strong">{c.author_name}</span>
                         <span className="link-code">{formatDateTime(c.created_at)}</span>
                       </div>
-                      <p className="text-[#424242] leading-relaxed">{c.body}</p>
+                      <p className="text-link-text leading-relaxed">{c.body}</p>
                     </div>
                   ))}
                 </div>
@@ -1395,8 +1395,8 @@ export function TaskDetailPage({ taskId, onNavigate }: { taskId: number; onNavig
                 <button type="submit" className={primaryBtnClass}>Comment</button>
               </form>
 
-              <div className="pt-4 border-t border-[#E2E5E2]">
-                <h3 className="text-[12px] font-semibold text-[#5B635B] mb-3">Audit History</h3>
+              <div className="pt-4 border-t border-link-border">
+                <h3 className="text-[12px] font-semibold text-link-text-muted mb-3">Audit History</h3>
                 <AccountabilityTimeline
                   emptyText="No audit history entries yet."
                   items={data.history.map((h) => ({
@@ -1419,14 +1419,14 @@ export function TaskDetailPage({ taskId, onNavigate }: { taskId: number; onNavig
           </div>
         }
         secondary={
-          <div className="divide-y divide-[#E2E5E2]">
+          <div className="divide-y divide-link-border">
             <section className="p-4 space-y-3.5 text-[12px]">
               <div>
                 <h2 className="link-section-title">Workflow Controls</h2>
                 <p className="link-meta mt-0.5">Status, owner &amp; deadline accountability</p>
               </div>
               <div className="flex items-center justify-between pt-1">
-                <span className="text-[#5B635B]">Current Status</span>
+                <span className="text-link-text-muted">Current Status</span>
                 <StatusDot status={t.status} />
               </div>
               <div>
@@ -1454,23 +1454,23 @@ export function TaskDetailPage({ taskId, onNavigate }: { taskId: number; onNavig
                   emptyOptionLabel="Unassigned"
                 />
               </div>
-              <dl className="divide-y divide-[#ECEEEC] pt-2 border-t border-[#E2E5E2]">
+              <dl className="divide-y divide-link-border-subtle pt-2 border-t border-link-border">
                 <div className="py-2 flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B]">Priority</dt>
+                  <dt className="text-link-text-muted">Priority</dt>
                   <dd><PriorityText priority={t.priority} /></dd>
                 </div>
                 <div className="py-2 flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B]">Due Date</dt>
+                  <dt className="text-link-text-muted">Due Date</dt>
                   <dd><DeadlineLabel date={t.due_date} status={t.status} /></dd>
                 </div>
                 <div className="py-2 flex items-center justify-between gap-2">
-                  <dt className="text-[#5B635B]">Escalation</dt>
-                  <dd className="link-code text-[#1E241E]">Level {t.escalation_level}</dd>
+                  <dt className="text-link-text-muted">Escalation</dt>
+                  <dd className="link-code text-link-text-strong">Level {t.escalation_level}</dd>
                 </div>
                 {t.is_recurring ? (
                   <div className="py-2 flex items-center justify-between gap-2">
-                    <dt className="text-[#5B635B]">Recurrence</dt>
-                    <dd className="text-[#1E241E]">{t.recurrence_rule || 'Recurring'}</dd>
+                    <dt className="text-link-text-muted">Recurrence</dt>
+                    <dd className="text-link-text-strong">{t.recurrence_rule || 'Recurring'}</dd>
                   </div>
                 ) : null}
               </dl>
@@ -1479,17 +1479,17 @@ export function TaskDetailPage({ taskId, onNavigate }: { taskId: number; onNavig
             {data.dependencies.length > 0 && (
               <section className="p-4 space-y-2.5 text-[12px]">
                 <h2 className="link-section-title">Dependencies ({data.dependencies.length})</h2>
-                <div className="divide-y divide-[#ECEEEC]">
+                <div className="divide-y divide-link-border-subtle">
                   {data.dependencies.map((d) => (
                     <button
                       key={d.depends_on_task_id}
                       type="button"
                       onClick={() => onNavigate(`/tasks/${d.depends_on_task_id}`)}
-                      className="w-full py-2 flex items-center justify-between gap-2 text-left hover:text-[#2E7D32]"
+                      className="w-full py-2 flex items-center justify-between gap-2 text-left hover:text-link-deep"
                     >
                       <span className="truncate">
-                        <span className="link-code text-[#5B635B] mr-1.5">{d.task_code}</span>
-                        <span className="text-[#1E241E]">{d.title}</span>
+                        <span className="link-code text-link-text-muted mr-1.5">{d.task_code}</span>
+                        <span className="text-link-text-strong">{d.title}</span>
                       </span>
                       <StatusDot status={d.status} />
                     </button>

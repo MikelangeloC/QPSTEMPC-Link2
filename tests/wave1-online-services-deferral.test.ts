@@ -736,7 +736,7 @@ describe('WP-2 Member Online Services Deferral — End-to-End Security, Continui
     const maxVersion = (
       db.prepare('SELECT MAX(version) as v FROM schema_migrations').get() as { v: number }
     ).v;
-    expect(maxVersion).toBe(25);
+    expect(maxVersion).toBe(26);
 
     // Existing loan and pending co-maker row remain untouched after all blocked member bypass attempts
     const loanRow = db
