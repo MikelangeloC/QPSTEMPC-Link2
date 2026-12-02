@@ -2284,6 +2284,43 @@ export function runMigrationsAndSeed(db: AppDb): void {
   seedBaselineData(db);
 }
 
+export interface MigrationPreflightResult {
+  currentVersion: number;
+  targetVersion: number;
+  pendingVersions: number[];
+  missingVersions: number[];
+}
+
+export function getMigrationPreflight(db: AppDb): MigrationPreflightResult {
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS schema_migrations (
+      version INTEGER PRIMARY KEY,
+      name TEXT NOT NULL,
+      applied_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+  `);
+
+  const appliedRows = db.prepare('SELECT version FROM schema_migrations').all() as Array<{ version: number }>;
+  const applied = new Set(appliedRows.map((row) => row.version));
+  const knownVersions = new Set(MIGRATIONS.map((migration) => migration.version));
+  const pendingVersions = MIGRATIONS
+    .map((migration) => migration.version)
+    .filter((version) => !applied.has(version));
+  const missingVersions = Array.from(applied)
+    .filter((version) => !knownVersions.has(version))
+    .sort((a, b) => a - b);
+  const currentVersion = appliedRows.length > 0
+    ? Math.max(...appliedRows.map((row) => row.version))
+    : 0;
+
+  return {
+    currentVersion,
+    targetVersion: MIGRATIONS[MIGRATIONS.length - 1]?.version ?? 0,
+    pendingVersions,
+    missingVersions,
+  };
+}
+
 function seedBaselineData(db: AppDb): void {
   withTransaction(db, () => {
     // 1. Seed 12 baseline departments

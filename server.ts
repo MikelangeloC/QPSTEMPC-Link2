@@ -6,8 +6,8 @@ import path from 'node:path';
 import { createServer as createViteServer, type ViteDevServer } from 'vite';
 import { createApp } from './src/server/app.ts';
 import { getConfig } from './src/server/config.ts';
-import { checkpointDatabase, openDatabase } from './src/server/db/connection.ts';
-import { runMigrationsAndSeed } from './src/server/db/migrations.ts';
+import { backupDatabaseFile, checkpointDatabase, openDatabase, validateDatabaseReadiness } from './src/server/db/connection.ts';
+import { getMigrationPreflight, runMigrationsAndSeed } from './src/server/db/migrations.ts';
 import { attachMessagingWebSocket } from './src/server/realtime/wsHub.ts';
 import { startAutomationScheduler, stopAutomationScheduler } from './src/server/services/automationScheduler.ts';
 
@@ -53,8 +53,30 @@ async function bootstrapServer() {
   const db = openDatabase(config.databasePath, {
     requireExisting: config.requireExistingDatabase,
   });
+
+  const migrationPreflight = getMigrationPreflight(db);
+  if (migrationPreflight.missingVersions.length > 0) {
+    throw new Error(
+      `FATAL: Database contains migration versions not known to this release: ${migrationPreflight.missingVersions.join(', ')}`
+    );
+  }
+  if (migrationPreflight.pendingVersions.length > 0 && config.nodeEnv === 'production') {
+    fs.mkdirSync(config.backupDir, { recursive: true });
+    const preMigrationBackup = path.join(
+      config.backupDir,
+      `qpstempc-link-pre-migration-${Date.now()}.sqlite`
+    );
+    await backupDatabaseFile(db, preMigrationBackup);
+  }
+
   runMigrationsAndSeed(db);
   checkpointDatabase(db, 'TRUNCATE');
+  const readiness = validateDatabaseReadiness(db);
+  if (!readiness.ready) {
+    throw new Error(
+      `FATAL: Database readiness failed after migrations (integrity=${readiness.integrityCheck}, foreignKeyViolations=${readiness.foreignKeyViolations}).`
+    );
+  }
 
   const app = createApp(db, config);
   const server = http.createServer(app);

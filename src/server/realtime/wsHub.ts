@@ -311,9 +311,16 @@ function syncOrCloseSocketMeta(db: AppDb | null, ws: WebSocket, meta: SocketClie
     return null;
   }
 
-  // Detect role/department/permission drift and evict unauthorized rooms immediately
+  // Detect role/department/permission drift and evict unauthorized rooms immediately.
+  const previousPermissions = Array.from(meta.permissions || []).sort();
+  const freshPermissions = Array.from(fresh.permissions || []).sort();
+  const permissionsChanged =
+    previousPermissions.length !== freshPermissions.length ||
+    previousPermissions.some((permission, index) => permission !== freshPermissions[index]);
   const roleOrDeptChanged =
-    fresh.roleCode !== meta.roleCode || fresh.departmentId !== meta.departmentId;
+    fresh.roleCode !== meta.roleCode ||
+    fresh.departmentId !== meta.departmentId ||
+    permissionsChanged;
   socketMeta.set(ws, fresh);
 
   if (roleOrDeptChanged) {

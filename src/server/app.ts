@@ -4,6 +4,7 @@ import express from 'express';
 import type { Express } from 'express';
 import type { AppConfig } from './config.ts';
 import type { AppDb } from './db/connection.ts';
+import { validateDatabaseReadiness } from './db/connection.ts';
 import { errorHandler } from './middleware/errorHandler.ts';
 import { createRateLimiter, extractClientIp, requireAuth, requirePermission } from './middleware/auth.ts';
 import {
@@ -42,8 +43,31 @@ export function createApp(db: AppDb, config: AppConfig): Express {
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.use(compression({ threshold: 1024 }));
-
   const isProd = config.nodeEnv === 'production';
+
+  app.use((req, res, next) => {
+    const supplied = String(req.headers['x-request-id'] || '').trim();
+    const requestId = /^[A-Za-z0-9_.:-]{8,128}$/.test(supplied)
+      ? supplied
+      : crypto.randomUUID();
+    const startedAt = performance.now();
+    res.setHeader('X-Request-ID', requestId);
+    req.headers['x-request-id'] = requestId;
+    if (isProd) {
+      res.on('finish', () => {
+        console.log(JSON.stringify({
+          event: 'http_request',
+          requestId,
+          method: req.method,
+          path: req.path,
+          statusCode: res.statusCode,
+          durationMs: Number((performance.now() - startedAt).toFixed(2)),
+          timestamp: new Date().toISOString(),
+        }));
+      });
+    }
+    next();
+  });
   const cspDirectives = [
     "default-src 'self'",
     // Dev Vite injects module preamble scripts; production bundle needs no inline scripts
@@ -52,6 +76,7 @@ export function createApp(db: AppDb, config: AppConfig): Express {
     "font-src 'self' https://fonts.gstatic.com data:",
     "img-src 'self' data: blob:",
     "frame-src 'self' blob:",
+    "worker-src 'self' blob:",
     "connect-src 'self' ws: wss:",
     "object-src 'none'",
     "base-uri 'self'",
@@ -116,6 +141,24 @@ export function createApp(db: AppDb, config: AppConfig): Express {
         timestamp: new Date().toISOString(),
       });
     }
+  });
+
+  app.get('/api/health/live', (_req, res) => {
+    res.json({
+      service: 'QPSTEMPC LINK',
+      status: 'live',
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  app.get('/api/health/ready', (_req, res) => {
+    const readiness = validateDatabaseReadiness(db);
+    res.status(readiness.ready ? 200 : 503).json({
+      service: 'QPSTEMPC LINK',
+      status: readiness.ready ? 'ready' : 'not_ready',
+      timestamp: new Date().toISOString(),
+      database: readiness,
+    });
   });
 
   // Global API rate limiter (session-aware so staff/members behind shared branch NATs get independent buckets)

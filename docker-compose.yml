@@ -1,0 +1,27 @@
+services:
+  qpstempc-link:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_PATH: /app/data/qpstempc_link.sqlite
+      STORAGE_ROOT: /app/data/uploads
+      BACKUP_DIR: /app/data/backups
+      SESSION_SIGNING_SECRET: ${SESSION_SIGNING_SECRET:?SESSION_SIGNING_SECRET is required}
+      MFA_ENCRYPTION_KEY: ${MFA_ENCRYPTION_KEY:?MFA_ENCRYPTION_KEY is required}
+      REQUIRE_EXISTING_DATABASE: ${REQUIRE_EXISTING_DATABASE:-false}
+      DISABLE_AUTO_BACKUP: ${DISABLE_AUTO_BACKUP:-false}
+      QUARANTINE_UNSCANNED_UPLOADS: ${QUARANTINE_UNSCANNED_UPLOADS:-true}
+    volumes:
+      - qpstempc-data:/app/data
+    restart: unless-stopped
+    stop_grace_period: 15s
+    init: true
+
+volumes:
+  qpstempc-data:

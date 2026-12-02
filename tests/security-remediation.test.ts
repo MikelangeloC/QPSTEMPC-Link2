@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../src/server/app.ts';
 import { getConfig, type AppConfig } from '../src/server/config.ts';
 import { openDatabase, type AppDb } from '../src/server/db/connection.ts';
-import { runMigrationsAndSeed } from '../src/server/db/migrations.ts';
+import { getMigrationPreflight, runMigrationsAndSeed } from '../src/server/db/migrations.ts';
 import { computeTotpCode } from '../src/server/security/crypto.ts';
 import {
   exportRowsToCsv,
@@ -146,12 +146,28 @@ describe('Security, Integrity & Privacy Audit Remediations', () => {
     }
   });
 
+  it('reports a fully applied migration target and no unknown migration versions', () => {
+    const preflight = getMigrationPreflight(db);
+    expect(preflight.targetVersion).toBe(25);
+    expect(preflight.currentVersion).toBeGreaterThanOrEqual(25);
+    expect(preflight.pendingVersions).toEqual([]);
+    expect(preflight.missingVersions).toEqual([]);
+  });
+
   it('sends security headers, keeps /api/health lightweight, and gates /api/docs behind admin.system', async () => {
     const health = await request(app).get('/api/health').expect(200);
     expect(health.body.status).toBe('ok');
+    const live = await request(app).get('/api/health/live').expect(200);
+    expect(live.body.status).toBe('live');
+    const ready = await request(app).get('/api/health/ready').expect(200);
+    expect(ready.body.status).toBe('ready');
+    expect(ready.body.database.ready).toBe(true);
+    expect(ready.body.database.foreignKeyViolations).toBe(0);
+    expect(ready.headers['x-request-id']).toMatch(/^[A-Za-z0-9_.:-]{8,128}$/);
     expect(health.headers['content-security-policy']).toContain("default-src 'self'");
     expect(health.headers['x-content-type-options']).toBe('nosniff');
     expect(health.headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+    expect(health.headers['content-security-policy']).toContain("worker-src 'self' blob:");
 
     await request(app).get('/api/docs').expect(401);
     await request(app).get('/api/docs').set('Authorization', `Bearer ${loansEmpToken}`).expect(403);
